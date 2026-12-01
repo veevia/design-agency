@@ -44,11 +44,15 @@ Outputs:
 
 ## Find uncited sources
 
-Run `python3 -B 06_Engine/retrieval/wiki-coverage-gap.py <hub-slug>` to print JSON with `eligible`,
-`cited`, and `uncited`. A gap is an observation, not an instruction to ingest or an error.
-Only that hub's intake, phase, stakeholder, and weekly-status folders are candidates. The report
-includes tracked and nonignored untracked Markdown, text, PDF, Office, and CSV files, but skips
-tenant files, symlinks, templates, and index or housekeeping pages. It reads paths, not source bodies.
+Run `python3 -B 06_Engine/retrieval/wiki-coverage-gap.py [--intake-only] <hub-slug>` to print JSON
+with `eligible`, `cited`, `uncited`, `intake_uncited`, and `downstream_uncited`. `intake_uncited`
+isolates raw inbound sources in `00_context_intake/` that no wiki page cites yet, while
+`downstream_uncited` lists phase deliverables (`01_understand`–`04_learn`), `stakeholders/`, and
+`weekly-status/` files (which normally cite `_wiki/` rather than the reverse). Pass `--intake-only`
+when auditing raw intake ingestion debt. A gap is an observation, not an instruction to ingest or
+an error. The report includes tracked and nonignored untracked Markdown, text, PDF, Office, and CSV
+files, but skips tenant files, symlinks, templates, and index or housekeeping pages. It reads paths,
+not source bodies.
 
 An authored wiki page cites a file through `raw-path`, a `sources` entry, or an inline Markdown link.
 Paths can be page-relative or start with a hub source folder. Code examples do not count.

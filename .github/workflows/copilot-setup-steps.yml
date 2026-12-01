@@ -7,28 +7,56 @@ on:
     paths:
       - .github/workflows/copilot-setup-steps.yml
       - 06_Engine/requirements.txt
+      - 06_Engine/workbench/requirements.txt
+      - "05_Library/**/package-lock.json"
   pull_request:
     paths:
       - .github/workflows/copilot-setup-steps.yml
       - 06_Engine/requirements.txt
+      - 06_Engine/workbench/requirements.txt
+      - "05_Library/**/package-lock.json"
 
 jobs:
   copilot-setup-steps:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     permissions:
       contents: read
     steps:
-      - name: Checkout repository
+      - name: Checkout repository and public plug-in submodules
         uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          token: ${{ secrets.PLUGINS_TOKEN || github.token }}
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: pip
+          cache-dependency-path: 06_Engine/requirements.txt
 
-      - name: Install harness dependencies
-        run: python -m pip install -r 06_Engine/requirements.txt
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: "05_Library/**/package-lock.json"
+
+      - name: Install harness and engine dependencies
+        run: |
+          python -m pip install -r 06_Engine/requirements.txt
+          if [ -f 02_Workflows/prototype-design/requirements.txt ] && [ -f 02_Workflows/video-production/requirements.txt ]; then
+            python -m pip install -c 02_Workflows/prototype-design/constraints.txt \
+              -r 02_Workflows/prototype-design/requirements.txt \
+              -r 02_Workflows/video-production/requirements.txt
+          fi
+
+      - name: Install component library and starter dependencies
+        run: |
+          npm --prefix 05_Library/component-library ci --ignore-scripts --no-audit --no-fund
+          npm --prefix 05_Library/_starters/fde-map-vite ci --ignore-scripts --no-audit --no-fund
 
       - name: Confirm the OS review runs
         run: python 00_Agentic-OS/agentic-os-review.py --fast

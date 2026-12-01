@@ -31,6 +31,11 @@ const config: StorybookConfig = {
   // Local tabs often open the dev server as 127.0.0.1; allow both loopback names.
   viteFinal: async (viteConfig) => ({
     ...viteConfig,
+    build: {
+      ...viteConfig.build,
+      // Storybook's static documentation iframe and axe-core bundles exceed Vite's 500 KB app default.
+      chunkSizeWarningLimit: 1200,
+    },
     server: {
       ...viteConfig.server,
       allowedHosts: ["127.0.0.1", "localhost"],

@@ -153,6 +153,48 @@ class DetectorTests(unittest.TestCase):
         self.assertEqual([f.kind for f in svg], ["metadata"])
         self.assertEqual(PRIVACY.scan_blob("plain.svg", b'<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0"/></svg>', []), [])
 
+    def test_scrub_strips_metadata_losslessly_and_fails_closed_when_unsafe(self):
+        scrub = load_harness("scrub-metadata.py")
+        pdf_raw = b"%PDF-1.7\n1 0 obj << /Author (Jane Doe) >> endobj\n"
+        exif_body = b"Exif\x00\x00" + b"\x00" * 20
+        xmp_body = b"http://ns.adobe.com/xap/1.0/\x00<x:xmpmeta/>"
+        valid_jpeg = (
+            b"\xff\xd8"
+            + b"\xff\xe1" + struct.pack(">H", 2 + len(exif_body)) + exif_body
+            + b"\xff\xe1" + struct.pack(">H", 2 + len(xmp_body)) + xmp_body
+            + b"\xff\xda\x00\x08\x01\x01\x00\x00?\x00\x7f\xff\xd9"
+        )
+        cases = {
+            "shot.png": png({"Author": "Jane Doe"}),
+            "photo.jpg": valid_jpeg,
+            "brief.docx": docx("Jane Doe", "Neutral launch plan"),
+            "brief.pdf": pdf_raw,
+            "icon.svg": b'<svg xmlns="http://www.w3.org/2000/svg" sodipodi:docname="x.svg"><metadata>editor</metadata><path d="M0 0"/></svg>',
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for name, payload in cases.items():
+                self.assertTrue(PRIVACY.scan_blob(name, payload, []), f"{name} starts with metadata")
+                (folder / name).write_bytes(payload)
+            dry = run_cli(folder, "scrub", "--dry-run", str(folder))
+            self.assertEqual(dry.returncode, 0, dry.stdout + dry.stderr)
+            self.assertEqual((folder / "shot.png").read_bytes(), cases["shot.png"], "dry-run writes nothing")
+
+            live = run_cli(folder, "scrub", str(folder))
+            self.assertEqual(live.returncode, 0, live.stdout + live.stderr)
+            for name in cases:
+                self.assertEqual(PRIVACY.scan_blob(name, (folder / name).read_bytes(), []), [], name)
+            self.assertEqual(len((folder / "brief.pdf").read_bytes()), len(pdf_raw), "PDF xref byte offsets preserved")
+
+            # Compressed PDF XMP streams and truncated JPEG segments fail closed rather than corrupting bytes.
+            xmp = zlib.compress(b"<x:xmpmeta><dc:creator><rdf:li>Jane Doe</rdf:li></dc:creator></x:xmpmeta>")
+            blocked_pdf = folder / "xmp.pdf"
+            blocked_pdf.write_bytes(b"%PDF-1.4\n2 0 obj << /Filter /FlateDecode >> stream\n" + xmp + b"\nendstream endobj\n")
+            self.assertFalse(scrub.scrub_file(blocked_pdf).clean)
+            truncated_jpg = folder / "truncated.jpg"
+            truncated_jpg.write_bytes(JPEG_EXIF)
+            self.assertFalse(scrub.scrub_file(truncated_jpg).clean)
+
     def test_text_hidden_in_encodings_archives_and_embedded_payloads(self):
         listed = terms("Clientco")
         found = lambda name, data: sorted((f.kind, f.where) for f in PRIVACY.scan_blob(name, data, listed))  # noqa: E731

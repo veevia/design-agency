@@ -22,7 +22,7 @@ registers ownership.
 | [L0 Authority & safety](../00_Agentic-OS/decisions/l0-authority-and-safety.md) | Which sources, rules and permissions govern work | `AUTHORITIES.md`, `AGENTS.md`, CONVENTIONS, plug-in boundaries |
 | [L1 Knowledge & context](../00_Agentic-OS/decisions/l1-knowledge-and-context.md) | Supply relevant knowledge; preserve progress | Hub intake and `_wiki/`, task checkpoints, `06_Engine/retrieval/` |
 | [L2 Capabilities & interfaces](../00_Agentic-OS/decisions/l2-capabilities-and-interfaces.md) | Reusable skills, agents, prompts, tools, plug-ins | `03_Agents-and-Skills/`, `02_Workflows/prompts/`, `04_MCP/`, `06_Engine/plugins/`, `06_Engine/agency/` |
-| [L3 Task control](../00_Agentic-OS/decisions/l3-task-control.md) | Decide what happens next | Operating guide, `02_Workflows/` (W1–W5, SOPs), plug-in engines' own gates |
+| [L3 Task control](../00_Agentic-OS/decisions/l3-task-control.md) | Decide what happens next | Operating guide, `02_Workflows/` (W1–W6, SOPs), plug-in engines' own gates |
 | [L4 Delivery & outcomes](../00_Agentic-OS/decisions/l4-delivery-and-outcomes.md) | Produce the requested result | Answers, hub phase folders, prototypes, films, code |
 | [L5 Verification & learning](../00_Agentic-OS/decisions/l5-verification-and-learning.md) | Prove results; improve through measured loops | `00_Agentic-OS/agentic-os-review.py`, `06_Engine/harness/`, evals, tests, initiatives, `_runs/` |
 
@@ -34,7 +34,7 @@ L5 checks them and feeds corrections back to L3, findings to L1 and reviewed imp
 ```
  sources (authoritative)                     engine (06_Engine/agency)          discovery (generated)
  ─────────────────────────                   ─────────────────────────          ─────────────────────
- 03_Agents-and-Skills/Skills/<slug>/   ─┐                                    ┌─▶ .github/skills/  .claude/skills/
+ 03_Agents-and-Skills/Skills/<slug>/   ─┐                                    ┌─▶ .github/skills/  .claude/skills/  .agents/skills/
  03_Agents-and-Skills/Agents/*.agent.md ├─▶  catalog ─▶ collision check ─▶  ├─▶ .github/agents/  .claude/agents/
  02_Workflows/prompts/*.prompt.md      ─┤    + host-adapter gating          └─▶ .github/prompts/ .claude/commands/
  plug-in mounts (pinned submodules)    ─┘    + plug-in profiles                   + 03_Agents-and-Skills/INDEX.md

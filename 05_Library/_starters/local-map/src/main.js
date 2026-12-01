@@ -1,6 +1,3 @@
-import { Map, setWorkerUrl } from "maplibre-gl";
-import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
-import "maplibre-gl/dist/maplibre-gl.css";
 import "./style.css";
 import points from "./points.json";
 
@@ -19,12 +16,14 @@ function showFallback(error) {
   status.textContent = "The map could not be drawn. Use the grid point list below.";
 }
 
-if (!points.features.length) {
-  container.hidden = true;
-  status.textContent = "No grid points to draw. Add a fictional point to the local fixture.";
-} else {
+async function renderGrid() {
   const theme = getComputedStyle(document.documentElement);
   try {
+    const [{ Map, setWorkerUrl }, { default: workerUrl }] = await Promise.all([
+      import("maplibre-gl"),
+      import("maplibre-gl/dist/maplibre-gl-worker.mjs?url"),
+      import("maplibre-gl/dist/maplibre-gl.css"),
+    ]);
     setWorkerUrl(workerUrl);
     const map = new Map({
       container,
@@ -53,4 +52,11 @@ if (!points.features.length) {
     if (!(error instanceof Error) || !/webgl/i.test(error.message)) throw error;
     showFallback(error);
   }
+}
+
+if (!points.features.length) {
+  container.hidden = true;
+  status.textContent = "No grid points to draw. Add a fictional point to the local fixture.";
+} else {
+  renderGrid();
 }

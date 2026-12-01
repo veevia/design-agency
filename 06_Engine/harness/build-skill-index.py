@@ -142,7 +142,8 @@ def render(root: Path) -> str:
         f"({sum(s.in_repository for s in catalog.states.values())} in this repository).",
         "",
         "Find a capability with `rg -n -i \"<keyword>\" 03_Agents-and-Skills/INDEX.md`. Runtimes discover the same "
-        "capabilities through generated links in `.github/` and `.claude/` (`python3 06_Engine/scripts/agency.py sync`).",
+        "capabilities through generated links in `.github/`, `.claude/`, and `.agents/` "
+        "(`python3 06_Engine/scripts/agency.py sync`).",
         "",
         "## Native skills",
         "",
@@ -152,7 +153,10 @@ def render(root: Path) -> str:
     for item in skills:
         data = meta(item.source / "SKILL.md")
         fields = {**(data.get("metadata") or {}), **data} if isinstance(data.get("metadata"), dict) else data
-        mode = "exempt" if fields.get("contract-exempt") else ("executable" if fields.get("lints") else "-")
+        has_evals = (item.source / "eval_queries.json").is_file() and (item.source / "evals" / "evals.json").is_file()
+        mode = "exempt" if fields.get("contract-exempt") else (
+            "executable" if any(fields.get(k) for k in ("lints", "inputs", "outputs", "subagent")) or has_evals else "-"
+        )
         out.append(f"| {link(root, item.source / 'SKILL.md', item.name)} | {cell(data.get('status', '-'))} | {mode} | "
                    f"{prose(data.get('description'))} |")
     out += ["", "## Native agents", "", "| Agent | Use it to |", "|---|---|"]

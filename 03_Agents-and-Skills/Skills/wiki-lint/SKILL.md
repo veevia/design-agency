@@ -55,7 +55,7 @@ Part of the wiki trio (`wiki-ingest` · `wiki-query` · `wiki-lint`).
    - `house-principles` — syntheses without a point of view; unstated defaults
    - `design-thinking-loop` — `index.md` without a current-phase block; artifacts in the wrong phase folder
 3. **Run structural checks**: orphans (no inbound links), stale pages (`updated:` >30 days with no new sources), concepts referenced ≥3 times without a page, pages missing from `index.md`, contradictions between pages, and a `log.md` gap of >14 days.
-   To find eligible sources no page cites, run `python3 -B 06_Engine/retrieval/wiki-coverage-gap.py <hub-slug>`. Report the paths; do not ingest or edit them automatically.
+   To find eligible sources no page cites, run `python3 -B 06_Engine/retrieval/wiki-coverage-gap.py <hub-slug>` (use `intake_uncited` or `--intake-only` for uningested `00_context_intake/` sources vs. `downstream_uncited` phase deliverables). Report the paths; do not ingest or edit them automatically.
 4. **Classify before fixing.** A count is a mix of root causes; never fabricate a tag, source, or page to clear a finding.
 5. **Emit the triage table** and append a lint entry to `_wiki/log.md`.
 

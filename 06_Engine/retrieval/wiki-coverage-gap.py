@@ -14,17 +14,19 @@ from wiki_frontmatter import parse_front_matter
 from wiki_support import SKIP_FILES, keep, note_references
 
 HUBS = Path(__file__).resolve().parents[2] / "01_Project-Hubs"
-SOURCE_DIRS = {"00_context_intake", "01_understand", "02_design", "03_build", "04_learn", "stakeholders", "weekly-status"}
+INTAKE_DIR = "00_context_intake"
+SOURCE_DIRS = {INTAKE_DIR, "01_understand", "02_design", "03_build", "04_learn", "stakeholders", "weekly-status"}
 EXTENSIONS = {".md", ".txt", ".pdf", ".docx", ".pptx", ".csv", ".xlsx"}
 
 
-def report(hub: Path) -> dict:
+def report(hub: Path, *, intake_only: bool = False) -> dict:
     hub = hub.resolve(strict=True)
     repo = Path(subprocess.check_output(["git", "-C", str(hub), "rev-parse", "--show-toplevel"], text=True).strip())
     if hub.parent != repo.resolve() / "01_Project-Hubs" or not (hub / "_wiki").is_dir():
         raise ValueError("expected one project hub with a _wiki directory")
+    active_dirs = {INTAKE_DIR} if intake_only else SOURCE_DIRS
     paths = subprocess.check_output(["git", "-C", str(hub), "ls-files", "-z", "--cached", "--others",
-                                     "--exclude-standard", "--", "_wiki", *sorted(SOURCE_DIRS)])
+                                     "--exclude-standard", "--", "_wiki", *sorted(active_dirs)])
     candidates: set[Path] = set()
     pages: list[Path] = []
     for raw in paths.split(b"\0"):
@@ -37,7 +39,7 @@ def report(hub: Path) -> dict:
             continue
         if rel.parts[0] == "_wiki" and path.suffix.lower() == ".md":
             pages.append(path)
-        elif rel.parts[0] in SOURCE_DIRS and path.suffix.lower() in EXTENSIONS:
+        elif rel.parts[0] in active_dirs and path.suffix.lower() in EXTENSIONS:
             candidates.add(path)
 
     cited: set[Path] = set()
@@ -59,17 +61,26 @@ def report(hub: Path) -> dict:
             target = Path(os.path.normpath(base / rel))
             if target in candidates:
                 cited.add(target)
-    return {"hub": hub.name, "eligible": len(candidates),
-            "cited": sorted(p.relative_to(hub).as_posix() for p in cited),
-            "uncited": sorted(p.relative_to(hub).as_posix() for p in candidates - cited)}
+    uncited_paths = sorted(p.relative_to(hub) for p in candidates - cited)
+    return {
+        "hub": hub.name,
+        "eligible": len(candidates),
+        "cited": sorted(p.relative_to(hub).as_posix() for p in cited),
+        "uncited": [p.as_posix() for p in uncited_paths],
+        "intake_uncited": [p.as_posix() for p in uncited_paths if p.parts[0] == INTAKE_DIR],
+        "downstream_uncited": [p.as_posix() for p in uncited_paths if p.parts[0] != INTAKE_DIR],
+    }
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("hub", type=Path, help="exact hub slug or path")
-    arg = parser.parse_args().hub
+    parser.add_argument("--intake-only", action="store_true",
+                        help="restrict candidates to 00_context_intake/ (raw inbound sources)")
+    args = parser.parse_args()
+    arg = args.hub
     try:
-        result = report(HUBS / arg if len(arg.parts) == 1 else arg)
+        result = report(HUBS / arg if len(arg.parts) == 1 else arg, intake_only=args.intake_only)
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         print(f"wiki coverage: {exc}", file=sys.stderr)
         return 1

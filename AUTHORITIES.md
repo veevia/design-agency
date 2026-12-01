@@ -23,10 +23,12 @@
 | Native skills | `03_Agents-and-Skills/Skills/<slug>/SKILL.md` | Catalog, `.github/skills/`, `.claude/skills/`, `.agents/skills/` |
 | Native agents | `03_Agents-and-Skills/Agents/<slug>.agent.md` | `.github/agents/`, `.claude/agents/` |
 | Prompts | `02_Workflows/prompts/<name>.prompt.md` | `.github/prompts/`, `.claude/commands/` |
-| Discovery wiring | [agency engine](06_Engine/agency/) (`agency.py sync`) | Everything in `.github/{skills,agents,prompts}` and `.claude/{skills,agents,commands}` |
+| Discovery wiring | [agency engine](06_Engine/agency/) (`agency.py sync`) | Everything in `.github/{skills,agents,prompts}`, `.claude/{skills,agents,commands}`, and `.agents/skills` |
 | Capability catalog | [build-skill-index.py](06_Engine/harness/build-skill-index.py) | [INDEX.md](03_Agents-and-Skills/INDEX.md) (generated) |
 | SOP contracts | `02_Workflows/SOPs/<slug>/SOP.md`, checked by [lint-sop.py](06_Engine/harness/lint-sop.py) | Catalog SOP table |
-| Project workflows W1–W5 | [02_Workflows/workflows/](02_Workflows/workflows/) | Prompts and SOPs |
+| Project workflows W1–W6 | [02_Workflows/workflows/](02_Workflows/workflows/) | Prompts and SOPs |
+| Visual design authority | Hub `03_build/DESIGN.md` → [05_Library/design-system/](05_Library/design-system/) | Resolved by [resolve_design_authority.py](03_Agents-and-Skills/Skills/design-system-as-infrastructure/scripts/resolve_design_authority.py); checked by [verify-design-tokens.mjs](05_Library/tools/verify-design-tokens.mjs) |
+| UI component catalog | [component-registry.json](05_Library/component-library/component-registry.json) | Checked by `npm --prefix 05_Library/component-library run verify:catalog` and [audit-ui-libraries.mjs](05_Library/tools/audit-ui-libraries.mjs) |
 | Decision procedure | [W5](02_Workflows/workflows/W5-decide.md), the [decision reference](03_Agents-and-Skills/Skills/traffic-light-decisions/references/REFERENCE.md) and [check_decision.py](03_Agents-and-Skills/Skills/traffic-light-decisions/scripts/check_decision.py) | Prompts and indexes route there |
 | Discipline | [Frameworks](00_README/_frameworks/) explain why | Skills operationalize; wiki pages apply |
 | Artifact templates | [00_README/_templates/](00_README/_templates/) | Hub copies |

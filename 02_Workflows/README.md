@@ -1,12 +1,12 @@
 # 02_Workflows
 
-**TL;DR:** Five narrative workflows run the design loop, SOPs contract the recurring operations, prompts are the `/` commands both call, and two plug-in engines (PDG, VPG) mount here when a project needs governed prototype or film production.
+**TL;DR:** Six narrative workflows run the design loop, decisions, and remote delegation, SOPs contract recurring operations, prompts are `/` commands, and two plug-in engines (PDG, VPG) mount here.
 
 ## Four layers
 
 | Layer | Where | What it is |
 |---|---|---|
-| **Workflows (W1–W5)** | [`workflows/`](workflows/) | Narrative procedures: one per loop phase plus one cross-cutting decision flow |
+| **Workflows (W1–W6)** | [`workflows/`](workflows/) | Narrative procedures: four loop phases plus cross-cutting decision (W5) and cloud/mobile delegation (W6) flows |
 | **SOPs** | [`SOPs/`](SOPs/README.md) | Machine-checkable contracts (front-matter + steps) for recurring operations |
 | **Prompts** | [`prompts/`](prompts/) | `/`-invoked commands; workflows and SOPs compose them |
 | **Plug-in engines** | `prototype-design/`, `video-production/` (mounts) | Added with `python3 06_Engine/scripts/agency.py plugin add <name>`; driven only through their host-adapter prompts |

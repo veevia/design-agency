@@ -51,5 +51,5 @@ installs and private working files are not proof of release content and are neve
 
 - Never put customer names, people, screenshots, transcripts, survey answers or datasets in examples — use roles and
   placeholders that name no person, organization or real use case (see the sprint method skills).
-- Never commit a document or image without stripping its metadata (authors, company, EXIF, C2PA).
+- Never commit a document or image without stripping its metadata (authors, company, EXIF, C2PA); run `python3 06_Engine/scripts/agency.py scrub <path>` (or `--dry-run`) before staging.
 - Never push a branch that `publish-check` reports as holding history outside the release.

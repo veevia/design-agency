@@ -8,6 +8,7 @@
     python3 06_Engine/scripts/agency.py plugin status|check|smoke|report|remove <name>
     python3 06_Engine/scripts/agency.py sync [--check]
     python3 06_Engine/scripts/agency.py hub new <slug>
+    python3 06_Engine/scripts/agency.py scrub [--dry-run] <path> [...]
     python3 06_Engine/scripts/agency.py check [--fast]
     python3 06_Engine/scripts/agency.py publish-check [--ref main] [--remote origin]
 
@@ -147,6 +148,15 @@ def cmd_sync(args) -> int:
 def cmd_check(args) -> int:
     review = ROOT / "00_Agentic-OS" / "agentic-os-review.py"
     return subprocess.run([sys.executable, str(review), *args.review_args], cwd=ROOT).returncode
+
+
+def cmd_scrub(args) -> int:
+    script = Path(__file__).resolve().parents[1] / "harness" / "scrub-metadata.py"
+    cmd = [sys.executable, "-B", str(script), "--root", str(ROOT)]
+    if args.dry_run:
+        cmd.append("--dry-run")
+    cmd.extend(str(p) for p in args.paths)
+    return subprocess.run(cmd, cwd=ROOT).returncode
 
 
 def _git_out(*args: str) -> tuple[int, str]:
@@ -496,6 +506,10 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("check", help="run the full OS review (00_Agentic-OS/agentic-os-review.py)")
     p.add_argument("review_args", nargs=argparse.REMAINDER, help="passed to the review, e.g. --fast or --json")
     p.set_defaults(fn=cmd_check)
+    p = sub.add_parser("scrub", help="losslessly strip embedded image, SVG, Office and PDF author metadata")
+    p.add_argument("--dry-run", action="store_true", help="report files with strippable metadata without writing")
+    p.add_argument("paths", nargs="+", type=Path, help="file(s) or folder(s) to scrub")
+    p.set_defaults(fn=cmd_scrub)
     p = sub.add_parser("publish-check", help="release gate: tree, full history, commit identities and remote refs")
     p.add_argument("--ref", default="HEAD", help="the commit you will publish (default HEAD)")
     p.add_argument("--remote", help="also require every branch and tag on this remote to be REF or its history")

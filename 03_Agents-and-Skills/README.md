@@ -49,6 +49,7 @@ Every agent declares inputs, outputs, side effects with required permissions, do
 | Squad and long-horizon state | `team` · `work-journal` · `goal-harness` · `rubric-authoring` · `briefing-dashboard` |
 | Design loop and artifacts | `problem-framing` · `design-thinking-loop` · `canonical-artifacts` · `drift-check` · `design-sprint-toolkit` · `whiteboard-storyboard` |
 | Design sprint methods | 62 method skills across six phases (e.g. `how-might-we` · `assumption-mapping` · `decision-matrix` · `five-act-interview`), indexed by the `design-sprint-toolkit` hub |
+| FDE product & agent engineering | 67 stage skills across Understand, Identify, Execute, Validate, and Ship (e.g. `spec-driven-development` · `prd-author` · `agentic-trust-architecture` · `information-architecture-designer` · `prototype-qa` · `framework-handoff`) plus `excalidraw-diagramming` |
 | Decisions | `decision-capture` (whether to write) · `traffic-light-decisions` (how to write and validate) |
 | Knowledge | `wiki-maintenance` · `wiki-ingest` · `wiki-query` · `wiki-lint` · `context-pull` · `context-intake` |
 | Design system and UI laws | `design-system-as-infrastructure` (`resolve_design_authority.py`) · `ui-design-laws` · `figma-icon-sync` |

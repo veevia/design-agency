@@ -11,6 +11,9 @@ export default defineConfig({
     },
   },
   build: {
+    // Initial shell JS budget (<145 KB gzipped) is enforced in scripts/verify-production.mjs;
+    // the lazy-loaded MapLibre WebGL engine chunk (~1.12 MB minified) is isolated intentionally.
+    chunkSizeWarningLimit: 1200,
     rollupOptions: {
       output: {
         manualChunks: {
