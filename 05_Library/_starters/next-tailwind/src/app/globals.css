@@ -1,26 +1,140 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* static: emit every token so chart, component-library, and G6 code can read unused ones at runtime. */
+@theme static {
+  --color-canvas: #fafafa;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f5f5f5;
+  --color-surface-sunken: #ededed;
+  --color-ink: #171717;
+  --color-ink-secondary: #4d4d4d;
+  --color-ink-tertiary: #666666;
+  --color-line: #ebebeb;
+  --color-line-control: #858585;
+  --color-primary: #171717;
+  --color-primary-hover: #383838;
+  --color-primary-active: #000000;
+  --color-on-primary: #ffffff;
+  --color-accent: #0761d1;
+  --color-accent-soft: #ebf5ff;
+  --color-link: #0761d1;
+  --color-focus-ring: #0761d1;
+  --color-success: #17783a;
+  --color-success-soft: #e7f4ec;
+  --color-warning: #ab570a;
+  --color-warning-soft: #fff4de;
+  --color-error: #c50000;
+  --color-error-soft: #fdecec;
+  --color-surface-inverse: #171717;
+  --color-surface-inverse-raised: #222222;
+  --color-on-inverse: #fafafa;
+  --color-on-inverse-secondary: #c9c9c9;
+  --color-on-inverse-tertiary: #a8a8a8;
+  --color-line-inverse: #3d3d3d;
+  --color-line-inverse-control: #757575;
+  --color-link-on-inverse: #52a8ff;
+  --color-focus-ring-inverse: #52a8ff;
+  --color-chart-1: #0761d1;
+  --color-chart-2: #c25e00;
+  --color-chart-3: #1d7a55;
+  --color-chart-4: #a3367f;
+  --color-chart-5: #828282;
+  --color-chart-6: #171717;
+  --color-entity-blue: #007cf0;
+  --color-entity-blue-soft: #c2ecff;
+  --color-entity-violet: #5d26c1;
+  --color-entity-violet-soft: #e1def7;
+  --color-entity-pink: #f50069;
+  --color-entity-pink-soft: #ffdaea;
+
+  --color-background: var(--color-surface);
+  --color-foreground: var(--color-ink);
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-none: 0;
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root {
+  --elevation-0: none;
+  --elevation-1: 0 0 0 1px var(--color-line);
+  --elevation-2: 0 0 0 1px var(--color-line), 0 1px 1px rgb(0 0 0 / 2%), 0 2px 2px rgb(0 0 0 / 4%);
+  --elevation-3: 0 0 0 1px var(--color-line), 0 2px 2px rgb(0 0 0 / 4%), 0 8px 16px -4px rgb(0 0 0 / 4%);
+  --elevation-4: 0 0 0 1px var(--color-line), 0 1px 1px rgb(0 0 0 / 2%), 0 8px 16px -4px rgb(0 0 0 / 4%), 0 24px 32px -8px rgb(0 0 0 / 6%);
+  --elevation-inverse: 0 0 0 1px var(--color-line-inverse);
+  --scrim: rgb(23 23 23 / 48%);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: dark;
+    --color-canvas: #0a0a0a;
+    --color-surface: #111111;
+    --color-surface-muted: #1a1a1a;
+    --color-surface-sunken: #222222;
+    --color-ink: #ededed;
+    --color-ink-secondary: #a1a1a1;
+    --color-ink-tertiary: #8f8f8f;
+    --color-line: #2e2e2e;
+    --color-line-control: #757575;
+    --color-primary: #ededed;
+    --color-primary-hover: #d6d6d6;
+    --color-primary-active: #ffffff;
+    --color-on-primary: #0a0a0a;
+    --color-accent: #52a8ff;
+    --color-accent-soft: #0d2847;
+    --color-link: #52a8ff;
+    --color-focus-ring: #52a8ff;
+    --color-success: #7dd39b;
+    --color-success-soft: #13351f;
+    --color-warning: #f2c14e;
+    --color-warning-soft: #3a2a05;
+    --color-error: #ff8a7a;
+    --color-error-soft: #3d1612;
+    --color-surface-inverse: #ededed;
+    --color-surface-inverse-raised: #ffffff;
+    --color-on-inverse: #171717;
+    --color-on-inverse-secondary: #4d4d4d;
+    --color-on-inverse-tertiary: #666666;
+    --color-line-inverse: #d4d4d4;
+    --color-line-inverse-control: #858585;
+    --color-link-on-inverse: #0761d1;
+    --color-focus-ring-inverse: #0761d1;
+    --color-chart-1: #52a8ff;
+    --color-chart-2: #edb25a;
+    --color-chart-3: #2c9656;
+    --color-chart-4: #d864b1;
+    --color-chart-5: #7a7a7a;
+    --color-chart-6: #ededed;
+    --color-entity-blue: #6dbcf9;
+    --color-entity-blue-soft: #0d304a;
+    --color-entity-violet: #9f62e5;
+    --color-entity-violet-soft: #2d1c4a;
+    --color-entity-pink: #f976aa;
+    --color-entity-pink-soft: #47152b;
+    --scrim: rgb(0 0 0 / 64%);
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100%;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-ink);
 }

@@ -1,0 +1,8 @@
+skill: wiki-lint
+description: Verifies wiki knowledge pages (entities, concepts, syntheses) carry a **TL;DR:** block.
+updated: '2026-11-30'
+signals:
+- id: catches-wiki-knowledge-page-missing-tldr
+  rule: wiki-knowledge-page-missing-tldr
+  min_count: 1
+  max_count: 1

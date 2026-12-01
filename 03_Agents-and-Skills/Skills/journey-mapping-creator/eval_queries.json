@@ -1,0 +1,20 @@
+[
+  { "query": "map the current user journey from first trigger to goal", "should_trigger": true },
+  { "query": "where are the pain points across the whole checkout experience?", "should_trigger": true },
+  { "query": "build a journey map with emotions and moments of truth for onboarding", "should_trigger": true },
+  { "query": "diagram the as-is flow a customer goes through when they contact support", "should_trigger": true },
+  { "query": "what does the user feel and think at each step of the current experience?", "should_trigger": true },
+  { "query": "create an experience map showing stages, actions, and drop-off points", "should_trigger": true },
+  { "query": "show me the current-state journey so we can find the worst moment", "should_trigger": true },
+  { "query": "map the end-to-end experience for our expense-report users", "should_trigger": true },
+  { "query": "chart the steps and feelings from sign-up to first value", "should_trigger": true },
+  { "query": "map our CI/CD pipeline stages and gates", "should_trigger": false, "rationale": "shares 'map/stages'; engineering" },
+  { "query": "build a product roadmap for Q3", "should_trigger": false, "rationale": "shares 'map'; planning" },
+  { "query": "create a persona for this journey", "should_trigger": false, "rationale": "persona-archetype-creator" },
+  { "query": "what's the job-to-be-done?", "should_trigger": false, "rationale": "jtbd-creator" },
+  { "query": "draw the system architecture diagram", "should_trigger": false, "rationale": "diagramming, not experience" },
+  { "query": "design the information architecture / sitemap", "should_trigger": false, "rationale": "information-architecture-designer" },
+  { "query": "optimize the checkout funnel conversion rate", "should_trigger": false, "rationale": "analytics" },
+  { "query": "write the microcopy for each onboarding screen", "should_trigger": false, "rationale": "content-designer" },
+  { "query": "build the user-flow routing in the Next.js app", "should_trigger": false }
+]

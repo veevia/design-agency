@@ -1,0 +1,21 @@
+{
+  "skill": "design-review",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Here's the HTML for our new landing page. Tell me if it's production-grade or if it looks like generic AI output, and exactly what to fix.",
+      "expected_output": "A structured visual/UX review that names specific, observable defects (spacing rhythm, type scale, contrast, hierarchy, alignment, the tell-tale generic-AI patterns) with concrete fixes \u2014 not vague praise. Ends in a clear ship / don't-ship verdict against a design-fidelity bar, with the highest-impact fixes ranked first."
+    },
+    {
+      "id": 2,
+      "prompt": "does this dashboard screenshot look cheap? what's wrong with it",
+      "expected_output": "Identifies the concrete reasons it reads as low-fidelity (e.g., flat KPI grid, default fonts, even spacing with no hierarchy, stocky icons) and gives specific corrections. Avoids subjective 'I like it' language; every critique is observable and actionable."
+    },
+    {
+      "id": 3,
+      "prompt": "review my Python data-loading function for bugs",
+      "expected_output": "Recognizes this is a code-quality request, not a visual design review, and declines to apply the design-fidelity rubric \u2014 pointing to code-review-and-quality instead. Demonstrates the skill does not over-trigger on the shared word 'review'.",
+      "near_miss": true
+    }
+  ]
+}

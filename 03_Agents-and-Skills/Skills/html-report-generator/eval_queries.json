@@ -1,0 +1,22 @@
+[
+  { "query": "Turn our evidence-tagged research findings into a single-file HTML readout I can share with the VP", "should_trigger": true },
+  { "query": "Generate a branded HTML report with KPIs computed from the survey n, persona cards, and an intensity matrix", "should_trigger": true },
+  { "query": "I need a polished, shareable HTML analysis report from the synthesis — hero, three KPIs, finding\u2192opportunity rows", "should_trigger": true },
+  { "query": "Build me a self-contained .html readout of the Learn-phase findings that inherits our design-system tokens", "should_trigger": true },
+  { "query": "Make the research synthesis shareable as one HTML link, de-identified, with evidence panels", "should_trigger": true },
+  { "query": "Produce a stakeholder-ready HTML readout where every figure traces back to the underlying data", "should_trigger": true },
+  { "query": "Compile the tagged findings into an HTML report card with persona cards and Likert/risk bars", "should_trigger": true },
+  { "query": "We finished the survey synthesis \u2014 generate the branded single-file HTML report for the readout", "should_trigger": true },
+  { "query": "Render the Understand-phase findings as a branded HTML one-pager with three KPIs and HMW opportunity rows", "should_trigger": true },
+  { "query": "Export the de-identified findings into a single HTML file that leads with the core gap in three numbers", "should_trigger": true },
+  { "query": "Write the markdown structure and section outline for the research report", "should_trigger": false, "rationale": "Near-miss: shares 'report'/'findings' but designing the report's markdown structure is analysis-report-formatter, not the HTML generator." },
+  { "query": "Build an interactive web app where stakeholders can filter the findings live", "should_trigger": false, "rationale": "Near-miss: shares 'findings' but an interactive app is ui-creative-technologist; this skill emits a static single-file readout." },
+  { "query": "Tag each finding as observed, reported, or assumed before we report it", "should_trigger": false, "rationale": "Near-miss: shares 'finding'/'report' but applying evidence tags is evidence-tagging (upstream); this skill consumes already-tagged findings." },
+  { "query": "Design the persona archetype from the interview transcripts", "should_trigger": false, "rationale": "Near-miss: shares 'persona' but synthesizing a persona is persona-archetype-creator; this skill only renders persona cards into the report." },
+  { "query": "Stand up the design-system tokens and component library", "should_trigger": false, "rationale": "Near-miss: shares 'system'/'tokens' but authoring the design system is design-system-author; this report only inherits its tokens." },
+  { "query": "Calculate the confidence score the agent should attach to its answer", "should_trigger": false, "rationale": "confidence-calibrator \u2014 scoring agent confidence, unrelated to a findings readout." },
+  { "query": "Summarize this third-party PDF into a few bullet points", "should_trigger": false, "rationale": "Generic PDF summarization (pdf skill); not generating a branded HTML report from evidence-tagged findings." },
+  { "query": "Write the journey map for the reviewer persona", "should_trigger": false, "rationale": "journey-mapping-creator \u2014 a journey artifact, not an HTML analysis report." },
+  { "query": "Build the PoC to prove the data pipeline can compute these metrics fast enough", "should_trigger": false, "rationale": "poc-planner \u2014 technical feasibility spike, not report generation." },
+  { "query": "Create the PowerPoint deck for the quarterly business review", "should_trigger": false, "rationale": "Deck authoring (pptx); this skill produces a single-file HTML readout, not slides." }
+]

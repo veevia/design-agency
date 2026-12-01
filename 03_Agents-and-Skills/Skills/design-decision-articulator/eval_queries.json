@@ -1,0 +1,22 @@
+[
+  { "query": "we picked Postgres over Dynamo — write it up so nobody re-litigates it in a month", "should_trigger": true },
+  { "query": "record this design choice with the options we considered and why we chose one", "should_trigger": true },
+  { "query": "make this conditional decision explicit — it's a yellow, add the trigger and expiry", "should_trigger": true },
+  { "query": "Sarah disagreed with the nav-pattern call — capture her argument, don't bury it", "should_trigger": true },
+  { "query": "turn 'we decided it in the meeting' into a defensible decision record with one traffic light", "should_trigger": true },
+  { "query": "my architect wants an ADR-style writeup: context, alternatives, the pick, the owner", "should_trigger": true },
+  { "query": "document why we chose the single-page flow over the wizard, with the dissent named", "should_trigger": true },
+  { "query": "this choice keeps coming back — close it with a green light and the reasoning", "should_trigger": true },
+  { "query": "log the decision and name who's accountable if the trigger ever fires", "should_trigger": true },
+  { "query": "we made a non-trivial call on auth; articulate it so it can't be silently reopened", "should_trigger": true },
+  { "query": "document our whole color-token and spacing system", "should_trigger": false, "rationale": "a full token system is design-system-author, not a single decision record" },
+  { "query": "this is a trivial reversible toggle — just pick one", "should_trigger": false, "rationale": "trivial reversible choices shouldn't be ceremonied into a record" },
+  { "query": "plan a sprint to reach the decision in the first place", "should_trigger": false, "rationale": "near-miss: shares 'decision' but forcing the call under a time-box is design-sprint-planner" },
+  { "query": "what are the options — I haven't even mapped the unknowns yet", "should_trigger": false, "rationale": "near-miss: shares 'options' but surfacing unknowns is known-unknown-mapper, upstream of a decision" },
+  { "query": "surface the riskiest assumption in this concept", "should_trigger": false, "rationale": "concept-creator" },
+  { "query": "fix the if/else decision logic in our routing code", "should_trigger": false, "rationale": "near-miss: 'decision' but this is a code branch, not a design decision record" },
+  { "query": "set up the traffic-light status component in our Storybook", "should_trigger": false, "rationale": "near-miss: shares 'traffic-light' but this is UI component code, not a decision record" },
+  { "query": "schedule the decision review with leadership", "should_trigger": false, "rationale": "near-miss: 'decision' but this is scheduling/ops" },
+  { "query": "rank these three options into a prioritized list", "should_trigger": false, "rationale": "near-miss: shares 'options' but ranking is pathfinder-prioritizer" },
+  { "query": "format the research findings into an exec report", "should_trigger": false, "rationale": "analysis-report-formatter" }
+]

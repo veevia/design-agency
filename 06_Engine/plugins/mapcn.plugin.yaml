@@ -1,0 +1,15 @@
+schema: agency-plugin/v1
+name: mapcn
+title: Map components
+summary: Guidance for reusable React map controls and accessible geographic interfaces.
+kind: skills
+license: MIT
+mount: 03_Agents-and-Skills/Skills/mapcn-kit
+editions:
+  upstream:
+    source: https://github.com/AnmolSaini16/mapcn.git
+    branch: main
+    shallow: true
+    marker: skills/mapcn/SKILL.md
+    provides:
+      skills: [skills/mapcn/SKILL.md]

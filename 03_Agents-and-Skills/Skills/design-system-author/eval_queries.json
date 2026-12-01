@@ -1,0 +1,22 @@
+[
+  { "query": "Author a design.md token system for our prototype — colors, typography, spacing, components.", "should_trigger": true },
+  { "query": "Turn our prototype's ad-hoc styles into a documented, shareable design canon.", "should_trigger": true },
+  { "query": "Reconcile token drift across three sources into one design-system source of truth.", "should_trigger": true },
+  { "query": "Every token in our design system should carry provenance — tag each observed/reported/assumed.", "should_trigger": true },
+  { "query": "Document the prototype's visual system as a design.md so other apps can inherit it.", "should_trigger": true },
+  { "query": "Create the design.md spine with a Traffic-Light decision for each brand drift.", "should_trigger": true },
+  { "query": "We have a working prototype; now make its design system a governed, neutral canon.", "should_trigger": true },
+  { "query": "Build the token spine (colors / type / spacing / components) the apps inherit from.", "should_trigger": true },
+  { "query": "De-identify and document our prototype's design tokens into one shareable file.", "should_trigger": true },
+  { "query": "Our colors differ across Figma and code — close the drift with a documented design system and decisions.", "should_trigger": true },
+  { "query": "Generate the actual prototype UI itself.", "should_trigger": false, "rationale": "Near-miss: ui-creative-technologist generates the prototype; this documents its system (shares 'design')." },
+  { "query": "Write a single design decision record / ADR, not a whole token system.", "should_trigger": false, "rationale": "Near-miss: design-decision-articulator owns one ADR; this authors the full system (shares 'design','decision')." },
+  { "query": "Sync design tokens from Figma via MCP into the prototype.", "should_trigger": false, "rationale": "Near-miss: figma-mcp-harness pulls tokens from Figma; this authors the canon (shares 'design','tokens')." },
+  { "query": "Design the agent's HITL boundary for irreversible actions.", "should_trigger": false, "rationale": "Literal 'design' but hitl-boundary-designer — trust, not a token system." },
+  { "query": "Run a design review of the team's solution sketches.", "should_trigger": false, "rationale": "design-review — critique of sketches, not authoring a token canon." },
+  { "query": "Build a design-sprint agenda for next week.", "should_trigger": false, "rationale": "design-sprint-toolkit — workshop planning, off-module." },
+  { "query": "Set up our CI/CD pipeline for the repo.", "should_trigger": false, "rationale": "Build infra, unrelated to a design system." },
+  { "query": "Write the agent's prompt.", "should_trigger": false, "rationale": "prompt-designer — an agent-build layer." },
+  { "query": "Design the information architecture for the hub.", "should_trigger": false, "rationale": "information-architecture-designer — content structure, not visual tokens." },
+  { "query": "Author a PRD for the product.", "should_trigger": false, "rationale": "PRD authoring (Design phase), not a design.md token file." }
+]

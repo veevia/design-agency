@@ -1,0 +1,21 @@
+{
+  "skill": "harness-builder",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Prompt, context spec, and tool contracts exist for a triage agent. Build the runnable harness against 30 eval cases with replay logs.",
+      "expected_output": "Output should be a Harness spec wiring prompt, context, tools, and data into one command that runs the 30-case eval set and emits a numeric score against a gate. It must log 100% of inputs, tool calls, intermediate state, and outputs for replay, stub or gate irreversible actions, isolate failures by case ID, and hand off runs/logs to agent-harness-eval-assist."
+    },
+    {
+      "id": 2,
+      "prompt": "Run a policy agent on golden cases and make failures traceable to individual cases; write-back must not execute.",
+      "expected_output": "A good artifact binds the eval set, reports score versus threshold, and shows per-step logs for each golden case. It should confirm write-back is stubbed behind a human gate, identify failing case IDs, include a run decision \ud83d\udfe2/\ud83d\udfe1/\ud83d\udd34, and never perform a real irreversible write."
+    },
+    {
+      "id": 3,
+      "prompt": "Design the golden eval cases and scoring rubric for the agent, not the runner.",
+      "expected_output": "The skill should not build a harness when the eval itself is missing. It should route to agent-harness-eval-assist for golden cases, thresholds, guardrails, and rubric definition.",
+      "near_miss": true
+    }
+  ]
+}

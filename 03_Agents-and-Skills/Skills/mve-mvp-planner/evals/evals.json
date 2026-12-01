@@ -1,0 +1,21 @@
+{
+  "skill": "mve-mvp-planner",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Before building a workflow product, test if analysts will accept a generated action plan without checking three systems. Scope the smallest experiment.",
+      "expected_output": "Output should be an MVE Plan focused on one riskiest desirability/usability assumption. It must choose the smallest test such as a wizard-of-oz or facade, set a numeric success measure and kill condition before build, list a non-empty scope-out, name the MVE-to-MVP graduation path, record a Traffic-Light decision, and hand off to validation-planner."
+    },
+    {
+      "id": 2,
+      "prompt": "The team wants a full dashboard; propose the minimum experiment to test whether managers act on weekly risk summaries.",
+      "expected_output": "A good plan shrinks the dashboard to the smallest signal-producing test and explicitly does not build the full product. It should define the participant/case count, success and kill thresholds, realistic but fakeable backend scope, out-of-scope list, product owner for the decision, and the result that graduates to MVP."
+    },
+    {
+      "id": 3,
+      "prompt": "We need to prove the graph can answer a 100k-node traversal under 2 seconds.",
+      "expected_output": "The skill should not scope a desirability MVE for a technical feasibility risk. It should route to poc-planner, which owns one-capability spikes, representative data, pass bars, and go/no-go decisions.",
+      "near_miss": true
+    }
+  ]
+}

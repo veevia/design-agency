@@ -1,7 +1,7 @@
 """Generated discovery links: expose catalog capabilities where agent runtimes look for them.
 
 Copilot reads ``.github/{skills,agents,prompts}``; Claude Code reads
-``.claude/{skills,agents,commands}``. Every entry the tool writes is a relative
+``.claude/{skills,agents,commands}``; Codex reads ``.agents/skills``. Every entry the tool writes is a relative
 symlink into a capability source. Unmanaged files (regular files, or links that
 point elsewhere) are never replaced: they are reported as conflicts.
 """
@@ -108,6 +108,9 @@ def plan(root: Path, config: AgencyConfig | None = None, catalog: Catalog | None
 
     for directory in DISCOVERY_DIRS:
         folder = root / directory
+        if folder.parent.is_symlink():
+            result.conflicts.append(f"{folder.parent.relative_to(root)} must be a real directory, not a symlink")
+            continue
         if folder.is_symlink():
             result.conflicts.append(f"{directory} must be a real directory, not a symlink")
             continue

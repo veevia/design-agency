@@ -1,0 +1,15 @@
+schema: agency-plugin/v1
+name: hallmark
+title: Hallmark design review
+summary: Optional visual design guidance for reviewing a web interface, not a default brand.
+kind: skills
+license: MIT
+mount: 03_Agents-and-Skills/Skills/hallmark-kit
+editions:
+  upstream:
+    source: https://github.com/Nutlope/hallmark.git
+    branch: main
+    shallow: true
+    marker: skills/hallmark/SKILL.md
+    provides:
+      skills: [skills/hallmark/SKILL.md]

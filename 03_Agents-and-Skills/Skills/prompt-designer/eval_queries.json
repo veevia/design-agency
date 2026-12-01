@@ -1,0 +1,22 @@
+[
+  { "query": "Write the system prompt for our routing agent \u2014 role, constraints, output contract, examples", "should_trigger": true },
+  { "query": "The agent's output is inconsistent \u2014 tighten the prompt with constraints and a worked example", "should_trigger": true },
+  { "query": "Design the prompt with a typed output contract so downstream parsing is deterministic", "should_trigger": true },
+  { "query": "Author the agent's instructions with a refusal case and enums to mistake-proof it", "should_trigger": true },
+  { "query": "Tune the prompt to the ReAct pattern and add a tricky input\u2192output example", "should_trigger": true },
+  { "query": "Our prompt invents answers \u2014 add a needs_review fallback and explicit always/never constraints", "should_trigger": true },
+  { "query": "Write role + task + constraints for the spec-impact agent's prompt", "should_trigger": true },
+  { "query": "Draft the agent prompt with one worked example and an explicit list of what NOT to do", "should_trigger": true },
+  { "query": "Design the instruction prompt so the common errors are structurally hard to make", "should_trigger": true },
+  { "query": "Make the prompt produce the same output every run \u2014 give it a strict output contract", "should_trigger": true },
+  { "query": "What should the agent remember between steps \u2014 design its context window", "should_trigger": false, "rationale": "Near-miss: shares 'context' but what the agent retains between steps is context-engineer; the prompt only states what context it expects." },
+  { "query": "Design the agent's tools as typed MCP contracts", "should_trigger": false, "rationale": "Near-miss: shares 'contract'/'tools' but the tool layer is mcp-integration-designer; this skill writes the prompt." },
+  { "query": "Build the harness to run the prompt and score it against golden cases", "should_trigger": false, "rationale": "Near-miss: shares 'prompt' but running and scoring it is harness-builder / agent-harness-eval-assist; this skill only authors the prompt." },
+  { "query": "Generate the eval harness to score the agent against the worked examples", "should_trigger": false, "rationale": "Near-miss: shares 'examples' but building the eval harness is agent-harness-eval-assist; the prompt only supplies the output contract it scores." },
+  { "query": "Design the knowledge graph the agent reasons over", "should_trigger": false, "rationale": "ontology-graph-designer \u2014 the reasoning model, not the prompt." },
+  { "query": "Calibrate the confidence number the answer should carry", "should_trigger": false, "rationale": "confidence-calibrator \u2014 scoring confidence, not authoring instructions." },
+  { "query": "Set the human-in-the-loop boundary for the agent's actions", "should_trigger": false, "rationale": "hitl-boundary-designer \u2014 the human/agent boundary, not the prompt text." },
+  { "query": "Define the user's core task and job-to-be-done", "should_trigger": false, "rationale": "Near-miss: shares 'task' but the job-to-be-done is jtbd-creator; the prompt's 'task' is the agent's instruction, not the user's job." },
+  { "query": "QA the generated prototype against the success path", "should_trigger": false, "rationale": "prototype-qa \u2014 checking a prototype, unrelated to prompt design." },
+  { "query": "Review the prompt file change before we merge it", "should_trigger": false, "rationale": "Near-miss: shares 'prompt' but reviewing a change for merge is diff-reviewer; this skill writes the prompt, it doesn't gate the diff." }
+]

@@ -1,0 +1,21 @@
+{
+  "skill": "design-system-author",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Turn a prototype's ad-hoc CSS values into a reusable neutral design.md token canon for future demos.",
+      "expected_output": "Output should be a design.md canon with frontmatter tokens for colors, typography, spacing, radii, and components. Every token needs provenance tags such as [observed], [reported], or [assumed], plus a provenance table, three principles, at least one Traffic-Light decision for drift or brand choice, a de-identification sweep, an inheritance tree, and handoff to ui-creative-technologist."
+    },
+    {
+      "id": 2,
+      "prompt": "Two prototypes disagree on status colors and spacing; reconcile them into one shareable design system with evidence.",
+      "expected_output": "A good artifact reconciles the drift into one token source of truth and documents each value's source with evidence tags. It should include colors, type, layout, components, a Traffic-Light decision with owner plus trigger/expiry if yellow, zero real-brand tokens, and a list of inheriting apps."
+    },
+    {
+      "id": 3,
+      "prompt": "Build the actual interactive copilot prototype screen using the IA and token system.",
+      "expected_output": "The skill should not generate the UI just because design tokens are mentioned. It should route implementation to ui-creative-technologist and limit design-system-author to documenting the token canon and provenance.",
+      "near_miss": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "fde.verification-evidence/v1",
+  "modality": "provenance",
+  "record_id": "eval_summary.provenance",
+  "spec_id": "SPEC-approved-change-request",
+  "spec_hash": "sha256:3d4b33277cecd39cacb79ace51292d830d21abc86a4529fbf991aaa91cd5663f",
+  "result": "pass",
+  "command": "python evals/check_provenance.py --case GOLDEN-030",
+  "observed": "One of one golden-case citations resolved.",
+  "resolved": 1,
+  "total": 1
+}

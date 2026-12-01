@@ -1,0 +1,23 @@
+{
+  "skill": "pain-point-mapper",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Under the committed problem statement 'reviewers see exceptions but cannot tell the next action,' map pains for reviewer, manager, and coordinator roles using findings F1-F5.",
+      "expected_output": "A good pain map is a table where every pain has a role, finding id, evidence tag, intensity, and cross-role flag; unsupported pains are marked [assumed] and cannot top the ranking. It ranks by intensity \u00d7 evidence weight, clusters pains into named problem classes with archetypes, and hands the taxonomy to hmw-opportunity-generator.",
+      "files": ["evals/files/reviewer-pains.json"]
+    },
+    {
+      "id": 2,
+      "prompt": "Stakeholders listed ten complaints about the intake workflow. Ground them in source findings, show which roles feel each pain, and identify the cross-role patterns.",
+      "expected_output": "The artifact should restate feature-shaped complaints as user task pains, cite [observed] or [reported] sources for each, and rank them with visible evidence strength. It should flag pains felt by at least three roles, cluster into problem classes, name the design owner for approval, and exclude unsourced items from scope.",
+      "files": ["evals/files/intake-complaints.json"]
+    },
+    {
+      "id": 3,
+      "prompt": "The ranked pain map is approved; convert the top three pains into open opportunity questions.",
+      "expected_output": "The skill should not keep mapping pains because the source map already exists and the ask is opportunity framing. It should route to hmw-opportunity-generator to create traceable, solution-agnostic HMW statements.",
+      "near_miss": true
+    }
+  ]
+}

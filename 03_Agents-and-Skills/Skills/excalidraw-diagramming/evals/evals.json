@@ -1,0 +1,10 @@
+{
+  "skill_name": "excalidraw-diagramming",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Redraw an imported .excalidraw architecture sketch into a clean token-aligned HTML/SVG plate and verify zero text clipping.",
+      "expected_output": "Normalized node/edge JSON, token-aligned HTML/SVG diagram governed by DESIGN.md, and clean diagram-export-doctor receipt."
+    }
+  ]
+}

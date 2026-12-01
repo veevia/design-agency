@@ -98,7 +98,10 @@ def iter_md(target: Path):
     if target.is_file():
         yield target
     elif target.is_dir():
-        yield from sorted(target.rglob("*.md"))
+        for p in sorted(target.rglob("*.md")):
+            if p.parent.name == "_wiki" and p.name in {"index.md", "_digest.md"}:
+                continue
+            yield p
 
 
 def main(argv: list[str]) -> int:

@@ -187,7 +187,7 @@ def cmd_publish_check(args) -> int:
     print(f"publish check · {config.name} · {args.ref} = {target[:12]} · mode: {config.mode}")
     failed = 0
     _, head = _git_out("rev-parse", "--verify", "HEAD^{commit}")
-    _, dirty = _git_out("status", "--porcelain", "--untracked-files=no")
+    _, dirty = _git_out("status", "--porcelain", "--untracked-files=normal")
     if head != target or dirty:
         print(f"FAIL  the working tree is not a clean checkout of {args.ref}: the tree and template checks would test "
               f"something else (switch to {args.ref} and commit or stash changes)")
@@ -418,7 +418,8 @@ def cmd_plugin_add(args) -> int:
     if not args.no_check:
         rc |= _run(plugins.plugin_state(ROOT, state.profile), "checks", args)
     print("\nNext: review, then commit the plug-in pin and generated links, for example:")
-    print(f"  git add .gitmodules {' '.join([*mounts, str(state.mount)])} agency.yaml .github .claude 03_Agents-and-Skills/INDEX.md"
+    targets = sorted({str(link.path.relative_to(ROOT).parts[0]) for link in discovery.plan(ROOT).desired.values()})
+    print(f"  git add .gitmodules {' '.join([*mounts, str(state.mount)])} agency.yaml {' '.join(targets)} 03_Agents-and-Skills/INDEX.md"
           f" && git commit -m \"feat(plugins): add {state.profile.name}\"")
     return rc
 
@@ -489,7 +490,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="agency", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("status", help="mode, hubs, capabilities, plug-ins and discovery state").set_defaults(fn=cmd_status)
-    p = sub.add_parser("sync", help="generate discovery links (.github/*, .claude/*)")
+    p = sub.add_parser("sync", help="generate discovery links for configured Copilot, Claude and Codex targets")
     p.add_argument("--check", action="store_true", help="report drift without writing")
     p.set_defaults(fn=cmd_sync)
     p = sub.add_parser("check", help="run the full OS review (00_Agentic-OS/agentic-os-review.py)")

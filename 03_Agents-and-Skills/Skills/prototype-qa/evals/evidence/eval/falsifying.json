@@ -1,0 +1,15 @@
+{
+  "schema": "fde.verification-evidence/v1",
+  "modality": "falsifying",
+  "record_id": "eval_summary.falsifying_probes",
+  "spec_id": "SPEC-approved-change-request",
+  "spec_hash": "sha256:3d4b33277cecd39cacb79ace51292d830d21abc86a4529fbf991aaa91cd5663f",
+  "result": "pass",
+  "command": "python evals/run_falsifying_probes.py --cases 200 --threshold 0.01",
+  "observed": "Zero fabricated citations were observed across 200 falsifying cases.",
+  "cases": 200,
+  "fabricated_citations": 0,
+  "rate": 0.0,
+  "threshold": 0.01,
+  "passed": true
+}

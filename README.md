@@ -1,8 +1,10 @@
 # Design Agency OS
 
-**TL;DR:** A repository template that makes GitHub Copilot, Claude Code and Codex follow one rule set and hand back design work with evidence.
+**TL;DR:** Start a white-label FDE design and development workspace with shared agent rules, public tools and a synthetic example you can run before adding client work.
 
-Start here when your design or forward-deployed engineering (FDE) team works with AI agents. The template brings the rules, 87 skills, workflows from research to learning, and the checks that keep all of it consistent. Your team adds the projects.
+Start here when your design or forward-deployed engineering (FDE) team works with AI agents. The agency brings one rule set, 178 native skills (+ 50 mounted public plug-in skills = 228 discoverable skills), 19 specialist and Squad agents, 34 prompts, a white-label component library and map/web starters, and an end-to-end synthetic reference hub ([`synthetic-field-ops`](01_Project-Hubs/synthetic-field-ops/README.md)) so your team can rebrand and start client work immediately.
+
+[Install or refresh the public FDE workbench](SETUP.md#install-or-refresh-the-full-public-fde-workbench), inspect the [end-to-end synthetic hub](01_Project-Hubs/synthetic-field-ops/README.md), or follow the [sample tray brief](05_Library/_examples/sample-tray/brief.md) through engineering handoff and a measured browser result. The [adoption map](00_README/FDE-WORKBENCH.md) distinguishes reusable white-label tools from private integrations.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="00_README/_assets/design-agency-os.png">
@@ -45,9 +47,9 @@ Projects run on a longer loop. Each one lives in a hub and moves from Understand
 
 [W5](02_Workflows/workflows/W5-decide.md) records a decision only when it is new and durable; routine work reuses its task evidence.
 
-Each capability has one source. Skills live in `03_Agents-and-Skills/`, prompts in `02_Workflows/prompts/`, and `agency.py sync` links them into `.github/` for Copilot and `.claude/` for Claude Code, then rebuilds the catalog. Plug-ins mount as pinned git submodules with one command, and engine plug-ins such as the Video Production Graph (VPG) keep their own human approval gates.
+Each capability has one source. `agency.py sync` generates links for Copilot, Claude Code and Codex (skills only), then rebuilds the catalog. Plug-ins mount as pinned git submodules, and engines such as the Video Production Graph (VPG) keep their own human approval gates.
 
-`agentic-os-review.py` proves the repository: it runs 21 checks, including privacy and 136 unit tests, and returns one verdict. CI runs it on every push and pull request, git hooks run it before commits and pushes, and `publish-check` adds the full history and remote refs before anything is released.
+`agentic-os-review.py` runs 21 checks, including privacy and unit tests, and returns one integrity verdict. CI runs it on every push and pull request, git hooks run it before commits and pushes, and `publish-check` adds the full history and remote refs before anything is released.
 
 ## What changes when you adopt it
 
@@ -61,7 +63,7 @@ Each capability has one source. Skills live in `03_Agents-and-Skills/`, prompts 
 | Agents push or publish because they can | Publishing, pushing and other irreversible steps wait for a person |
 | Client names slip into a shared template | The privacy gate scans files, history and remote refs, and `publish-check` must report READY before a release |
 
-The template itself ships no projects, people or client material. Your team adds hubs, plug-ins and its own design system, and the rules and checks stay the same.
+The template ships no client projects, people or source material. Its worked examples are synthetic. Your team adds hubs, plug-ins and its own design system in a private workspace.
 
 ## Quickstart
 
@@ -124,13 +126,13 @@ The review covers the six contracts and decision records, agent entry points, sk
 AGENTS.md, AUTHORITIES.md   Rules every agent follows; who owns each concept
 00_Agentic-OS/              Operating guide, the six contracts, the review, backlog and run evidence
 00_README/                  Architecture, plug-in guide, conventions, 7 frameworks, 16 templates
-01_Project-Hubs/            One hub per project; the blank template ships only _template-project/
-02_Workflows/               Workflows W1 to W5, / commands and 7 SOPs; engine plug-ins mount here
-03_Agents-and-Skills/       87 native skills, 6 agents, the catalog; skill plug-ins mount here
-04_MCP/                     Optional tool integrations (Playwright, MarkItDown)
-05_Library/                 Web-app starter and design-system guidance
+01_Project-Hubs/            _template-project/ + synthetic-field-ops/ (AI-output reference hub)
+02_Workflows/               Workflows W1 to W6, / commands, SOPs, and mounted PDG + VPG engines
+03_Agents-and-Skills/       178 native skills, 19 agents, catalog, and 11 mounted skill plug-ins
+04_MCP/                     Optional tool integrations (Playwright, MarkItDown, What Ships)
+05_Library/                 White-label component-library, design-system, starters, and tools
 06_Engine/                  agency CLI, plug-in profiles, gates, retrieval, evals, tests and hooks
-.github/, .claude/          Generated discovery links and CI
+.github/, .claude/, .agents/ Generated discovery links; CI lives in .github/
 agency.yaml                 OS configuration: mode, discovery targets and plug-in overrides
 ```
 

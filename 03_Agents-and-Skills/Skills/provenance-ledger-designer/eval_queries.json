@@ -1,0 +1,22 @@
+[
+  { "query": "Design the evidence ledger so every shown claim traces to a source", "should_trigger": true },
+  { "query": "Our agent shows facts with no citations \u2014 build the provenance ledger (claim \u00d7 source \u00d7 confidence \u00d7 trust-class)", "should_trigger": true },
+  { "query": "Stamp a trust class on each source: trusted vs untrusted-retrieved, for injection defense", "should_trigger": true },
+  { "query": "Make the agent refuse to show any unsourced claim as fact", "should_trigger": true },
+  { "query": "Add a provenance row per claim with its source and a High/Medium/Low confidence grade", "should_trigger": true },
+  { "query": "Retrieved web content is treated like trusted data \u2014 fix that with a trust class", "should_trigger": true },
+  { "query": "Design the ledger the grounding critic will later enforce", "should_trigger": true },
+  { "query": "Every recommendation needs a traceable source \u2014 design the evidence ledger", "should_trigger": true },
+  { "query": "Tie each displayed claim to a source and a confidence grade in a structured ledger", "should_trigger": true },
+  { "query": "Set up the trust_class field so attacker-influenced content is never followed as instructions", "should_trigger": true },
+  { "query": "Calibrate the confidence number itself \u2014 the composite score", "should_trigger": false, "rationale": "Near-miss: shares 'confidence' but calibrating the score is confidence-calibrator; this skill reads that number into the ledger row." },
+  { "query": "Build the gate that enforces provenance and refuses ungrounded actions", "should_trigger": false, "rationale": "Near-miss: shares 'provenance' but the enforcing gate is grounding-critic-designer (downstream); this skill designs the ledger it enforces." },
+  { "query": "The agent shows no factual claims \u2014 it's pure UI chrome", "should_trigger": false, "rationale": "Near-miss: shares 'claims' but with nothing to ground there is no ledger to design." },
+  { "query": "Tag the research findings as observed, reported, or assumed", "should_trigger": false, "rationale": "Near-miss: shares 'evidence'/'reported' but tagging research findings is evidence-tagging (Understand); the ledger is the agent's runtime provenance record." },
+  { "query": "Set the human-in-the-loop approval boundary", "should_trigger": false, "rationale": "hitl-boundary-designer \u2014 the human/agent boundary, not the evidence ledger." },
+  { "query": "Model the domain entities grounded in real data sources", "should_trigger": false, "rationale": "Near-miss: shares 'sources'/'grounded' but modeling entities is ontology-graph-designer, not the per-claim ledger." },
+  { "query": "Write the system prompt for the agent", "should_trigger": false, "rationale": "prompt-designer \u2014 prompt authoring, unrelated to provenance." },
+  { "query": "Generate the prototype UI that renders the evidence ledger panel", "should_trigger": false, "rationale": "Near-miss: shares 'evidence'/'ledger' but rendering it in the UI is ui-creative-technologist; this skill designs the ledger's data model." },
+  { "query": "Review the code change before we merge", "should_trigger": false, "rationale": "diff-reviewer \u2014 reviewing a change, not designing provenance." },
+  { "query": "Plan a PoC to prove the retrieved-content pipeline is fast enough", "should_trigger": false, "rationale": "Near-miss: shares 'retrieved' but a feasibility spike is poc-planner, not provenance design." }
+]

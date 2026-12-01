@@ -1,0 +1,22 @@
+[
+  { "query": "Our agent shows a 92% confidence score but it's just asserted — make it actually calibrated.", "should_trigger": true },
+  { "query": "Define the confidence formula and set the threshold below which the agent defers to a human.", "should_trigger": true },
+  { "query": "Set the assert / flag / refuse bands and an ECE target for the copilot's confidence.", "should_trigger": true },
+  { "query": "The agent acts on a confidence number but there's no autonomy threshold separating auto-run from defer-to-human.", "should_trigger": true },
+  { "query": "Turn our confidence display from a vibe into a measured, calibrated number.", "should_trigger": true },
+  { "query": "What factors and weights — coverage, linkage, freshness — should compose the agent's confidence, and where's the refuse floor?", "should_trigger": true },
+  { "query": "We need a calibration target so 'high confidence' is empirically right that often.", "should_trigger": true },
+  { "query": "Pin the autonomy threshold the trust boundary will gate the agent's actions on.", "should_trigger": true },
+  { "query": "Design the confidence bands (assert ≥0.90 / flag 0.75–0.90 / refuse <0.75) for the agent's decisions.", "should_trigger": true },
+  { "query": "Our copilot guesses below 0.75 — set a refuse floor so it says 'I don't know' instead of fabricating.", "should_trigger": true },
+  { "query": "Draw the reversibility boundary between the agent's auto-run and human-commit actions.", "should_trigger": false, "rationale": "Near-miss: this module reads the boundary but doesn't draw it — that's hitl-boundary-designer (shares 'threshold','human','auto-run')." },
+  { "query": "Measure the agent's calibration error empirically against ground truth and report the ECE.", "should_trigger": false, "rationale": "Near-miss: this module sets the target; measuring it is agentic-eval-harness (shares 'calibration')." },
+  { "query": "Design the grounding critic that vetoes an ungrounded action before commit.", "should_trigger": false, "rationale": "grounding-critic-designer enforces the threshold; this module only defines the number." },
+  { "query": "Build the provenance ledger that records every claim's source and freshness.", "should_trigger": false, "rationale": "provenance-ledger-designer — a different trust module this one reads from." },
+  { "query": "Help me boost the sales team's confidence in the new product launch.", "should_trigger": false, "rationale": "Literal 'confidence' but human morale, not an agent's calibrated score." },
+  { "query": "Tune the model's temperature and sampling parameters for better output.", "should_trigger": false, "rationale": "Decoding config, not confidence calibration in the trust sense." },
+  { "query": "Write the agent's system prompt and tool instructions.", "should_trigger": false, "rationale": "prompt-designer — an agent-build layer, not the confidence spec." },
+  { "query": "How confident are we in hitting the Q3 roadmap dates?", "should_trigger": false, "rationale": "Literal 'confident' about planning, not an agent metric." },
+  { "query": "Compute statistical confidence intervals for our A/B experiment results.", "should_trigger": false, "rationale": "Near-miss: 'confidence' as experiment statistics, not an agent's autonomy threshold — that's experiment-planner / validation." },
+  { "query": "Set up the human control surface UI for when the agent pauses for approval.", "should_trigger": false, "rationale": "hitl-interaction-designer — the interaction layer, not the confidence number." }
+]

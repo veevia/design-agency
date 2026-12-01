@@ -1,0 +1,20 @@
+[
+  { "query": "create a persona from these user interviews", "should_trigger": true },
+  { "query": "who is our primary user, grounded in actual evidence not guesses?", "should_trigger": true },
+  { "query": "build an archetype that owns the buying decision for our copilot", "should_trigger": true },
+  { "query": "synthesize these findings into two evidence-backed personas", "should_trigger": true },
+  { "query": "I need a research-backed user profile for warehouse supervisors", "should_trigger": true },
+  { "query": "make a persona with a named decision it actually owns", "should_trigger": true },
+  { "query": "turn this interview data into user archetypes for the design team", "should_trigger": true },
+  { "query": "define the real decision-maker we're designing this assistant for", "should_trigger": true },
+  { "query": "draft personas from the discovery research, each with a verbatim quote", "should_trigger": true },
+  { "query": "write a fictional character bio for our brand mascot", "should_trigger": false, "rationale": "persona-shaped but not a research user archetype" },
+  { "query": "build the user profile settings page UI in React", "should_trigger": false, "rationale": "shares 'user/profile'; it's code" },
+  { "query": "what's the job-to-be-done here?", "should_trigger": false, "rationale": "jtbd-creator" },
+  { "query": "make a journey map for this persona", "should_trigger": false, "rationale": "journey-mapping-creator" },
+  { "query": "segment our customers by revenue band", "should_trigger": false, "rationale": "analytics, not persona" },
+  { "query": "write marketing copy aimed at this audience", "should_trigger": false, "rationale": "content-designer" },
+  { "query": "set up SSO and user accounts in the database", "should_trigger": false },
+  { "query": "interview users to gather the raw research data", "should_trigger": false, "rationale": "uxr-assist (upstream)" },
+  { "query": "summarize the personas we already have into one slide", "should_trigger": false }
+]

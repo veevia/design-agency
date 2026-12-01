@@ -1,0 +1,21 @@
+{
+  "skill": "data-integration-designer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design data integration for an audit-summary agent that reads cases, policies, and evidence files, and may append review notes.",
+      "expected_output": "Output should include a Data Integration table listing each source as read/write with access path, owner, freshness, class, and gate. It should classify append-notes as recoverable, gate any status update as irrecoverable, define stale-source degradation, log reads/writes for audit, and hand off to harness-builder."
+    },
+    {
+      "id": 2,
+      "prompt": "Our agent should update account records after scoring risk. Specify read/write plumbing and gates based on the data-reality map.",
+      "expected_output": "A good spec names every source path, owner, and freshness value rather than assuming data exists. It must classify record update as an irrecoverable write behind a named human gate, define low-confidence behavior when sources are stale, and provide the harness handoff."
+    },
+    {
+      "id": 3,
+      "prompt": "Define a property-graph ontology for suppliers, materials, and policies with traversal paths.",
+      "expected_output": "The skill should not model entities and graph traversals as data plumbing. It should route the request to ontology-graph-designer and reserve data-integration-designer for source access paths, freshness, owners, and write gates.",
+      "near_miss": true
+    }
+  ]
+}

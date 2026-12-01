@@ -1,0 +1,21 @@
+execute_conformance:
+  spec_ref:
+    id: SPEC-approved-change-request
+    version: 1
+    content_hash: sha256:3d4b33277cecd39cacb79ace51292d830d21abc86a4529fbf991aaa91cd5663f
+  interaction_model:
+    kind: task-focused-card
+    rationale: The approved journey is review then decide, so one evidence-backed action card is the shortest path.
+    journeys: [JNY-030]
+  ia:
+    nodes:
+      - {id: IA-001, label: Case review, journeys: [JNY-030], journey_step: Review, requirements: [REQ-030], state_destinations: [STATE-030]}
+    actions:
+      - {id: ACTION-001, node: IA-001, requirement: REQ-030, acceptance: [AC-030], destination: STATE-030}
+    recovery_paths: []
+  prototype:
+    routes:
+      - {id: ROUTE-001, node: IA-001, requirements: [REQ-030], interactions: [UX-030], states: [STATE-030]}
+    deferred: []
+    activity_summary: {rationale: Show attributed evidence beside the approved action., evidence: [EVID-030], confidence: Not applicable to this deterministic fixture., uncertainty: None declared.}
+  orphan_report: {nodes: [], p0_requirements: [], required_states: []}

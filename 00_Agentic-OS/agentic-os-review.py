@@ -26,9 +26,15 @@ ROOT = Path(__file__).resolve().parents[1]
 ENGINE = ROOT / "06_Engine"
 sys.path.insert(0, str(ENGINE))
 
-from agency.config import ConfigError, load_config  # noqa: E402
-from agency.catalog import binding_coverage, build_catalog, companion_hint  # noqa: E402
-from agency.plugins import load_profiles, plugin_states, requirement_issues, resolve_python, run_checks  # noqa: E402
+from agency.catalog import binding_coverage, build_catalog, companion_hint
+from agency.config import ConfigError, load_config
+from agency.plugins import (
+    load_profiles,
+    plugin_states,
+    requirement_issues,
+    resolve_python,
+    run_checks,
+)
 
 PY = sys.executable
 DECISIONS = "03_Agents-and-Skills/Skills/traffic-light-decisions/scripts/check_decision.py"
@@ -38,6 +44,13 @@ TEST_SUITES = [
     "06_Engine/tests",
     "06_Engine/retrieval/tests",
     "03_Agents-and-Skills/Skills/traffic-light-decisions/tests",
+    "03_Agents-and-Skills/Skills/design-system-as-infrastructure/tests",
+    "03_Agents-and-Skills/Skills/security-scan/tests",
+    "03_Agents-and-Skills/Skills/spec-driven-development/tests",
+    "03_Agents-and-Skills/Skills/prd-author/tests",
+    "03_Agents-and-Skills/Skills/information-architecture-designer/tests",
+    "03_Agents-and-Skills/Skills/prototype-qa/tests",
+    "03_Agents-and-Skills/Skills/framework-handoff/tests",
 ]
 
 
@@ -230,7 +243,7 @@ def review(fast: bool) -> list[Row]:
                     PY, "06_Engine/harness/check-capability-map.py"),
         command_row("Capability catalog current", "MUST", "03_Agents-and-Skills/INDEX.md matches sources",
                     PY, "06_Engine/harness/build-skill-index.py", "--check"),
-        command_row("Discovery links in sync", "MUST", ".github/* and .claude/* match the catalog",
+        command_row("Discovery links in sync", "MUST", "configured runtime links match the catalog",
                     PY, "06_Engine/scripts/agency.py", "sync", "--check"),
         *plugins_row(),
         bindings_row(),

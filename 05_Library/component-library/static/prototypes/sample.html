@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Standalone HTML prototype sample</title>
+    <style>
+      :root {
+        --canvas: #fafafa;
+        --surface: #ffffff;
+        --ink: #171717;
+        --muted: #4d4d4d;
+        --line: #ebebeb;
+        --primary: #171717;
+        --on-primary: #ffffff;
+        --accent-soft: #ebf5ff;
+        --accent: #0761d1;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        background: var(--canvas);
+        color: var(--ink);
+        font-family: "Geist Variable", "Segoe UI", sans-serif;
+      }
+
+      main {
+        width: min(760px, calc(100% - 48px));
+        padding: 32px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface);
+      }
+
+      p {
+        max-width: 62ch;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .eyebrow {
+        color: var(--accent);
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin-bottom: 8px;
+        font-size: clamp(2rem, 5vw, 3rem);
+        line-height: 1;
+        letter-spacing: -0.05em;
+      }
+
+      .gate {
+        margin: 24px 0;
+        padding: 16px;
+        border-radius: 8px;
+        background: var(--accent-soft);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      button {
+        min-height: 44px;
+        padding: 0 20px;
+        border: 1px solid var(--primary);
+        border-radius: 6px;
+        background: var(--primary);
+        color: var(--on-primary);
+        font: inherit;
+      }
+
+      button.secondary {
+        background: var(--surface);
+        color: var(--ink);
+      }
+
+      button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">HTML-only prototype</p>
+      <h1>Human review gate</h1>
+      <p>
+        The full prototype remains a directly openable HTML document. Storybook
+        catalogs the reference without becoming its runtime or source of truth.
+      </p>
+      <div class="gate">
+        <strong>Decision pending</strong>
+        <p>
+          The agent summarized the evidence and paused before the consequential
+          action.
+        </p>
+      </div>
+      <div class="actions">
+        <button type="button">Approve</button>
+        <button class="secondary" type="button">Request changes</button>
+      </div>
+    </main>
+  </body>
+</html>

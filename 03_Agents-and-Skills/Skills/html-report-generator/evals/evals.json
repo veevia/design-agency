@@ -1,0 +1,21 @@
+{
+  "skill": "html-report-generator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Turn these evidence-tagged survey findings into a single de-identified HTML readout for executives.",
+      "expected_output": "Output should be a single-file HTML report with hero/TL;DR, exactly three leading KPIs computed from the underlying n, evidence panels, at least four persona cards, an intensity matrix, and finding-to-opportunity rows. It must preserve evidence tags, inherit design-system tokens, invent zero numbers, pass a de-identification sweep, and name the research lead as approver."
+    },
+    {
+      "id": 2,
+      "prompt": "Render a research synthesis into one shareable report with the core gap in three numbers and a matrix by persona.",
+      "expected_output": "A good report computes all three numbers from the provided data and traces each figure to a source. It should include branded components, persona matrix, evidence-tagged findings ending in How Might We opportunities, zero real organization names, and a clear downstream handoff for stakeholder review."
+    },
+    {
+      "id": 3,
+      "prompt": "Design the information architecture for a product navigation based on a controlled vocabulary.",
+      "expected_output": "The skill should not generate an HTML report for a navigation-structure task. It should route to information-architecture-designer, which owns task-flow structure, canonical labels, depth, and primary-action reachability.",
+      "near_miss": true
+    }
+  ]
+}

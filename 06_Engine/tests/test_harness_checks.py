@@ -26,6 +26,12 @@ class HygieneTests(unittest.TestCase):
     def test_clean_template(self):
         self.assertEqual(HYGIENE.check(self.root), [])
 
+    def test_unlabeled_source_cannot_be_shipped_in_the_blank_intake(self):
+        write(self.root / "01_Project-Hubs/_template-project/00_context_intake/notes.md", "Generic title.\n")
+        self.assertTrue(any("template raw intake" in p for p in HYGIENE.check(self.root)))
+        set_mode(self.root, "workspace")
+        self.assertFalse(any("template raw intake" in p for p in HYGIENE.check(self.root)))
+
     def test_template_mode_rules(self):
         write(self.root / "01_Project-Hubs/example-project/README.md", "# Example project\n")
         write(self.root / "notes_TENANT.md", "customer label\n")

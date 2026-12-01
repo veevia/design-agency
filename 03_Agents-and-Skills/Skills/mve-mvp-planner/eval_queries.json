@@ -1,0 +1,22 @@
+[
+  { "query": "Scope the smallest experiment that tests our riskiest assumption before we over-build", "should_trigger": true },
+  { "query": "Design an MVE with a success measure and a kill condition set before we build it", "should_trigger": true },
+  { "query": "We're about to build the whole product \u2014 what's the minimum viable experiment to validate desirability first?", "should_trigger": true },
+  { "query": "Name the MVE\u2192MVP path: what result graduates this experiment into a real product bet?", "should_trigger": true },
+  { "query": "Plan the leanest test for the assumption that reviewers will act on the card", "should_trigger": true },
+  { "query": "What's the smallest build that gives a real signal \u2014 could a wizard-of-oz do it?", "should_trigger": true },
+  { "query": "Bound the MVE scope and list explicitly what it does NOT include", "should_trigger": true },
+  { "query": "Set the success metric and kill threshold for our lean experiment before building anything", "should_trigger": true },
+  { "query": "Scope the minimum viable experiment for the riskiest desirability assumption", "should_trigger": true },
+  { "query": "Help me avoid over-building \u2014 define the smallest test that retires the biggest risk", "should_trigger": true },
+  { "query": "Plan a throwaway experiment to prove the technical feasibility of the query", "should_trigger": false, "rationale": "Near-miss: shares 'experiment' but a technical-feasibility spike is poc-planner; MVE tests desirability/usability risk, not feasibility." },
+  { "query": "Write the full validation plan and test method for the prototype", "should_trigger": false, "rationale": "Near-miss: shares 'validation' but the full validation plan is validation-planner; MVE only scopes the smallest experiment." },
+  { "query": "We haven't even identified the riskiest assumption yet \u2014 map the unknowns first", "should_trigger": false, "rationale": "Near-miss: shares 'riskiest'/'assumption' but mapping unknowns is known-unknown-mapper (Identify); MVE needs the assumption already named." },
+  { "query": "Build the production-ready feature with full error handling and observability", "should_trigger": false, "rationale": "deployment-readiness-assist \u2014 hardening a real build, the opposite of the smallest experiment." },
+  { "query": "QA the generated prototype against the accessibility bar", "should_trigger": false, "rationale": "prototype-qa \u2014 checking a prototype, not scoping an experiment." },
+  { "query": "Design the UI prototype to put in front of users", "should_trigger": false, "rationale": "ui-creative-technologist \u2014 generating the prototype, not planning the MVE." },
+  { "query": "Calibrate the confidence score the agent reports", "should_trigger": false, "rationale": "confidence-calibrator \u2014 scoring confidence, unrelated to experiment scoping." },
+  { "query": "Run the five-act user interview script", "should_trigger": false, "rationale": "An interview method, not an MVE plan." },
+  { "query": "Plan the proof-of-concept experiment for the feasibility risk", "should_trigger": false, "rationale": "Near-miss: shares 'experiment'/'risk' but a feasibility PoC is poc-planner; MVE is for desirability risk." },
+  { "query": "Write the system prompt for the agent", "should_trigger": false, "rationale": "prompt-designer \u2014 prompt authoring, unrelated to MVE scoping." }
+]

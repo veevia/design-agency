@@ -5,11 +5,10 @@ name: design-agency
 
 # template  — the blank harness: 01_Project-Hubs holds only _template-project and no plug-in is mounted.
 # workspace — a repository doing real work. `agency.py hub new` and `agency.py plugin add` switch this for you.
-mode: template
-
+mode: workspace
 discovery:
-  # Runtimes that receive generated discovery links: copilot (.github/*) and/or claude (.claude/*).
-  targets: [copilot, claude]
+  # Codex receives portable skills only; prompts and agent definitions keep their runtime-specific formats.
+  targets: [copilot, claude, codex]
 
 # Plug-ins are plugged in when their mount is checked out (`agency.py plugin add <name>`); no flag to flip.
 # Optional per-plug-in overrides:

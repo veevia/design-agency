@@ -1,0 +1,22 @@
+[
+  { "query": "verify these screens meet WCAG 2.1 AA before we sign off", "should_trigger": true },
+  { "query": "is the supplier dashboard fully operable with the keyboard alone? confirm it", "should_trigger": true },
+  { "query": "run axe on the running app and list every contrast and ARIA violation", "should_trigger": true },
+  { "query": "check our focus order is logical and focus moves to the error toast on failure", "should_trigger": true },
+  { "query": "measure the confidence badge contrast — is it at least 4.5:1?", "should_trigger": true },
+  { "query": "we claim this UI is accessible; prove it with keyboard and screen-reader evidence", "should_trigger": true },
+  { "query": "before user testing, confirm the loading, error, and empty states are announced", "should_trigger": true },
+  { "query": "do an a11y pass on app/dashboard/page.tsx — roles, names, and target sizes", "should_trigger": true },
+  { "query": "the Approve button can't be reached by Tab — audit the whole flow for accessibility", "should_trigger": true },
+  { "query": "gate this prototype on WCAG AA conformance before it merges", "should_trigger": true },
+  { "query": "review this PR across correctness, readability, and architecture before merge", "should_trigger": false, "rationale": "code-review-and-quality; shares 'merge' but wants a five-axis code review, not a WCAG check" },
+  { "query": "the scoring job throws an unhandled error intermittently — triage it to a root cause and guard it", "should_trigger": false, "rationale": "debugging-and-error-recovery; shares 'error' but is failure triage, not accessibility" },
+  { "query": "verify the running app's network calls and console are clean at runtime", "should_trigger": false, "rationale": "browser-testing-with-devtools; shares 'running'/'app' but checks runtime health, not WCAG" },
+  { "query": "profile the page and pull LCP under 2.5s", "should_trigger": false, "rationale": "performance-optimization; speed, not accessibility" },
+  { "query": "harden the auth flow against the OWASP Top 10", "should_trigger": false, "rationale": "security-and-hardening; safety, not WCAG conformance" },
+  { "query": "gate the agent's recommendations against our golden cases", "should_trigger": false, "rationale": "agentic-eval-harness; output gating, not UI accessibility" },
+  { "query": "simplify this 600-line function without changing behavior", "should_trigger": false, "rationale": "code-simplification; refactor, not an a11y audit" },
+  { "query": "write the empty-state and error copy for the inbox", "should_trigger": false, "rationale": "content-writing; copy, not accessibility verification" },
+  { "query": "what's our design POV for the supplier-risk product?", "should_trigger": false, "rationale": "design-pov-author; strategy, not a WCAG check" },
+  { "query": "map the JTBD for the procurement lead", "should_trigger": false, "rationale": "jtbd-creator; discovery, not accessibility" }
+]

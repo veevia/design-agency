@@ -1,0 +1,21 @@
+{
+  "skill": "spec-driven-development",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Start a new agentic product for exception triage. We have archetypes A1 reviewer, A2 manager, A3 governance owner and problem classes PC1 action ambiguity, PC2 impact visibility, PC3 audit confidence. Write the spec before build.",
+      "expected_output": "A good product spec includes objective, served archetypes/problem classes, Always/Ask first/Never boundaries, input schema, output artifact schema, agents, guardrails, and a coverage matrix tying every element to A#/PC# with evidence tags where relevant. It defines checkable gates for each lifecycle stage, names the human approver, saves as _spec.md, and hands release detail to prd-author."
+    },
+    {
+      "id": 2,
+      "prompt": "We are about to build a multi-stage research-to-PRD assistant without an agreed I/O contract. Create the source-of-truth spec and stage gates.",
+      "expected_output": "The artifact should be a living spec, not post-build documentation: one objective, explicit inputs, outputs as contract artifacts, non-empty boundary tiers, derived agents/guardrails, and five checkable stage decision gates. It should include coverage for all primary archetypes and top problem classes, approval owner, and a traffic-light sign-off."
+    },
+    {
+      "id": 3,
+      "prompt": "The product spec and POV are approved; now write the detailed release PRD with non-goals, success metrics, and rollback triggers.",
+      "expected_output": "The skill should not duplicate release PRD authoring once the E2E spec exists. It should route to prd-author, which owns the TL;DR, requirements, non-goals, metrics, rollback trigger, and engineering handoff.",
+      "near_miss": true
+    }
+  ]
+}

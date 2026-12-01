@@ -1,0 +1,21 @@
+{
+  "skill": "documentation-and-adrs",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The team chose between a managed store and an embedded index for retrieval, and the choice may be revisited if latency grows. Draft the ADR.",
+      "expected_output": "A good artifact is an ADR with a stable NNNN-slug ID, context and forces, at least two options with pros and cons, the chosen option, and consequences including what gets harder. Because the decision is provisional, it includes a Traffic-Light yellow status with a concrete trigger, expiry date, owner, and links to the governed docs or code."
+    },
+    {
+      "id": 2,
+      "prompt": "We are setting an autonomy boundary for an internal recommendation agent and reviewers disagree about full auto versus recommend-only. Capture the decision so it is not re-litigated.",
+      "expected_output": "A good artifact records the decision as an ADR with named disagreement, options and trade-offs, the selected autonomy level, consequences, and a Traffic-Light status. It also links any public interface or operational docs needed by downstream launch, and makes clear the decision owner is the human approver."
+    },
+    {
+      "id": 3,
+      "prompt": "Write a usage guide for a simple helper endpoint; there was no architectural choice and no serious alternative considered.",
+      "expected_output": "The skill should not force an ADR for a trivial, reversible documentation request. It should route to API reference or inline documentation, noting that a commit message is enough unless a consequential choice with alternatives appears.",
+      "near_miss": true
+    }
+  ]
+}

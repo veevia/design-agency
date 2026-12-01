@@ -1,0 +1,22 @@
+[
+  { "query": "show me why this bet compounds instead of just shipping once", "should_trigger": true },
+  { "query": "map the loop: detect to assess to act to learn, and show where it feeds back", "should_trigger": true },
+  { "query": "our strategy feels like a funnel — turn it into a real flywheel and find the weak link", "should_trigger": true },
+  { "query": "why does value grow with use here? diagram the reinforcing stages", "should_trigger": true },
+  { "query": "name the stage most likely to break our growth loop", "should_trigger": true },
+  { "query": "my exec asked how this gets stronger over time — map the compounding mechanism", "should_trigger": true },
+  { "query": "we chose the bet; now show the self-reinforcing cycle behind it", "should_trigger": true },
+  { "query": "lay out the flywheel stages and tell me which one is the weakest reinforcing link", "should_trigger": true },
+  { "query": "is this actually a flywheel or just a sequence? make the feedback loop explicit", "should_trigger": true },
+  { "query": "diagram how each turn makes the next cheaper for this data-feedback bet", "should_trigger": true },
+  { "query": "we haven't chosen the bet yet — help us prioritize which one to pursue", "should_trigger": false, "rationale": "near-miss: shares 'bet' but selecting the bet is pathfinder-prioritizer, upstream of mapping a loop" },
+  { "query": "this is about uncertainty, not compounding — map the knowns and unknowns", "should_trigger": false, "rationale": "near-miss: shares 'compounding' but an uncertainty map is known-unknown-mapper" },
+  { "query": "turn the strategy into a concrete concept to test", "should_trigger": false, "rationale": "near-miss: shares 'strategy' but making it tangible is concept-creator" },
+  { "query": "rank our opportunities into a build backlog", "should_trigger": false, "rationale": "pathfinder-prioritizer" },
+  { "query": "define the overall strategy and the bets in the first place", "should_trigger": false, "rationale": "near-miss: shares 'strategy'/'bet' but framing the strategy is strategy-assist" },
+  { "query": "convert these pains into How-Might-We questions", "should_trigger": false, "rationale": "hmw-opportunity-generator" },
+  { "query": "fix the flywheel-animation CSS on our marketing page", "should_trigger": false, "rationale": "near-miss: 'flywheel' but this is unrelated front-end code" },
+  { "query": "map the user journey from trigger to goal", "should_trigger": false, "rationale": "journey-mapping-creator" },
+  { "query": "write the falsifiable hypothesis with a kill condition", "should_trigger": false, "rationale": "hypothesis-creator" },
+  { "query": "schedule a strategy offsite for next quarter", "should_trigger": false, "rationale": "near-miss: 'strategy' but this is scheduling/ops" }
+]

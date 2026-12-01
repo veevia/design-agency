@@ -1,0 +1,22 @@
+[
+  { "query": "write the failing test first, then implement the confidence-cap rule", "should_trigger": true },
+  { "query": "drive this new endpoint test-first — red, green, refactor", "should_trigger": true },
+  { "query": "the bug fix has to ship with a reproduction test that failed before and passes after", "should_trigger": true },
+  { "query": "I want a falsifiable spec before I trust this agent's confidence output", "should_trigger": true },
+  { "query": "encode the expected agent behavior as golden eval cases before anyone trusts it", "should_trigger": true },
+  { "query": "no production line lands without a test that can fail — let's TDD this", "should_trigger": true },
+  { "query": "our suite is top-heavy with e2e; rebalance toward the 80/15/5 pyramid", "should_trigger": true },
+  { "query": "turn this requirement into a test that fails for the right reason first", "should_trigger": true },
+  { "query": "prove-it: commit the red-run output alongside the fix for this defect", "should_trigger": true },
+  { "query": "write the unit test that pins `confidence <= 60 when citations_verified < 1` before coding it", "should_trigger": true },
+  { "query": "this bug already shipped and is crashing intermittently — triage it to a root cause and guard it", "should_trigger": false, "rationale": "debugging-and-error-recovery; shares 'bug'/'test' but triages an active failure, not test-first new work" },
+  { "query": "gate the agent's whole output stream against the golden-case harness and guardrails", "should_trigger": false, "rationale": "agentic-eval-harness; shares 'golden'/'cases'/'agent'/'eval' but gates the stream, not authoring a single spec" },
+  { "query": "review this code change across five quality axes before merge", "should_trigger": false, "rationale": "code-review-and-quality; shares 'code' but reviews a diff, not writing a failing test" },
+  { "query": "verify the running app's behavior in a real browser with DevTools", "should_trigger": false, "rationale": "browser-testing-with-devtools; shares 'behavior' but is runtime verification, not a failing-first spec" },
+  { "query": "harden this change against OWASP and SSRF", "should_trigger": false, "rationale": "security-and-hardening; hardening, not test-first development" },
+  { "query": "profile and optimize LCP under 2.5s", "should_trigger": false, "rationale": "performance-optimization; speed, not a failing test" },
+  { "query": "audit the UI for WCAG keyboard operability", "should_trigger": false, "rationale": "accessibility-verification; a11y, not TDD" },
+  { "query": "simplify this over-complex module without changing behavior", "should_trigger": false, "rationale": "code-simplification; behavior-preserving refactor, not test-first new code" },
+  { "query": "write the empty-state copy for the inbox", "should_trigger": false, "rationale": "content-writing; copy, not a test spec" },
+  { "query": "what's the JTBD for the procurement lead?", "should_trigger": false, "rationale": "jtbd-creator; discovery, not TDD" }
+]

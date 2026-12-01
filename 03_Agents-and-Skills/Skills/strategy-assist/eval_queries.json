@@ -1,0 +1,22 @@
+[
+  { "query": "we have a prioritized bet — help me pick the right strategy frame", "should_trigger": true },
+  { "query": "not sure if I need a flywheel, an uncertainty map, or a concept — route me", "should_trigger": true },
+  { "query": "which strategy module fits this question?", "should_trigger": true },
+  { "query": "turn this framed, prioritized bet into a strategic frame — where do I start?", "should_trigger": true },
+  { "query": "dispatch a subagent to exactly one strategy capability", "should_trigger": true },
+  { "query": "choose between flywheel-mapper, known-unknown-mapper, and concept-creator for me", "should_trigger": true },
+  { "query": "the bet is framed and prioritized; what strategic frame comes next?", "should_trigger": true },
+  { "query": "route this strategy question to a single atomic module, not a 3-in-1 bundle", "should_trigger": true },
+  { "query": "is this a compounding-loop question or a what-don't-we-know question? pick the frame", "should_trigger": true },
+  { "query": "we need a strategic frame for this bet but haven't decided which one", "should_trigger": true },
+  { "query": "map the growth flywheel for this product", "should_trigger": false, "rationale": "flywheel-mapper directly; near-miss shares 'flywheel' but the frame is already chosen — don't route" },
+  { "query": "build the known-unknown uncertainty map", "should_trigger": false, "rationale": "known-unknown-mapper directly; near-miss shares 'known'/'unknown' but module is known" },
+  { "query": "create the concept for this idea", "should_trigger": false, "rationale": "concept-creator directly; near-miss shares 'concept' but the frame is already chosen" },
+  { "query": "the bet isn't framed or prioritized yet — go frame it", "should_trigger": false, "rationale": "framing/prioritization clusters; near-miss shares 'prioritized'/'framed' but strategy comes after" },
+  { "query": "write the build spec / PRD", "should_trigger": false, "rationale": "prd-author; a build spec, not a strategy frame" },
+  { "query": "route the framing need to the right module", "should_trigger": false, "rationale": "problem-definition-assist; near-miss shares 'route'/'router' but it's the sibling framing router" },
+  { "query": "define our corporate 5-year business strategy", "should_trigger": false, "rationale": "near-miss shares 'strategy' but corporate planning is out of this toolkit's scope" },
+  { "query": "what's our design POV on this?", "should_trigger": false, "rationale": "design-pov-author; a stance, not a strategy-frame route" },
+  { "query": "rank the opportunities to sequence the build", "should_trigger": false, "rationale": "pathfinder-prioritizer; prioritization, not a strategy frame" },
+  { "query": "make the final traffic-light decision", "should_trigger": false, "rationale": "traffic-light-decider; a decision, not a strategy route" }
+]

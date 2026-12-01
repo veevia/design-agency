@@ -1,0 +1,30 @@
+{
+  "schema": "fde.deidentified-survey/v1",
+  "question": "How well do notifications support relevance, triage, and ownership?",
+  "responses": [
+    {"id":"R01","role":"Coordinator","relevance":2,"triage":2,"ownership":1,"comment":"Too many alerts and no owner."},
+    {"id":"R02","role":"Coordinator","relevance":3,"triage":2,"ownership":2,"comment":"I check another queue before acting."},
+    {"id":"R03","role":"Coordinator","relevance":2,"triage":1,"ownership":2,"comment":"Priority is not explained."},
+    {"id":"R04","role":"Coordinator","relevance":4,"triage":3,"ownership":3,"comment":"Useful when assignment is explicit."},
+    {"id":"R05","role":"Coordinator","relevance":2,"triage":2,"ownership":1,"comment":"Ownership is tribal knowledge."},
+    {"id":"R06","role":"Coordinator","relevance":3,"triage":2,"ownership":2,"comment":"A due date would help."},
+    {"id":"R07","role":"Coordinator","relevance":1,"triage":2,"ownership":2,"comment":"Most alerts are not relevant to my region."},
+    {"id":"R08","role":"Coordinator","relevance":3,"triage":3,"ownership":2,"comment":"I still confirm ownership in chat."},
+    {"id":"R09","role":"Coordinator","relevance":2,"triage":1,"ownership":1,"comment":"The next action is missing."},
+    {"id":"R10","role":"Coordinator","relevance":4,"triage":4,"ownership":3,"comment":"Structured alerts are easier to route."},
+    {"id":"R11","role":"Coordinator","relevance":3,"triage":2,"ownership":2,"comment":"Evidence arrives after the alert."},
+    {"id":"R12","role":"Coordinator","relevance":2,"triage":2,"ownership":1,"comment":"I do not know who can close it."},
+    {"id":"R13","role":"Reviewer","relevance":3,"triage":3,"ownership":2,"comment":"The queue item needs an accountable role."},
+    {"id":"R14","role":"Reviewer","relevance":4,"triage":3,"ownership":3,"comment":"Relevance is good but ownership varies."},
+    {"id":"R15","role":"Reviewer","relevance":2,"triage":2,"ownership":2,"comment":"Duplicate alerts slow triage."},
+    {"id":"R16","role":"Reviewer","relevance":3,"triage":2,"ownership":1,"comment":"No clear escalation owner."},
+    {"id":"R17","role":"Reviewer","relevance":2,"triage":1,"ownership":2,"comment":"I cannot see why it is urgent."},
+    {"id":"R18","role":"Reviewer","relevance":4,"triage":4,"ownership":4,"comment":"Assigned items are straightforward."},
+    {"id":"R19","role":"Reviewer","relevance":3,"triage":2,"ownership":2,"comment":"A summary card could reduce switching."},
+    {"id":"R20","role":"Reviewer","relevance":2,"triage":2,"ownership":1,"comment":"The owner changes by exception type."},
+    {"id":"R21","role":"Reviewer","relevance":3,"triage":3,"ownership":2,"comment":"The alert needs a recommended next step."},
+    {"id":"R22","role":"Reviewer","relevance":1,"triage":2,"ownership":2,"comment":"Too many low-priority notifications."},
+    {"id":"R23","role":"Reviewer","relevance":4,"triage":3,"ownership":3,"comment":"Evidence links improve triage."},
+    {"id":"R24","role":"Reviewer","relevance":2,"triage":1,"ownership":1,"comment":"I escalate because the decision owner is absent."}
+  ]
+}

@@ -1,0 +1,10 @@
+execute_conformance:
+  spec_ref: {id: SPEC-approved-change-request, version: 1, content_hash: sha256:3d4b33277cecd39cacb79ace51292d830d21abc86a4529fbf991aaa91cd5663f}
+  interaction_model: {kind: task-focused-card, rationale: Match the review journey., journeys: [JNY-030]}
+  ia:
+    nodes:
+      - {id: IA-999, label: Mystery, journeys: [JNY-999], journey_step: Unknown, requirements: [REQ-999], state_destinations: [STATE-999]}
+    actions: []
+    recovery_paths: []
+  prototype: {routes: [], deferred: [], activity_summary: {rationale: Unknown., evidence: [EVID-030], confidence: Unknown., uncertainty: Unknown.}}
+  orphan_report: {nodes: [IA-999], p0_requirements: [REQ-030], required_states: [STATE-030]}

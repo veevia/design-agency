@@ -1,0 +1,48 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Design Systems/Future Brand/Getting started" />
+
+# Add a product design system
+
+A new brand is a sibling of ClientSystem, not a child and not a theme switch. One command
+creates it, registers it and gives it its own package entry:
+
+```sh
+npm run new:system -- contoso "Contoso" --authority ../../01_Project-Hubs/<hub>/_assets/DESIGN.md
+```
+
+Add `--dry-run` to see the plan first. The command refuses an id or title that is
+already registered.
+
+## What it creates
+
+Each brand gets the same five sections under `src/systems/<id>/`:
+
+* **Design authority** (`authority/`): an overview that points at the brand's DESIGN.md.
+* **Foundations** (`foundations/`): a light theme copied from Shared Core, the design
+  profile and a color roles story.
+* **Components** (`components/`): empty until the brand needs a component Shared Core
+  does not provide.
+* **Patterns** (`patterns/`): empty until the brand composes its own workflows.
+* **Prototypes** (`prototypes/`): empty until a page or HTML prototype is built from
+  the above.
+
+It also adds the brand to `component-registry.json` and adds the
+`@design-agency/component-library/<id>` export. Storybook applies the brand's
+profile to every story under `Design Systems/<Title>`, and the library build
+emits `dist/<id>.js`, both from the registry.
+
+## Then
+
+1. Replace the neutral values in `foundations/<id>-theme.ts` with the DESIGN.md palette.
+2. List the brand's names in `brandTerms`, so Shared Core can never use them.
+3. Run `npm run find -- <need>` before building anything, and reuse Shared Core first.
+4. Record the first visual references with `npm run test-storybook:update-visual -- src/systems/<id>`,
+   review them, then run `npm run check`.
+
+## Ownership boundary
+
+* Foundations supply published Fluent behavior.
+* Shared Core supplies brand-neutral layout, state, accessibility and data contracts.
+* The brand supplies its profile, language, components and workflows.
+* A brand never imports another brand. `npm run verify:boundaries` fails if it does.

@@ -1,0 +1,8 @@
+skill: design-system-as-infrastructure
+description: Verifies UI TSX files flag hardcoded 6-digit hex color literals while token-based components pass.
+updated: '2026-11-30'
+signals:
+- id: catches-hardcoded-hex-color
+  rule: hardcoded-hex-color
+  min_count: 1
+  max_count: 1

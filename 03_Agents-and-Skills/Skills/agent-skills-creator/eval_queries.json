@@ -1,0 +1,22 @@
+[
+  { "query": "We're building an AI agent from scratch — which part of the stack should I tackle first?", "should_trigger": true },
+  { "query": "Help me pick the simplest agentic pattern before I start building, then point me at the right module.", "should_trigger": true },
+  { "query": "I have an agent to build but I'm not sure whether to start with the prompt, the context layer, or the tool wiring.", "should_trigger": true },
+  { "query": "Route this agent-build request to the one capability that owns it.", "should_trigger": true },
+  { "query": "Dispatch a subagent to exactly one agent-stack layer for our copilot build.", "should_trigger": true },
+  { "query": "Should this even be a full agent, or just a single LLM call? Help me choose the pattern and the next build step.", "should_trigger": true },
+  { "query": "Our copilot needs to be built — walk me to the right Execute-phase module to start with.", "should_trigger": true },
+  { "query": "I want to build one layer of the agent at a time, not a 6-in-1 bundle. Where do I begin?", "should_trigger": true },
+  { "query": "Figure out which agent-build module — prompt, context, harness, data, MCP, or ontology — my task needs.", "should_trigger": true },
+  { "query": "New agent project kicking off — give me the routing decision for which layer to design first.", "should_trigger": true },
+  { "query": "Write the actual system prompt and instructions for the agent.", "should_trigger": false, "rationale": "The layer is already known (the prompt) — load prompt-designer directly, not the router." },
+  { "query": "Design what the agent retains, retrieves, and forgets within a token budget.", "should_trigger": false, "rationale": "Named layer is context — context-engineer directly, not the router (near-miss: shares 'agent','context')." },
+  { "query": "Help me author a new SKILL.md file for our agent skills library.", "should_trigger": false, "rationale": "Near-miss on the name: this is skill-authoring (skill-creator), not an agent-stack build router." },
+  { "query": "Build the runnable harness that runs the agent against its eval.", "should_trigger": false, "rationale": "Named layer is the harness — harness-builder directly, not the router." },
+  { "query": "Wire the agent to its data sources with freshness and write gates.", "should_trigger": false, "rationale": "Named layer is data — data-integration-designer directly, not the router." },
+  { "query": "Run a five-act user interview to understand the agent's user.", "should_trigger": false, "rationale": "Understand-phase research (five-act-interview), not an Execute build routing decision." },
+  { "query": "Draw the human-in-the-loop boundary for the agent's irreversible actions.", "should_trigger": false, "rationale": "Trust/control surface — hitl-boundary-designer, outside the agent-build stack this router covers." },
+  { "query": "What's the job-to-be-done for this agent's user?", "should_trigger": false, "rationale": "jtbd-creator (Understand), not a build-layer route." },
+  { "query": "Score the agent against golden test cases.", "should_trigger": false, "rationale": "agentic-eval-harness owns evaluation; the router only picks a build layer." },
+  { "query": "Calibrate the agent's confidence threshold so it knows when to defer.", "should_trigger": false, "rationale": "confidence-calibrator (trust module), not one of the six stack layers this router selects." }
+]

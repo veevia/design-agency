@@ -1,0 +1,22 @@
+[
+  { "query": "Plan a proof-of-concept to prove we can technically resolve blast radius under 2s", "should_trigger": true },
+  { "query": "Scope a throwaway spike to settle the feasibility risk before we commit it in the PRD", "should_trigger": true },
+  { "query": "Can we even build this technically? Plan a PoC against a clear pass bar", "should_trigger": true },
+  { "query": "Set the pass bar and go/no-go criteria for a feasibility spike over real data", "should_trigger": true },
+  { "query": "Design a throwaway PoC that proves or disproves one technical capability", "should_trigger": true },
+  { "query": "We need to de-risk the hardest technical unknown cheaply \u2014 plan the spike", "should_trigger": true },
+  { "query": "Scope a proof-of-concept to the feasibility risk only \u2014 no UI, no polish", "should_trigger": true },
+  { "query": "Prove the ontology can resolve over the real graph size before we build the product", "should_trigger": true },
+  { "query": "Plan a spike, measure against the pass bar, then feed the go/no-go decision", "should_trigger": true },
+  { "query": "Settle the 'can we build it?' question with a cheap, disposable experiment", "should_trigger": true },
+  { "query": "The risk is desirability, not feasibility \u2014 scope the smallest experiment to test if users want it", "should_trigger": false, "rationale": "Near-miss: shares 'feasibility'/'experiment'/'risk' but a desirability experiment is mve-mvp-planner; PoC is for technical-feasibility risk." },
+  { "query": "Harden the now-proven capability for production deployment", "should_trigger": false, "rationale": "Near-miss: shares 'capability'/'production' but hardening a proven capability is deployment-readiness-assist; PoC is the throwaway spike before that." },
+  { "query": "Write the PRD now that the capability is proven", "should_trigger": false, "rationale": "Near-miss: shares 'capability'/'proven' but writing the PRD is a different artifact; PoC only feeds the go/no-go." },
+  { "query": "Plan the full validation study with real users", "should_trigger": false, "rationale": "validation-planner \u2014 a user validation plan, not a technical spike." },
+  { "query": "Map the open risk areas and unknowns before we start", "should_trigger": false, "rationale": "known-unknown-mapper \u2014 surfacing risks (Identify), not proving a capability." },
+  { "query": "Design the UI prototype for the concept", "should_trigger": false, "rationale": "Near-miss: shares 'concept' but generating the prototype is ui-creative-technologist; PoC builds only what proves feasibility, no UI." },
+  { "query": "QA the prototype's accessibility and core flow", "should_trigger": false, "rationale": "prototype-qa \u2014 checking a prototype, not a feasibility spike." },
+  { "query": "Build the agent's MCP tool contracts", "should_trigger": false, "rationale": "mcp-integration-designer \u2014 designing tools, not proving a capability." },
+  { "query": "Calibrate the agent's confidence scoring", "should_trigger": false, "rationale": "confidence-calibrator \u2014 scoring confidence, unrelated to a PoC." },
+  { "query": "Create the slide deck explaining our proof-of-concept results to the board", "should_trigger": false, "rationale": "Near-miss: shares 'proof'/'concept' but authoring a results deck is pptx; this skill plans the spike, it doesn't present it." }
+]

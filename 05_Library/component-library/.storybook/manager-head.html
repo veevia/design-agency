@@ -1,0 +1,21 @@
+<style>
+  /*
+   * Composed refs remain registered and searchable, but their manager roots
+   * are surfaced through Foundation-owned reference pages so the sidebar reads
+   * as one hierarchy.
+   */
+  #storybook-explorer-tree
+    > div[aria-label*="Fluent UI React v9 stories"],
+  #storybook-explorer-tree
+    > div[aria-label*="Fluent UI Charts v9 stories"],
+  #storybook-explorer-tree
+    > div[aria-label*="Fluent System Icons stories"],
+  #storybook-explorer-tree
+    > div:has([data-ref-id="fluent-ui-v9"]),
+  #storybook-explorer-tree
+    > div:has([data-ref-id="fluent-charts-v9"]),
+  #storybook-explorer-tree
+    > div:has([data-ref-id="fluent-system-icons"]) {
+    display: none !important;
+  }
+</style>

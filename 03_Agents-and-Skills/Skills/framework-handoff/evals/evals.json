@@ -1,0 +1,21 @@
+{
+  "skill": "framework-handoff",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The design team has finished a grounded spec, PRD, design system notes, trust model, and prototype. Package the work so an external build framework can implement it without re-deciding the design.",
+      "expected_output": "A good artifact is an exact Handoff Contract whose spec, PRD, design-system, trust-architecture, implementation plan, design, prototype, conformance, verification, and work items each carry a repo path plus raw-byte SHA-256. Typed requirement and acceptance maps preserve canonical IDs and all four acceptance verifier dispositions. One router is named, the outcome exactly projects canonical REQ/METRIC authority, and receiver-run fde.handoff-cold-start/v1 evidence binds every required input with zero re-asks or blockers."
+    },
+    {
+      "id": 2,
+      "prompt": "Two process routers could pick up the build next, and the receiving engineering lead needs the exact seam, quality gates, and unresolved decisions.",
+      "expected_output": "A good artifact freezes only hash-bound settled decisions, moves unsettled choices into typed OPEN-* rows with an owner and resolution path, and declares exactly one build-loop owner. It carries exact canonical acceptance/gate verifier mappings, a structured REQ/METRIC outcome, an owned Traffic-Light decision, and parsed receiver evidence with no re-asks; Green cannot coexist with open items or blockers."
+    },
+    {
+      "id": 3,
+      "prompt": "The concept is still ambiguous and the team needs help writing the first PRD and deciding what the prototype should be.",
+      "expected_output": "The skill should not freeze or hand off an ungrounded design. It should route back to spec-driven-development or the Design-phase PRD/prototype skills because there is no approved hash-bound spec, typed design/trust/implementation package, canonical map, or receiver-run no-re-ask evidence yet.",
+      "near_miss": true
+    }
+  ]
+}

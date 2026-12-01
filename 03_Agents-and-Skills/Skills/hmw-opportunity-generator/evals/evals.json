@@ -1,0 +1,22 @@
+{
+  "skill": "hmw-opportunity-generator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Convert this ranked pain map into HMW opportunities: P1 reviewers cannot identify the next action [F2], P2 managers cannot see escalation impact [F4], P3 duplicate handoffs create rework [F5].",
+      "expected_output": "A good artifact clusters calibrated 'How Might We' statements, each traced to a pain id and source finding, with no baked-in mechanism or feature. It should dedupe overlaps, flag not-too-broad/not-too-narrow calibration, and hand 1-3 clean opportunity candidates to hypothesis-creator or pathfinder-prioritizer."
+    },
+    {
+      "id": 2,
+      "prompt": "The team keeps saying 'add a dashboard' for operations leads. Reframe the underlying reported pains into solution-agnostic HMW opportunities while preserving source traces.",
+      "expected_output": "The output should replace feature language with role-and-outcome HMWs, citing [reported] pain/source ids for every opportunity. It should group the opportunities into named clusters, remove duplicates, and state which design owner curates the handoff to hypothesis creation.",
+      "files": ["evals/files/dashboard-pains.json"]
+    },
+    {
+      "id": 3,
+      "prompt": "Take HMW-1 and define the metric, threshold, baseline, and kill condition that would make it testable.",
+      "expected_output": "The skill should not continue generating opportunities because this asks to make an existing HMW falsifiable. It should route to hypothesis-creator, whose artifact is a metric-bearing hypothesis with threshold, baseline, and kill condition.",
+      "near_miss": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+skill: wiki-ingest
+description: Verifies _wiki/sources pages carry both a **TL;DR:** line and a raw-path or origin pointer.
+updated: '2026-11-30'
+signals:
+- id: catches-source-missing-tldr
+  rule: source-page-missing-tldr
+  min_count: 1
+  max_count: 1
+- id: catches-source-missing-raw-path
+  rule: source-page-missing-raw-path
+  min_count: 1
+  max_count: 1

@@ -19,6 +19,7 @@ grounding when a team has them. For static reference material (design systems, s
 |---|---|---|
 | [`playwright/`](playwright/README.md) | Browser automation through the accessibility tree — research, page-to-artifact pipelines, prototype smoke checks | `@playwright/mcp` (open source) |
 | [`markitdown/`](markitdown/README.md) | Convert PDF, Office, images, audio, HTML and URLs to Markdown for the wiki — CLI and MCP | `markitdown` (open source) |
+| [`whatships/`](whatships/README.md) | Read-only launch-video benchmark catalog for narrative and motion storyboarding | Streamable HTTP (`https://whatships.com/mcp/`, no auth) |
 
 **Vendor integrations** — grounding from a team's own systems, for example a workplace suite,
 a design tool or a CRM — go in `04_MCP/<vendor>/` with the same README pattern. They stay optional: no workflow,

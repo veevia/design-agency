@@ -1,0 +1,22 @@
+[
+  { "query": "harden the auth flow against the OWASP Top 10 before merge", "should_trigger": true },
+  { "query": "the agent's extracted summary gets concatenated into a SQL LIKE clause — is that an injection?", "should_trigger": true },
+  { "query": "a model-suggested URL is fetched server-side with no allowlist — that's SSRF, right?", "should_trigger": true },
+  { "query": "draw the trust boundaries: where does untrusted model output cross into our code?", "should_trigger": true },
+  { "query": "this feature ingests external profiles — run an OWASP LLM Top 10 pass", "should_trigger": true },
+  { "query": "check that no secret is hard-coded, logged, or sent to the model in this diff", "should_trigger": true },
+  { "query": "the stakeholder-cartography map needs a GDPR review — public sources only, working erasure path", "should_trigger": true },
+  { "query": "model output flows into innerHTML — harden it before this ships", "should_trigger": true },
+  { "query": "allowlist-validate every external input on the ingestion path", "should_trigger": true },
+  { "query": "block this change if any Tier-2 to Tier-0 crossing is unguarded", "should_trigger": true },
+  { "query": "review this change across five quality axes — correctness, readability, security — before merge", "should_trigger": false, "rationale": "code-review-and-quality; shares 'security'/'change'/'merge' but is a broad review, not a dedicated hardening pass" },
+  { "query": "gate the agent's output stream against golden cases and guardrails", "should_trigger": false, "rationale": "agentic-eval-harness; shares 'output'/'eval' but gates correctness, not trust boundaries" },
+  { "query": "the input validation is buggy — reproduce and fix the root cause", "should_trigger": false, "rationale": "debugging-and-error-recovery; shares 'input'/'validation' but triages a failure, not a threat surface" },
+  { "query": "simplify this correct-but-complex source without changing behavior", "should_trigger": false, "rationale": "code-simplification; shares 'source' but refactors, no trust-boundary contact" },
+  { "query": "profile the slow page and optimize LCP", "should_trigger": false, "rationale": "performance-optimization; speed, not safety" },
+  { "query": "verify the UI meets WCAG contrast and keyboard rules", "should_trigger": false, "rationale": "accessibility-verification; a11y, not OWASP/GDPR" },
+  { "query": "write a failing test first for the new endpoint", "should_trigger": false, "rationale": "test-driven-development; spec-first, not hardening" },
+  { "query": "do a design review of the visual quality", "should_trigger": false, "rationale": "design-review; aesthetics, not security" },
+  { "query": "build the user journey map for the analyst", "should_trigger": false, "rationale": "journey-mapping-creator; discovery, not a hardening pass" },
+  { "query": "write the consent-screen copy", "should_trigger": false, "rationale": "content-writing; copy, not a security review" }
+]

@@ -1,0 +1,22 @@
+{
+  "skill": "concept-creator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We chose a strategy to make service escalations actionable for regional operations leads. Turn it into one concrete concept we can prototype next week, and name the riskiest belief to test.",
+      "expected_output": "A good artifact is one named concept with sections for specific user, before \u2192 after, and a 1-2 step core interaction. It tags the single riskiest assumption as [assumed], names a concrete test for it, avoids schemas/API details, and hands the brief to a prototyping or validation owner."
+    },
+    {
+      "id": 2,
+      "prompt": "Our detect \u2192 recommend \u2192 resolve \u2192 learn strategy is still abstract. Create a testable concept for a support analyst reviewing duplicate cases, using the evidence IDs F1 and F3.",
+      "expected_output": "The output should be a concept brief, not a feature list: concept name, one support-analyst moment, evidence-linked before/after, and the smallest interaction a user can react to. It should surface one [assumed] sink-the-concept risk, route that risk to a named test, and hand off to validation-planner or prototyping-assist.",
+      "files": ["evals/files/duplicate-case-findings.json"]
+    },
+    {
+      "id": 3,
+      "prompt": "Write the full database schema, API contract, and acceptance criteria for the escalation workflow concept.",
+      "expected_output": "The skill should not over-apply: this asks for a buildable spec, not a testable concept. It should route to prd-author or spec-driven-development, optionally noting that concept-creator would only produce the named before/after concept and riskiest [assumed] test if the concept is not yet framed.",
+      "near_miss": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "skill": "poc-planner",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Can our retrieval service rank policy matches with p95 under 800ms on representative data? Plan a PoC.",
+      "expected_output": "Output should be a PoC Plan for exactly one technical capability with a measurable pass bar set before the run. It must use real or representative data, scope to the feasibility spike only with no UI or polish, label code as throwaway, define go/no-go criteria, and route a green result to deployment-readiness-assist rather than production."
+    },
+    {
+      "id": 2,
+      "prompt": "Before committing to the PRD, prove whether a local model can extract 95% of required fields from sample documents.",
+      "expected_output": "A good plan names the extraction capability, sample size and representativeness, pass/fail metrics such as precision and recall, and the exact threshold for success. It should keep the spike throwaway, avoid product hardening, report measured results against the bar, and feed a human go/no-go decision."
+    },
+    {
+      "id": 3,
+      "prompt": "Test whether users trust the recommendation enough to act without checking other systems.",
+      "expected_output": "The skill should not plan a technical PoC for a trust or desirability question. It should route to mve-mvp-planner, which owns smallest experiments for riskiest human assumptions with success and kill thresholds.",
+      "near_miss": true
+    }
+  ]
+}

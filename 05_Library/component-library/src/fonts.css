@@ -1,0 +1,5 @@
+/* Geist and Geist Mono for the Shared Core profile. Loaded separately from
+   styles.css so the library stylesheet does not inline font files; consumers
+   import them once. */
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";

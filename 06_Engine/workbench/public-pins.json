@@ -1,0 +1,55 @@
+{
+  "anthropic-skills": {
+    "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+    "include": [".claude-plugin", "skills/algorithmic-art", "skills/brand-guidelines", "skills/canvas-design", "skills/claude-api", "skills/frontend-design", "skills/internal-comms", "skills/mcp-builder", "skills/skill-creator", "skills/slack-gif-creator", "skills/theme-factory", "skills/web-artifacts-builder", "skills/webapp-testing"]
+  },
+  "diagram-design": {
+    "commit": "795eec47fd376e5dda0b9e056a49520060cd2f13",
+    "include": ["skills/diagram-design"]
+  },
+  "fde-design-toolkit": {
+    "edition": "public",
+    "commit": "b0d96276773a8f4f43ea10624b8fa5bac9426763",
+    "include": ["0[1-5]-*", "manifest.json", "SCOPE.md", "README.md", "index.md", "external-handoffs.json", "workflows", "docs", "validation"]
+  },
+  "impeccable": {
+    "commit": "e133001fee028d577d3640aecc107f4d6805cf34",
+    "include": [".claude-plugin", ".claude/skills", "skill", "scripts", "package.json"]
+  },
+  "hallmark": {
+    "commit": "52328cb3129135499e4e178d4864ee90029dea2b",
+    "include": ["skills/hallmark"]
+  },
+  "img2threejs": {
+    "commit": "0c0c49bc168e648dbaf9c8c080474de0b3a941b6",
+    "include": ["SKILL.md", "bin", "docs", "forge", "grimoire", "integrations", "scripts", "skills", "package.json"]
+  },
+  "mapcn": {
+    "commit": "fd8ce8f7581a80376d7a9426364edeed17c99f35",
+    "include": ["skills/mapcn", "src/registry", "registry.json"]
+  },
+  "maplibre-skills": {
+    "commit": "b47a2c5eba8ce93f0b983b58595912514221c047",
+    "include": ["skills", "terminology.txt"]
+  },
+  "prototype-design": {
+    "commit": "1b770dc67d061ce45a3b43c2adb291bf4140a491",
+    "include": ["pdg", "agents", "config", "graph", "knowledge", "loop", "prompts", "rubrics", "schemas", "scoring", "scripts", "templates", "vendor", "docs/*-catalog.md", "docs/graph.*", "docs/control-access.md", "docs/previous-iterations.md", "requirements.txt", "constraints.txt"]
+  },
+  "taste-skill": {
+    "commit": "12af471f627f866411b4bd785b19646d3672784c",
+    "include": ["skills/taste-skill"]
+  },
+  "ui-ux-pro-max": {
+    "commit": "8dcc92c1970fa40d204dcdcce42bda9862371501",
+    "include": [".claude-plugin", ".claude/skills", "src", "skill.json"]
+  },
+  "video-production": {
+    "commit": "c5e5ad4af38f95182b6d043c3c3b2cb3f18737d6",
+    "include": ["vpg", "agents", "config", "graph", "knowledge", "prompts", "rubrics", "schemas", "scoring", "templates", "docs/*-catalog.md", "docs/*graph.*", "docs/graph-spec.md", "docs/*control-access.md", "docs/quality-workflow.md", "examples/sample-demo", "requirements.txt"]
+  },
+  "video-shotcraft": {
+    "commit": "28c4648da7ad101cfdce7dd0576d646dca8dc439",
+    "include": [".claude-plugin", "SKILL.md", "agents", "references", "shot-polish", "template", "package.json", "package-lock.json"]
+  }
+}

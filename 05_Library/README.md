@@ -12,8 +12,13 @@ tags: [type/reference, purpose/reference, status/canonical]
 
 | Path | What it is |
 |---|---|
-| [`_starters/`](_starters/README.md) | Frozen, copy-to-use web-app starters; `next-tailwind/` is the default prototype stack |
+| [`_starters/`](_starters/README.md) | Frozen, copy-to-use web-app starters: `next-tailwind/`, `fde-map-vite/` (two-layer MapLibre + PMTiles), and `local-map/` |
+| [`component-library/`](component-library/README.md) | White-label `@design-agency/component-library` (Fluent Foundation, Shared Core, FDE patterns, Storybook, and `npm run new:system` brand scaffolding) |
+| [`design-system/`](design-system/README.md) | Fallback `master-present-DESIGN.md`, `master-DESIGN.md`, and `Present_design.md` visual authorities resolved by `resolve_design_authority.py` |
+| [`tools/`](tools/verify-design-tokens.mjs) | Deterministic `verify-design-tokens.mjs` and `audit-ui-libraries.mjs` gates |
 | [`DESIGN-SYSTEM-AI-INSTRUCTIONS.md`](DESIGN-SYSTEM-AI-INSTRUCTIONS.md) | How AI tools must use your design system when they generate UI, plus a prompt-fix library |
+| [FDE resource manifest](fde-resources/package.json) | Locked design-token, component, icon, map, graph, 3D and browser packages for the [white-label FDE workbench](../00_README/FDE-WORKBENCH.md). Installing a package does not select a brand. |
+| [Synthetic AI-output references](_examples/sample-tray/brief.md) | Runnable sample-tray brief/handoff/receipt plus the end-to-end synthetic hub [`01_Project-Hubs/synthetic-field-ops/`](../01_Project-Hubs/synthetic-field-ops/README.md) |
 
 ## Bring your own design system
 

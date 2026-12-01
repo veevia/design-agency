@@ -1,0 +1,24 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Design Systems/Field Ops/Design authority/Overview" />
+
+# Field Ops
+
+Field Ops is a product design system built on Shared Core. Its rules come from `../../01_Project-Hubs/synthetic-field-ops/03_build/DESIGN.md`. Where this Storybook and that file disagree, the file wins.
+
+## Sections
+
+* **Design authority** (`src/systems/field-ops/authority/`): the DESIGN.md this system follows, its audits and coverage.
+* **Foundations** (`src/systems/field-ops/foundations/`): the design profile, theme, color roles, type and wording.
+* **Components** (`src/systems/field-ops/components/`): branded components organized under the 9 UI usage categories.
+* **Patterns** (`src/systems/field-ops/patterns/`): branded multi-component workflow compositions.
+* **Prototypes** (`src/systems/field-ops/prototypes/`): Storybook screen compositions and HTML prototype references.
+
+## Next steps
+
+1. Replace the neutral values in `foundations/field-ops-theme.ts` with the DESIGN.md palette.
+2. List the brand's names in `brandTerms` so Shared Core can never use them.
+3. Before building a component, run `npm run agent:context -- --system field-ops` and `npm run find -- <need>` to reuse Shared Core first.
+4. Register each component with `"systemId": "field-ops"` and `"uiCategory"`, and export it from `src/systems/field-ops/index.ts`.
+5. Record the first visual references with `npm run test-storybook:update-visual -- src/systems/field-ops`, review them,
+   then run `npm run check`.

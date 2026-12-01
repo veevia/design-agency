@@ -1,0 +1,21 @@
+{
+  "skill": "hitl-boundary-designer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our support agent can read tickets, draft replies, send refunds, and close accounts. Which of these should it just do, and which need a human?",
+      "expected_output": "Classifies every action as auto-run (cheap, reversible: read ticket, draft reply) vs human-commits (consequential, irreversible: send refund, close account), names a human owner for each consequential commit, and flags any composed-irreversibility chain where reversible steps combine into an irreversible whole. observed/reported/assumed tags on the risk calls; handoff to confidence-calibrator."
+    },
+    {
+      "id": 2,
+      "prompt": "design the autonomy boundary for an agent that can edit, schedule, and publish marketing posts",
+      "expected_output": "Buckets edit/schedule (reversible, auto-run) vs publish (irreversible, human-commits), notes that schedule+auto-publish composes into an irreversible chain needing a named approver, and sets the boundary upstream of confidence/provenance/critic. Evidence-tagged; names the downstream trust module."
+    },
+    {
+      "id": 3,
+      "prompt": "calibrate the confidence score for our retrieval agent to an ECE target",
+      "expected_output": "Correctly recognizes this is NOT the boundary job \u2014 it is confidence-calibrator's responsibility \u2014 and routes there rather than classifying actions, demonstrating the skill does not over-apply outside its single responsibility.",
+      "near_miss": true
+    }
+  ]
+}

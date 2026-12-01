@@ -1,0 +1,22 @@
+[
+  { "query": "I have a prototyping need but I'm not sure which module \u2014 generate, QA, diff, or sync?", "should_trigger": true },
+  { "query": "Build the Action Card prototype then check it before anyone merges \u2014 route this for me", "should_trigger": true },
+  { "query": "Which prototyping capability do I need for this moment?", "should_trigger": true },
+  { "query": "Dispatch a subagent to exactly one prototyping module for this task", "should_trigger": true },
+  { "query": "Help me classify whether this prototyping step is recoverable or an irreversible merge", "should_trigger": true },
+  { "query": "A prototyping request just came in \u2014 pick the right atomic module, don't bundle them", "should_trigger": true },
+  { "query": "Route my prototype work: I need to generate it and then review the change", "should_trigger": true },
+  { "query": "Choose the prototyping module and hand it the input contract", "should_trigger": true },
+  { "query": "Something needs doing with the prototype \u2014 which of the four modules owns it?", "should_trigger": true },
+  { "query": "Triage this prototyping ask and log the route with a traffic light", "should_trigger": true },
+  { "query": "I already know I need to generate the UI \u2014 just build the prototype", "should_trigger": false, "rationale": "Near-miss: shares 'prototype'/'generate' but the module is known, so load ui-creative-technologist directly instead of routing." },
+  { "query": "QA the existing prototype against the success path", "should_trigger": false, "rationale": "Near-miss: shares 'prototype' but the module is known \u2014 load prototype-qa directly, no routing needed." },
+  { "query": "Review this code diff before we merge to main", "should_trigger": false, "rationale": "Near-miss: shares 'merge'/'diff' but the module is known \u2014 load diff-reviewer directly." },
+  { "query": "Sync the design tokens from the Figma library", "should_trigger": false, "rationale": "Near-miss: shares 'tokens'/'sync' but the module is known \u2014 load figma-mcp-harness directly." },
+  { "query": "Design the information architecture and structure first", "should_trigger": false, "rationale": "information-architecture-designer \u2014 a structure need, not a prototyping route." },
+  { "query": "Harden the prototype for production deployment", "should_trigger": false, "rationale": "deployment-readiness-assist \u2014 production hardening, outside the prototyping router's modules." },
+  { "query": "Write the agent's system prompt", "should_trigger": false, "rationale": "prompt-designer \u2014 prompt authoring, not a prototyping module choice." },
+  { "query": "Generate the branded HTML report from findings", "should_trigger": false, "rationale": "html-report-generator \u2014 a readout, not a prototyping route." },
+  { "query": "Plan the PoC for technical feasibility", "should_trigger": false, "rationale": "poc-planner \u2014 a feasibility spike, not a prototyping module." },
+  { "query": "Calibrate the agent's confidence scores", "should_trigger": false, "rationale": "confidence-calibrator \u2014 scoring confidence, unrelated to prototyping routing." }
+]

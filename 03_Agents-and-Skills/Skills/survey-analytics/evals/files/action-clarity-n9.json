@@ -1,0 +1,15 @@
+{
+  "schema": "fde.deidentified-survey/v1",
+  "question": "Do queue alerts make the next action and owner clear?",
+  "responses": [
+    {"id": "R1", "clarity": 2, "risks": ["unclear-owner"], "comment": "I ask the triage lead who owns it."},
+    {"id": "R2", "clarity": 1, "risks": ["unclear-action", "unclear-owner"], "comment": "The alert says why, not what to do."},
+    {"id": "R3", "clarity": 4, "risks": ["irrelevant-alert"], "comment": "The owner is clear but many alerts are not mine."},
+    {"id": "R4", "clarity": 2, "risks": ["unclear-action"], "comment": "I open another system to find the action."},
+    {"id": "R5", "clarity": 3, "risks": ["missing-evidence"], "comment": "The action is usually clear after checking evidence."},
+    {"id": "R6", "clarity": 2, "risks": ["unclear-owner"], "comment": "Ownership depends on team memory."},
+    {"id": "R7", "clarity": 1, "risks": ["unclear-action", "missing-evidence"], "comment": "I cannot tell the next step from the alert."},
+    {"id": "R8", "clarity": 4, "risks": ["irrelevant-alert"], "comment": "Clear when the queue item is assigned to me."},
+    {"id": "R9", "clarity": 2, "risks": ["unclear-action"], "comment": "A direct action and due date would help."}
+  ]
+}

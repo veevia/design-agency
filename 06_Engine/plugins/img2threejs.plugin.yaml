@@ -1,0 +1,15 @@
+schema: agency-plugin/v1
+name: img2threejs
+title: Procedural 3D assets
+summary: A skill for building reusable Three.js geometry from a visual reference.
+kind: skills
+license: Apache-2.0
+mount: 03_Agents-and-Skills/Skills/img2threejs
+editions:
+  upstream:
+    source: https://github.com/img2threejs/img2threejs.git
+    branch: main
+    shallow: true
+    marker: SKILL.md
+    provides:
+      skills: [SKILL.md]

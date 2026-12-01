@@ -1,0 +1,22 @@
+[
+  { "query": "I've got a pile of session notes and comments — turn them into structured, themed signal", "should_trigger": true },
+  { "query": "cluster these raw user reactions by theme and tag what they did versus what they said", "should_trigger": true },
+  { "query": "the feedback is just a heap of quotes; structure it with evidence tags before we iterate", "should_trigger": true },
+  { "query": "separate observed behavior from stated preference in these usability notes and rate each by severity", "should_trigger": true },
+  { "query": "tie each reaction back to the prototype step that triggered it, then group them into themes", "should_trigger": true },
+  { "query": "we ran the sessions — now synthesize the reactions into signal that names what to change next", "should_trigger": true },
+  { "query": "extract themes from these 12 participant comments and count how many support each one", "should_trigger": true },
+  { "query": "turn this messy reaction dump into evidence-tagged feedback ready for the next iteration", "should_trigger": true },
+  { "query": "tag these reactions observed vs reported and order them so we can prioritize the fix", "should_trigger": true },
+  { "query": "make sense of the raw feedback from the prototype test — I need signal with severity, not vibes", "should_trigger": true },
+  { "query": "the session isn't planned yet — recruit the right roles and write non-leading prompts around the prototype", "should_trigger": false, "rationale": "shares 'prototype'; planning and running the session is focus-group-planner, this skill structures reactions afterward" },
+  { "query": "I have a feedback need but haven't decided whether to run a session or just structure reactions — route me", "should_trigger": false, "rationale": "shares 'feedback/reactions'; choosing between the two modules is the uxr-feedback-assist router" },
+  { "query": "use this signal to design the next iteration of the prototype", "should_trigger": false, "rationale": "shares 'signal/iteration/prototype'; designing the next iteration is iteration-designer, not collecting the signal" },
+  { "query": "give me a structured expert critique of the design, not real user reactions", "should_trigger": false, "rationale": "shares 'structured/reactions'; an expert heuristic critique is design-critique-simulator" },
+  { "query": "explain how a garbage collector reclaims unused memory in the JVM", "should_trigger": false, "rationale": "shares the name word 'collector'; a memory garbage collector is unrelated to UXR feedback" },
+  { "query": "wire the CI pipeline to block merges on a failed gate", "should_trigger": false, "rationale": "ci-cd-and-automation" },
+  { "query": "write the ADR for the database engine decision", "should_trigger": false, "rationale": "documentation-and-adrs" },
+  { "query": "land this change as a small atomic commit on trunk", "should_trigger": false, "rationale": "git-workflow-and-versioning" },
+  { "query": "plan the staged production launch and the rollback triggers", "should_trigger": false, "rationale": "shipping-and-launch" },
+  { "query": "instrument the agent's decisions with an audit trail in production", "should_trigger": false, "rationale": "observability-and-instrumentation" }
+]

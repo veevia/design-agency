@@ -1,0 +1,21 @@
+{
+  "skill": "security-and-hardening",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review the new source-ingestion endpoint that fetches user-provided URLs and feeds summaries to the agent; harden it before merge against OWASP and LLM risks.",
+      "expected_output": "Produces a Hardening review with three-tier trust-boundary crossings, OWASP and LLM Top 10 findings, model-output sink checks for eval/SQL/shell/innerHTML, SSRF allowlist status, secrets scan result, and verdict. It blocks on unguarded Tier-2 to Tier-0 crossings, open SSRF, hard-coded secrets, or untrusted model output reaching dangerous sinks."
+    },
+    {
+      "id": 2,
+      "prompt": "We are adding stakeholder cartography from public profiles; check GDPR, source-ingestion, secrets, and model-output controls before pilot.",
+      "expected_output": "Names the data flow and trust boundaries, confirms public-only sources, lawful basis, no special-category data, and a working erasure path. It also verifies input validation, SSRF allowlist, secrets scan with 0 hits, severity-labeled findings, and a decisive approve/block assigned to the security or privacy owner."
+    },
+    {
+      "id": 3,
+      "prompt": "The page is slow because a server-side fetch runs inside a loop; profile and optimize it.",
+      "expected_output": "Recognizes this is primarily a measured performance/N+1 optimization request, not a security hardening review, unless a trust-boundary or SSRF concern is also present. It routes to performance-optimization or code-review-and-quality instead of forcing OWASP/GDPR sections.",
+      "near_miss": true
+    }
+  ]
+}

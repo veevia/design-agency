@@ -1,0 +1,12 @@
+skill: alignment-playbook
+description: Verifies lint rules catch laundered consensus phrases and syntheses lacking named disagreement or open questions.
+updated: '2026-11-30'
+signals:
+- id: catches-laundered-consensus
+  rule: laundered-consensus
+  min_count: 2
+  max_count: 2
+- id: catches-synthesis-without-disagreement
+  rule: synthesis-without-disagreement
+  min_count: 1
+  max_count: 1

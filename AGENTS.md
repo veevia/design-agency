@@ -41,6 +41,10 @@ they are responsibilities, not stages.
 
 ## Project hubs
 
+In `template` mode, keep intake empty and use only newly invented examples. Learn structure and
+public dependency identities from a reference workspace read-only; never import its project records,
+private settings or approvals. Worked AI-output examples belong in [the library](05_Library/README.md).
+
 ```
 01_Project-Hubs/<hub>/
 ├── 00_context_intake/   raw sources — read, never rewrite

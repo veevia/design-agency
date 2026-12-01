@@ -1,0 +1,21 @@
+{
+  "skill": "performance-optimization",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The dashboard feels slow after the chart update; profile the real flow and optimize it against Core Web Vitals and the gzipped bundle budget.",
+      "expected_output": "Produces a Performance review with baseline LCP, INP, CLS, gzipped bundle size, profiled bottleneck name, measured fix, after metrics, and verdict. It uses targets LCP <=2.5s, INP <=200ms, CLS <=0.1, bundle <200KB, flags long tasks >50ms, and rejects speculative fixes without before/after numbers."
+    },
+    {
+      "id": 2,
+      "prompt": "A PR added a hero image and a heavy chart library; prove before merge that it did not regress performance.",
+      "expected_output": "Captures trace and bundle evidence, checks the LCP image dimensions/preload, reports bundle gzip delta, and identifies any N+1, long task, or oversized bundle anti-pattern. The artifact blocks merge on any missed Vitals or bundle budget and names the performance reviewer for waivers."
+    },
+    {
+      "id": 3,
+      "prompt": "The login endpoint accepts unsanitized user input; harden it before merge.",
+      "expected_output": "Recognizes this is a security trust-boundary issue, not a measured performance problem, despite the before-merge language. It routes to security-and-hardening and does not invent Core Web Vitals or bundle metrics.",
+      "near_miss": true
+    }
+  ]
+}

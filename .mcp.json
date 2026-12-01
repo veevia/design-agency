@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "./05_Library/fde-resources/node_modules/.bin/playwright-mcp",
+      "args": [
+        "--headless",
+        "--isolated"
+      ]
+    },
+    "markitdown": {
+      "command": "./.venv/bin/markitdown-mcp",
+      "args": []
+    },
+    "whatships": {
+      "type": "http",
+      "url": "https://whatships.com/mcp/"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+[
+  { "query": "this function is correct but a mess — cut the accidental complexity without changing behavior", "should_trigger": true },
+  { "query": "the signal-scoring module is 620 lines, past the Rule of 500 — refactor its structure", "should_trigger": true },
+  { "query": "simplify this code but keep behavior byte-for-byte identical", "should_trigger": true },
+  { "query": "a reviewer flagged this as over-complex; reduce it before merge", "should_trigger": true },
+  { "query": "extract helpers and collapse the duplicated branches here, then prove parity with the tests", "should_trigger": true },
+  { "query": "clean up this gnarly if-chain but don't change what it does", "should_trigger": true },
+  { "query": "reduce the complexity in utils.ts — understand why each line exists before removing it", "should_trigger": true },
+  { "query": "this is too hard to read; restructure it without altering observable behavior", "should_trigger": true },
+  { "query": "the diff works but it's needlessly convoluted — simplify it and respect the protected blocks", "should_trigger": true },
+  { "query": "make this 500-line file readable again, no rewrite, tests green before and after", "should_trigger": true },
+  { "query": "review this change across five quality axes before merge", "should_trigger": false, "rationale": "code-review-and-quality; shares 'change'/'merge' but is a full quality review, not a simplify pass" },
+  { "query": "the code touches model output going into SQL — harden it", "should_trigger": false, "rationale": "security-and-hardening; shares 'code' but removes a vuln, not accidental complexity" },
+  { "query": "drive this new feature test-first, red then green then refactor", "should_trigger": false, "rationale": "test-driven-development; shares 'refactor' but adds new behavior, not behavior-preserving cleanup" },
+  { "query": "this function is slow — profile it and optimize the hot path", "should_trigger": false, "rationale": "performance-optimization; shares 'function' but optimizes measured speed, not complexity" },
+  { "query": "reproduce and reduce this failure to its minimal case, then fix the root cause", "should_trigger": false, "rationale": "debugging-and-error-recovery; shares 'reduce' but triages a failure, not refactors correct code" },
+  { "query": "verify the running UI in the browser with DevTools", "should_trigger": false, "rationale": "browser-testing-with-devtools; runtime check, not refactoring" },
+  { "query": "check WCAG contrast and keyboard operability", "should_trigger": false, "rationale": "accessibility-verification; a11y, not simplification" },
+  { "query": "gate the agent outputs against the golden-case harness", "should_trigger": false, "rationale": "agentic-eval-harness; output gating, not refactoring" },
+  { "query": "write the empty-state copy for the inbox", "should_trigger": false, "rationale": "content-writing; copy, not code simplification" },
+  { "query": "what's our design POV for this product?", "should_trigger": false, "rationale": "design-pov-author; strategy, not a refactor" }
+]

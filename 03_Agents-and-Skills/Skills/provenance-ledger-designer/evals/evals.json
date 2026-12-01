@@ -1,0 +1,21 @@
+{
+  "skill": "provenance-ledger-designer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our RAG agent sometimes states things as fact that aren't in the sources. Design how we track where every claim comes from.",
+      "expected_output": "Designs an evidence ledger of claim x source x confidence x trust-class so every shown fact traces to a source; a claim with no traceable source is never shown as fact; retrieved content carries a trust class (trusted vs untrusted-retrieved) and the injection-defense data field is set here. Evidence-tagged; handoff to grounding-critic-designer who enforces it."
+    },
+    {
+      "id": 2,
+      "prompt": "how do we stop prompt injection from retrieved web content in our agent?",
+      "expected_output": "Sets the trust-class on retrieved content (untrusted-retrieved) in the provenance ledger as the injection-defense field, so downstream the critic can refuse to act on untrusted claims. Names the claim-source-confidence-trustclass schema; names the enforcing module."
+    },
+    {
+      "id": 3,
+      "prompt": "set the confidence threshold below which the agent should defer to a human",
+      "expected_output": "Recognizes threshold-setting is confidence-calibrator's job, not the ledger's, and routes there \u2014 does not over-apply.",
+      "near_miss": true
+    }
+  ]
+}

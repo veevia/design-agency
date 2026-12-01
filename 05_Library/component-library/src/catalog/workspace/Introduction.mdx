@@ -1,0 +1,122 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Workspace/Overview/Agent OS" />
+
+# OS steward Workspace UI catalog
+
+The Storybook host composes one shared Fluent foundation, brand-neutral core
+contracts and independent product design systems. ClientSystem is the first product
+system; a future project or brand is a sibling, not a fork of ClientSystem.
+
+## Catalog structure
+
+Every layer organizes UI building blocks into the same **nine design-system usage categories** (`Buttons and actions`, `Navigation`, `Inputs and forms`, `Titles and headers`, `Cards and containers`, `Notifications and status`, `Tables and lists`, `Data visualization`, `AI and provenance`) so designers and engineers can find controls by purpose and see how Fluent v9 scales into each brand:
+
+1. **Workspace** owns Agent OS guidance, the searchable **Component explorer** (filterable by usage category, plain-language purpose, and Fluent v9 base) and the repository UI inventory.
+2. **Foundations** owns live Fluent UI v9 control showcases by usage category, the live **Charts v9** visualization gallery, the searchable **Fluent System Icons** Regular/Filled browser and the composed upstream Fluent catalogs.
+3. **Shared Core** owns brand-neutral **Core contracts** (`Theme and provider`, `Accessibility and responsive`, `State and data models`, `Wording`), reusable **Components** across the nine usage categories and multi-step **Patterns**.
+4. **Design Systems** owns brand and product-specific authorities. **ClientSystem** is the first child (`Design authority`, `Foundations` including the live **Fluent to ClientSystem bridge**, `Components` across the nine usage categories, `Patterns` and `Prototypes`).
+5. A future brand gets another child under **Design Systems** with its own `DESIGN.md`, tokens, provider, registry and Storybook evidence.
+
+## Architecture decision
+
+**Selected:** one host Storybook with composed product design systems.
+
+* One monolithic, theme-switching library is rejected because ClientSystem product
+  semantics would leak into future brands.
+* Independent packages for every design system now are deferred because this
+  workspace is still establishing a reusable core and has only one active brand.
+* Composition keeps the Foundation and Shared Core central while allowing ClientSystem and
+  later systems to become independent Storybooks without changing the host model.
+
+The trade-off is one more namespace and registry rule now in exchange for no
+cross-brand rewrite later.
+
+## Complete Fluent UI catalog
+
+The sidebar composes the complete official Fluent UI React v9, Charts v9 and Fluent
+System Icons Storybooks. Workspace recipes stay in this Storybook; upstream Fluent
+components remain owned and versioned by Microsoft.
+
+Set `FLUENT_UI_V9_STORYBOOK_URL`, `FLUENT_CHARTS_STORYBOOK_URL`, or
+`FLUENT_ICONS_STORYBOOK_URL` when the matching Storybook should come from a local
+pinned mirror instead of the official published catalog.
+
+## Shared Core boundary
+
+Shared Core contains only contracts that can survive a brand change without changing
+their meaning. Brand colors, proprietary copy, product roles, business workflows and
+project data do not belong there.
+
+When ClientSystem and a future product both need the same contract, the shared component
+defines the neutral behavior and each product system supplies its theme and domain
+content.
+
+## ClientSystem coverage
+
+Under `Design Systems / ClientSystem`, the coverage page tracks every Ops, Sample Hub and
+Flywheel component source, the Fluent primitives those sources use and the
+active/historical HTML prototype patterns. A source stays project-local until the
+registry points to a shared or ClientSystem recipe and records consumer evidence.
+
+## ClientSystem design audit
+
+The design audit page is generated from the canonical ClientSystem
+`design-audit.md`. It keeps version history, Relay Dispatch findings and agent
+evaluations visible without turning that evidence into a second design authority.
+`DESIGN.md` remains the source of rules.
+
+## 03_build prototype extraction
+
+The build catalog scans every repository-owned HTML surface under ClientSystem 03_build,
+deduplicates release and generated copies, and groups the UI into reusable pattern
+families. It maps existing components and promotes only cross-prototype contracts
+into typed Fluent UI v9 recipes. Customer content stays in the prototypes; the
+library holds the interaction contract, states and design-system mapping.
+
+## Layered source
+
+* Official Fluent refs provide the foundation component behavior.
+* `foundations/` provides provider and token integration; stories are scoped by
+  `systemId`.
+* `components/` owns focused Shared Core and ClientSystem recipes.
+* `patterns/` owns governed multi-component workflows.
+* `catalog/` records repository UI evidence but never enters the public package export.
+
+## What belongs here
+
+* Fluent UI recipes with workspace layout, system-scoped tokens and state behavior.
+* Accessibility and interaction evidence for reusable components.
+* Documentation that links to the selected design authority.
+* Synthetic references for HTML-only prototypes.
+
+## What stays in project hubs
+
+* Complete demos and one-off presentation experiences.
+* Project-specific copy, datasets and account state.
+* Confidential artifacts and generated HTML exports.
+* Components that have only one real consumer and no policy or accessibility role.
+
+## Agent OS loop
+
+1. Resolve the design authority for the target.
+2. Retrieve the nearest existing Fluent or project implementation.
+3. Add or refine a component with its required stories.
+4. Refresh the repository inventory and verify the registry, package build, Storybook
+   build, interactions and accessibility.
+5. Record maturity and consumer evidence. Publish only when authorized.
+
+## New design system
+
+1. Add a `systems` entry and a `DESIGN.md` authority in the new project.
+2. Add its `systemId`, token profile and Storybook prefix.
+3. Place product-specific stories under
+   `Design Systems / <system> / Overview | Foundations | Components | Patterns | Prototypes`.
+4. Import Shared Core and Foundation only. Do not import ClientSystem components.
+5. Compose that system into the workspace host when its Storybook is independently buildable.
+
+## Promotion stages
+
+Components begin as `experimental`. A component becomes `validated` with passing
+states, accessibility evidence and one real consumer. It becomes `stable` only after
+multiple consumers or an explicit workspace decision.

@@ -1,0 +1,21 @@
+{
+  "skill": "agentic-trust-architecture",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We've separately figured out our agent's action boundary, confidence model, provenance ledger, and critic. Now tie them into one coherent trust spec.",
+      "expected_output": "Sequences the four trust modules (hitl-boundary-designer, confidence-calibrator, provenance-ledger-designer, grounding-critic-designer), assembles their outputs into ONE trust_architecture spec with an immutable audit trail, and checks the cross-module coherence invariant (auto-execute iff reversible AND confidence >= threshold; critic references trust_class + threshold). Names owner + downstream handoff."
+    },
+    {
+      "id": 2,
+      "prompt": "our trust pieces contradict each other \u2014 the agent auto-executes things the boundary says are irreversible. Reconcile them.",
+      "expected_output": "Detects the violated invariant (auto-execute must imply reversible AND confidence>=threshold), reconciles the four module outputs into one coherent spec, and records the resolution in the immutable audit trail. Concrete; routes the assembled spec downstream."
+    },
+    {
+      "id": 3,
+      "prompt": "just write the confidence formula for our agent",
+      "expected_output": "Recognizes a single-module ask belongs to confidence-calibrator, not the router, and routes there rather than assembling the whole architecture \u2014 does not over-apply.",
+      "near_miss": true
+    }
+  ]
+}

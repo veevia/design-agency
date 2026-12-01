@@ -23,6 +23,74 @@ editions:
     marker: .claude-plugin/plugin.json
     provides_from: claude-plugin
     command_prefix: fde-
+    exclude:
+      - accessibility-verification
+      - agent-skills-creator
+      - agentic-eval-harness
+      - agentic-trust-architecture
+      - analysis-report-formatter
+      - browser-testing-with-devtools
+      - code-review-and-quality
+      - code-simplification
+      - concept-creator
+      - confidence-calibrator
+      - content-designer
+      - context-engineer
+      - data-integration-designer
+      - debugging-and-error-recovery
+      - design-decision-articulator
+      - design-pov-author
+      - design-review
+      - design-sprint-planner
+      - design-system-author
+      - diff-reviewer
+      - documentation-and-adrs
+      - experiment-planner
+      - feedback-collector
+      - figma-mcp-harness
+      - flywheel-mapper
+      - focus-group-planner
+      - framework-handoff
+      - grounding-critic-designer
+      - harness-builder
+      - hitl-boundary-designer
+      - hmw-opportunity-generator
+      - html-report-generator
+      - hypothesis-creator
+      - information-architecture-designer
+      - journey-mapping-creator
+      - jtbd-creator
+      - known-unknown-mapper
+      - mcp-integration-designer
+      - mve-mvp-planner
+      - observability-and-instrumentation
+      - ontology-graph-designer
+      - pain-point-mapper
+      - pathfinder-prioritizer
+      - performance-optimization
+      - persona-archetype-creator
+      - poc-planner
+      - prd-author
+      - prioritization-alignment-assist
+      - problem-definition-assist
+      - problem-statement-builder
+      - prompt-designer
+      - prototype-qa
+      - prototyping-assist
+      - provenance-ledger-designer
+      - security-and-hardening
+      - shipping-and-launch
+      - socratic-intake
+      - spec-driven-development
+      - strategy-assist
+      - survey-analytics
+      - survey-creator
+      - terminology-taxonomy-designer
+      - test-driven-development
+      - traffic-light-decider
+      - ui-creative-technologist
+      - uxr-assist
+      - uxr-feedback-assist
     provides:
       agents:
         - glob: integrations/copilot/*.agent.md

@@ -1,0 +1,20 @@
+[
+  { "query": "write a crisp problem statement for our discovery doc", "should_trigger": true },
+  { "query": "frame the problem without naming a solution", "should_trigger": true },
+  { "query": "what problem are we actually solving here?", "should_trigger": true },
+  { "query": "build a problem frame from this research with no solution noun in it", "should_trigger": true },
+  { "query": "turn this messy context into a sharp problem definition", "should_trigger": true },
+  { "query": "define the core problem so the team aligns before designing", "should_trigger": true },
+  { "query": "state the problem in a way that doesn't presuppose the fix", "should_trigger": true },
+  { "query": "articulate the problem for our kickoff, evidence-grounded", "should_trigger": true },
+  { "query": "reframe 'users hate the dashboard' into a real problem statement", "should_trigger": true },
+  { "query": "solve this calculus problem for me", "should_trigger": false, "rationale": "literal 'problem'; math" },
+  { "query": "debug the problem causing the 500 error", "should_trigger": false, "rationale": "debugging-and-error-recovery" },
+  { "query": "what's our POV on this?", "should_trigger": false, "rationale": "design-pov-author; near-miss" },
+  { "query": "write the solution design and architecture", "should_trigger": false, "rationale": "explicitly the solution, not the frame" },
+  { "query": "create a falsifiable hypothesis", "should_trigger": false, "rationale": "hypothesis-creator" },
+  { "query": "list the product requirements", "should_trigger": false, "rationale": "prd-author" },
+  { "query": "what's the job-to-be-done?", "should_trigger": false, "rationale": "jtbd-creator" },
+  { "query": "fix the failing unit test", "should_trigger": false },
+  { "query": "summarize the research findings", "should_trigger": false }
+]

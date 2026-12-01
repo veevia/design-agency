@@ -1,6 +1,6 @@
 skill: evidence-tagging
 description: Verifies lint rules catch untagged claims, `observed` without source, and `assumed` without a test — AND that the exclude / skip_if_frontmatter precision guards suppress non-claims and front-matter-attributed pages.
-updated: 2026-10-29
+updated: 2026-11-30
 signals:
   # --- detection still bites (min_count): the rules catch real violations ---
   - id: catches-untagged-claims

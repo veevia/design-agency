@@ -1,0 +1,21 @@
+{
+  "skill": "jtbd-creator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Here's a persona (a procurement lead) and 6 interview quotes about why they still export to Excel. Turn this into the job they're really hiring our tool to do.",
+      "expected_output": "A single Job-To-Be-Done in when/want/so-that form with NO solution baked in, plus the current solution (Excel export), at least one measurable desired outcome, the switch triggers, and the four forces (push/pull/anxiety/habit). Grounded in the supplied quotes, not invented. Emits a Markdown job and a focused HTML card."
+    },
+    {
+      "id": 2,
+      "prompt": "what job is the user hiring our scheduling feature to do?",
+      "expected_output": "Asks for or uses persona + findings rather than guessing, then states one crisp when/want/so-that job. Avoids restating the feature as the job (no 'they want to use the scheduler'). Names the outcome the user is trying to make progress toward and at least one force resisting the switch."
+    },
+    {
+      "id": 3,
+      "prompt": "We have three personas. Write the job-to-be-done for all of them in one statement.",
+      "expected_output": "Pushes back on collapsing multiple personas into one job, because that hides the conflict between roles. Derives one job for the primary persona (or one per persona), each evidence-grounded, rather than a vague blended statement.",
+      "near_miss": true
+    }
+  ]
+}

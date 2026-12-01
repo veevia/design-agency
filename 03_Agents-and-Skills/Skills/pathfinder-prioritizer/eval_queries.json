@@ -1,0 +1,22 @@
+[
+  { "query": "rank these framed opportunities by value, confidence, and effort", "should_trigger": true },
+  { "query": "which of these competing bets should we sequence first?", "should_trigger": true },
+  { "query": "our roadmap is just a feature dump — give me a defensible ranking", "should_trigger": true },
+  { "query": "score each opportunity and surface the single highest-value next bet", "should_trigger": true },
+  { "query": "sequence the HMW clusters into a prioritized plan and show the math", "should_trigger": true },
+  { "query": "we have five framed opportunities and budget for one — which goes first?", "should_trigger": true },
+  { "query": "build a value × confidence × effort score for each opportunity", "should_trigger": true },
+  { "query": "my director wants a defensible reason this bet ranks above the others", "should_trigger": true },
+  { "query": "route the high-value but low-confidence bets to a test instead of the top of the queue", "should_trigger": true },
+  { "query": "turn this flat backlog into a sequenced, ranked opportunity plan", "should_trigger": true },
+  { "query": "rank these user pains by intensity and evidence", "should_trigger": false, "rationale": "pain-point-mapper; near-miss shares 'rank' but ranks pains, not opportunities to sequence" },
+  { "query": "make the single yes/no go decision on this bet", "should_trigger": false, "rationale": "traffic-light-decider; near-miss shares 'bet' but it's one decision, not a ranking" },
+  { "query": "write the full PRD with non-goals and rollback", "should_trigger": false, "rationale": "prd-author; a spec, not a prioritized ranking" },
+  { "query": "scope the whole engagement and the SOW", "should_trigger": false, "rationale": "engagement-scoping-assist; plan-of-record, not opportunity ranking" },
+  { "query": "these opportunities aren't framed yet — open the HMWs first", "should_trigger": false, "rationale": "hmw-opportunity-generator; near-miss shares 'opportunities'/'framed' but nothing is rankable yet" },
+  { "query": "our prioritizer service is throwing an error — debug it", "should_trigger": false, "rationale": "code; literal 'prioritizer' collision, not a design task" },
+  { "query": "write our design POV on the problem", "should_trigger": false, "rationale": "design-pov-author; a stance, not a ranking" },
+  { "query": "estimate the engineering effort to build this one feature", "should_trigger": false, "rationale": "near-miss shares 'effort' but it's sizing one item, not ranking competing opportunities" },
+  { "query": "build a persona for the buyer", "should_trigger": false, "rationale": "persona-archetype-creator; not prioritization" },
+  { "query": "map the growth flywheel", "should_trigger": false, "rationale": "flywheel-mapper; a strategy frame, not opportunity ranking" }
+]

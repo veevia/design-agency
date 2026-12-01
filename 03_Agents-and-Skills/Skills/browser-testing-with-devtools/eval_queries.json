@@ -1,0 +1,22 @@
+[
+  { "query": "open DevTools and walk the running app — capture any console errors and failed requests", "should_trigger": true },
+  { "query": "the submit button returns a 500 — check the network tab on the live app and capture it", "should_trigger": true },
+  { "query": "prove the Approve control is actually disabled in the live DOM when the critic flags a result", "should_trigger": true },
+  { "query": "it works on my machine but breaks in staging — get me a reproducible runtime artifact", "should_trigger": true },
+  { "query": "drive the prototype in a real browser and confirm its actual behavior, not what the source claims", "should_trigger": true },
+  { "query": "inspect the network calls on the dashboard for any 4xx/5xx during the success path", "should_trigger": true },
+  { "query": "screenshot the disabled Approve state on a critic-FLAG signal as runtime evidence", "should_trigger": true },
+  { "query": "is there a silent console error on the supplier inbox? load it and watch the console", "should_trigger": true },
+  { "query": "verify the running flow against live data before we call it done", "should_trigger": true },
+  { "query": "the agent-scoring call might be firing without a human commit — watch the network at runtime", "should_trigger": true },
+  { "query": "triage this intermittent error to its root cause and add a regression guard", "should_trigger": false, "rationale": "debugging-and-error-recovery; shares 'error' but is failure triage, not a live runtime walk" },
+  { "query": "review this code change across five quality axes before merge", "should_trigger": false, "rationale": "code-review-and-quality; shares 'code' but reads the diff, not the running app" },
+  { "query": "gate the agent's whole output stream against golden cases and guardrails", "should_trigger": false, "rationale": "agentic-eval-harness; shares 'gate'/'critic' but gates outputs, not runtime DOM" },
+  { "query": "is the running app accessible — WCAG keyboard and contrast?", "should_trigger": false, "rationale": "accessibility-verification; shares 'running'/'app' but is a WCAG check, not general runtime health" },
+  { "query": "profile the slow page and bring LCP under 2.5s", "should_trigger": false, "rationale": "performance-optimization; measured speed, not runtime correctness" },
+  { "query": "harden the external-fetch path against SSRF", "should_trigger": false, "rationale": "security-and-hardening; safety, not browser runtime evidence" },
+  { "query": "write a failing unit test first for the scoring cap", "should_trigger": false, "rationale": "test-driven-development; a failing-first spec, not a live browser session" },
+  { "query": "simplify the 620-line scoring function without changing behavior", "should_trigger": false, "rationale": "code-simplification; refactor, not runtime testing" },
+  { "query": "write the PRD for the supervision feature", "should_trigger": false, "rationale": "prd-author; spec writing, not runtime verification" },
+  { "query": "build the user journey map for the analyst", "should_trigger": false, "rationale": "journey-mapping-creator; discovery, not DevTools testing" }
+]

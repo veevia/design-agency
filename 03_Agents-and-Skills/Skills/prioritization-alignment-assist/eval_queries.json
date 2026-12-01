@@ -1,0 +1,22 @@
+[
+  { "query": "we have framed opportunities — help me pick the right prioritization or alignment artifact", "should_trigger": true },
+  { "query": "I'm not sure if I need a ranking, a POV, a decision, or a PRD — route me", "should_trigger": true },
+  { "query": "which Identify module owns this alignment moment?", "should_trigger": true },
+  { "query": "turn these opportunities into a ranked, aligned, documented plan — where do I start?", "should_trigger": true },
+  { "query": "dispatch a subagent to exactly one prioritization/alignment capability", "should_trigger": true },
+  { "query": "the team needs an aligned plan of record but we haven't chosen the artifact yet", "should_trigger": true },
+  { "query": "what's the right next step here — prioritize, write the POV, decide, or spec it?", "should_trigger": true },
+  { "query": "route this alignment need to a single atomic module, not a 4-in-1 bundle", "should_trigger": true },
+  { "query": "sequence prioritize → POV → decision → PRD and tell me which comes first", "should_trigger": true },
+  { "query": "help me choose among traffic-light-decider, pathfinder-prioritizer, design-pov-author, and prd-author", "should_trigger": true },
+  { "query": "rank these opportunities by value, confidence, and effort", "should_trigger": false, "rationale": "pathfinder-prioritizer directly; near-miss shares 'prioritization'/'opportunities' but the artifact is already known — don't route" },
+  { "query": "write the PRD with non-goals and rollback", "should_trigger": false, "rationale": "prd-author directly; artifact known, no routing needed" },
+  { "query": "make the traffic-light go/no-go decision", "should_trigger": false, "rationale": "traffic-light-decider directly; artifact known" },
+  { "query": "the opportunities aren't framed yet — define the problem first", "should_trigger": false, "rationale": "problem-definition-assist; near-miss shares 'framed' but framing precedes prioritization/alignment" },
+  { "query": "scope the whole engagement and the SOW", "should_trigger": false, "rationale": "engagement-scoping-assist; not a prioritization/alignment artifact" },
+  { "query": "route this strategy question to the right frame", "should_trigger": false, "rationale": "strategy-assist; near-miss shares 'route'/'router' but it's the sibling strategy router" },
+  { "query": "fix the text alignment in the page footer", "should_trigger": false, "rationale": "code/CSS; literal 'alignment' collision, not a design routing task" },
+  { "query": "write the design POV — I already know that's what I need", "should_trigger": false, "rationale": "design-pov-author directly; near-miss shares 'POV' but artifact is known — skip the router" },
+  { "query": "build a persona archetype", "should_trigger": false, "rationale": "persona-archetype-creator; different cluster" },
+  { "query": "map the per-role pain points to findings", "should_trigger": false, "rationale": "pain-point-mapper; a framing-cluster job, not prioritization/alignment routing" }
+]

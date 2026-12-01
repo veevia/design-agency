@@ -1,6 +1,6 @@
 # decisions/ — Learn phase
 
-**TL;DR:** Typed decision records (`decision-record/v2`) for durable choices made during Learn — written through W5 only when later work must follow the choice; routine progress and phase closure need no file here.
+**TL;DR:** File typed `decision-record/v2` records via W5 only when later work must follow the choice; routine progress needs no record here.
 
 ## Before you write anything
 

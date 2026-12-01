@@ -1,0 +1,21 @@
+{
+  "skill": "prototyping-assist",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We have an IA and need a realistic prototype, then QA before merge; route the prototyping work one step at a time.",
+      "expected_output": "Output should be a Prototyping Route that selects exactly one module for the first moment: ui-creative-technologist for generation. It must classify generation to a scratch branch as recoverable, keep merge-to-main irreversible and human-gated, pass IA/concept/tokens as the input contract, record one Traffic-Light decision, and sequence prototype-qa and diff-reviewer later."
+    },
+    {
+      "id": 2,
+      "prompt": "A generated prototype matches the concept but the design tokens look off; choose the right prototyping module.",
+      "expected_output": "A good route classifies the moment as design-token sync and selects exactly figma-mcp-harness when a source design node exists. It should pass the prototype plus source node, mark the sync as recoverable, include a \ud83d\udfe2/\ud83d\udfe1/\ud83d\udd34 route, and name prototype-qa as the downstream handoff."
+    },
+    {
+      "id": 3,
+      "prompt": "Structure the product navigation so the primary action is reachable within two steps.",
+      "expected_output": "The skill should not route a prototyping module when the need is IA. It should send the request to information-architecture-designer for task-flow structure, canonical labels, depth, and primary-action placement.",
+      "near_miss": true
+    }
+  ]
+}

@@ -30,6 +30,9 @@ Prompts live in [`02_Workflows/prompts/`](../../02_Workflows/prompts/).
 
 ## Using a template
 
+For a filled-in example, follow the [synthetic brief](../../05_Library/_examples/sample-tray/brief.md) to
+its handoff and outcome receipt. Adopt the structure, not the sample measurements.
+
 1. Copy it into the hub folder shown above; drop the `.template` infix and use a kebab-case name (`design-pov.md`).
 2. Replace the template front matter with the artifact's own: set `type:` to the `template-for` value, add `project`, `owner`, `status: draft`, `loop-phase` and at least one relationship field ([CONVENTIONS §6](../CONVENTIONS.md#6-front-matter)).
 3. Delete the HTML comment block and any section you deliberately skip — say why in one line.

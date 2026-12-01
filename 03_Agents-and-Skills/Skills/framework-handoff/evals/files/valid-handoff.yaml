@@ -1,0 +1,122 @@
+handoff_contract:
+  metadata:
+    id: HANDOFF-case-action
+    version: 1
+    owner: Product Lead
+    status: frozen
+  frozen:
+    spec:
+      id: SPEC-approved-change-request
+      version: 1
+      content_hash: sha256:3d4b33277cecd39cacb79ace51292d830d21abc86a4529fbf991aaa91cd5663f
+      path: 03_Agents-and-Skills/Skills/spec-driven-development/evals/files/approved-change-request/v1.yaml
+      sha256: 70ad42062b1750215cf46bea2dfda93b0742298e1f0a151bb6cd43e5487457ed
+    prd:
+      path: 03_Agents-and-Skills/Skills/prd-author/evals/files/valid-projection.yaml
+      sha256: 8cd8ce92ba9cfcc4150bd39b6ad2b818e42618c1eb4209e362115c6ec29db3b7
+    design_artifacts:
+    - kind: design-system
+      path: 03_Agents-and-Skills/Skills/framework-handoff/evals/artifacts/design-system.md
+      sha256: 6b5089b2e8ad28b199d8473d6bd623bf26add46a1b3eebe458f36c350c401bbb
+    - kind: trust-architecture
+      path: 03_Agents-and-Skills/Skills/framework-handoff/evals/artifacts/trust-architecture.md
+      sha256: 5eab85634d2035a02832e415c2824f7246d4264b269dd5acdd5d4c2edb7827ec
+    - kind: design
+      path: 03_Agents-and-Skills/Skills/framework-handoff/evals/artifacts/design.md
+      sha256: 17442de847a2021d8d477093089b5dfea38a82f89ca543d43125f499e4f94e83
+    - kind: other
+      path: 03_Agents-and-Skills/Skills/framework-handoff/evals/artifacts/implementation-plan.md
+      sha256: da19ba665bb833238e886144245a45503f09af6665e889c7937347c3eed29b66
+    prototype:
+      path: 03_Agents-and-Skills/Skills/framework-handoff/evals/artifacts/prototype.md
+      sha256: 3348fbadcabc256d1bf048e9a93fc3a8bc9eb06115fbdd301fa1769e167e7db6
+    conformance:
+      path: 03_Agents-and-Skills/Skills/information-architecture-designer/evals/files/valid-conformance.yaml
+      sha256: 306912cf0fc63771b244104587c8f9c42b3406116bc6bc58278e2766d9a69c98
+    verification:
+      path: 03_Agents-and-Skills/Skills/prototype-qa/evals/files/valid-report.yaml
+      sha256: c500677dae0beb888b47e1c968ae52e697f4af46912e2608a4978b5224b75b94
+  open_items: []
+  no_open_items_reason: All bounded P0 behavior passed Verify; the declared fixture-sample
+    residual risk is accepted rather than open.
+  requirement_work_items:
+  - requirement: REQ-030
+    work_items:
+    - id: WI-030
+      path: 03_Agents-and-Skills/Skills/framework-handoff/evals/artifacts/work-items/REQ-030.md
+      sha256: c07bab1f3af127375f6caf25194bafa27e59675c946e44c2f71db87fa622dd77
+      owner: Product Lead
+      status: planned
+  acceptance_verifiers:
+  - acceptance: AC-030
+    requirement: REQ-030
+    gate: GATE-04
+    owner: Test Lead
+    acceptance_verifier:
+      disposition: test
+      test: TEST-030
+    gate_verifier:
+      kind: command
+      ref: python -m unittest
+  acceptance_gates:
+  - id: GATE-01
+    threshold:
+      protocol: Research Lead evidence review
+      pass_condition: One attributed observation supports the journey.
+    verifier:
+      kind: checklist
+      ref: CHECKLIST-EVIDENCE-REVIEW
+    owner: Research Lead
+  - id: GATE-02
+    threshold:
+      protocol: python scripts/check_spec_contract.py _spec.md
+      pass_condition: Zero checker errors for the P0 requirement.
+    verifier:
+      kind: command
+      ref: python scripts/check_spec_contract.py _spec.md
+    owner: Product Lead
+  - id: GATE-03
+    threshold:
+      protocol: Design Lead conformance review
+      pass_condition: The P0 interaction and success state are represented.
+    verifier:
+      kind: checklist
+      ref: CHECKLIST-DESIGN-CONFORMANCE
+    owner: Design Lead
+  - id: GATE-04
+    threshold:
+      protocol: python -m unittest
+      pass_condition: The P0 acceptance test passes.
+    verifier:
+      kind: command
+      ref: python -m unittest
+    owner: Test Lead
+  - id: GATE-05
+    threshold:
+      protocol: Product Lead launch review
+      pass_condition: Measurement source and review window are assigned.
+    verifier:
+      kind: checklist
+      ref: CHECKLIST-LAUNCH-READINESS
+    owner: Product Lead
+  target:
+    framework: superpowers
+    entry_point: subagent-driven-dev
+    router_owner: superpowers
+  cold_start:
+    evidence:
+      path: 03_Agents-and-Skills/Skills/framework-handoff/evals/artifacts/evidence/cold-start.json
+      sha256: bc6721355cadff03d595be9331b907a2e4b83e98b57798a3f0c49846f6893a51
+    required_inputs_present: true
+    reasked_questions: []
+    unresolved_blockers: []
+    result: pass
+  outcome:
+    requirement: REQ-030
+    metric: METRIC-030
+    statement: Show one evidence-backed action.
+  decision:
+    light: green
+    owner: Product Lead
+    trigger: null
+    expiry: null

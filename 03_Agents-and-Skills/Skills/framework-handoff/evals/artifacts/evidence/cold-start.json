@@ -1,0 +1,62 @@
+{
+  "schema": "fde.handoff-cold-start/v1",
+  "target": "superpowers",
+  "entry_point": "subagent-driven-dev",
+  "contract_id": "HANDOFF-case-action",
+  "contract_hash": "sha256:6a689088fc85973276aba7c0614429d3fb11c9cdab1cc396074dbfa85153c8d2",
+  "required_inputs": [
+    {
+      "kind": "spec",
+      "path": "03_Agents-and-Skills/Skills/spec-driven-development/evals/files/approved-change-request/v1.yaml",
+      "sha256": "70ad42062b1750215cf46bea2dfda93b0742298e1f0a151bb6cd43e5487457ed"
+    },
+    {
+      "kind": "prd",
+      "path": "03_Agents-and-Skills/Skills/prd-author/evals/files/valid-projection.yaml",
+      "sha256": "8cd8ce92ba9cfcc4150bd39b6ad2b818e42618c1eb4209e362115c6ec29db3b7"
+    },
+    {
+      "kind": "prototype",
+      "path": "03_Agents-and-Skills/Skills/framework-handoff/evals/artifacts/prototype.md",
+      "sha256": "3348fbadcabc256d1bf048e9a93fc3a8bc9eb06115fbdd301fa1769e167e7db6"
+    },
+    {
+      "kind": "conformance",
+      "path": "03_Agents-and-Skills/Skills/information-architecture-designer/evals/files/valid-conformance.yaml",
+      "sha256": "306912cf0fc63771b244104587c8f9c42b3406116bc6bc58278e2766d9a69c98"
+    },
+    {
+      "kind": "verification",
+      "path": "03_Agents-and-Skills/Skills/prototype-qa/evals/files/valid-report.yaml",
+      "sha256": "c500677dae0beb888b47e1c968ae52e697f4af46912e2608a4978b5224b75b94"
+    },
+    {
+      "kind": "design-system",
+      "path": "03_Agents-and-Skills/Skills/framework-handoff/evals/artifacts/design-system.md",
+      "sha256": "6b5089b2e8ad28b199d8473d6bd623bf26add46a1b3eebe458f36c350c401bbb"
+    },
+    {
+      "kind": "trust-architecture",
+      "path": "03_Agents-and-Skills/Skills/framework-handoff/evals/artifacts/trust-architecture.md",
+      "sha256": "5eab85634d2035a02832e415c2824f7246d4264b269dd5acdd5d4c2edb7827ec"
+    },
+    {
+      "kind": "design",
+      "path": "03_Agents-and-Skills/Skills/framework-handoff/evals/artifacts/design.md",
+      "sha256": "17442de847a2021d8d477093089b5dfea38a82f89ca543d43125f499e4f94e83"
+    },
+    {
+      "kind": "other",
+      "path": "03_Agents-and-Skills/Skills/framework-handoff/evals/artifacts/implementation-plan.md",
+      "sha256": "da19ba665bb833238e886144245a45503f09af6665e889c7937347c3eed29b66"
+    },
+    {
+      "kind": "work-item",
+      "path": "03_Agents-and-Skills/Skills/framework-handoff/evals/artifacts/work-items/REQ-030.md",
+      "sha256": "c07bab1f3af127375f6caf25194bafa27e59675c946e44c2f71db87fa622dd77"
+    }
+  ],
+  "reasked_questions": [],
+  "unresolved_blockers": [],
+  "result": "pass"
+}

@@ -1,0 +1,22 @@
+[
+  { "query": "Design the information architecture for our app so the primary action is reachable in the fewest steps", "should_trigger": true },
+  { "query": "Our users can't find the action they need \u2014 restructure the navigation around their task flow", "should_trigger": true },
+  { "query": "The vocabulary is settled; now organize the product's structure and nav using those canonical labels", "should_trigger": true },
+  { "query": "Lay out the screen hierarchy and navigation for the Action Card hub from the journey map", "should_trigger": true },
+  { "query": "Map the information to each step of the task flow and kill the dead-end nodes", "should_trigger": true },
+  { "query": "Build the sitemap and IA so the structure mirrors the user's task, not our data model", "should_trigger": true },
+  { "query": "Tune the menu depth so it's no deeper than the decision actually needs", "should_trigger": true },
+  { "query": "Design the nav structure so every node is reachable and nothing is an orphan", "should_trigger": true },
+  { "query": "Structure the app's information so people find what to do, not just what is", "should_trigger": true },
+  { "query": "Plan the IA: labels pulled from the controlled vocabulary, primary action kept first-class", "should_trigger": true },
+  { "query": "Our vocabulary is inconsistent \u2014 settle one canonical term per concept before we structure anything", "should_trigger": false, "rationale": "Near-miss: shares 'vocabulary'/'structure' but settling the vocabulary first is terminology-taxonomy-designer; IA assumes a settled vocabulary." },
+  { "query": "Generate the high-fidelity UI pixels for the information screens", "should_trigger": false, "rationale": "Near-miss: shares 'information' but rendering pixels is ui-creative-technologist; IA produces structure + labels, not the UI." },
+  { "query": "Design the agent's internal context \u2014 what it retains between steps", "should_trigger": false, "rationale": "Near-miss: shares 'context' but the agent's retained context shape is context-engineer, not the product's IA." },
+  { "query": "Design the backend data structure and table relationships", "should_trigger": false, "rationale": "Near-miss: shares 'structure' but database/data plumbing is data-integration-designer, not user-facing information architecture." },
+  { "query": "Model the domain entities and relationships as a knowledge graph the agent reasons over", "should_trigger": false, "rationale": "ontology-graph-designer \u2014 a formal entity model, not navigable product structure." },
+  { "query": "Write the microcopy and button labels for the form", "should_trigger": false, "rationale": "content-designer \u2014 writing copy, not organizing structure (IA only sources labels from the vocabulary)." },
+  { "query": "Run a moderated usability test on the new navigation", "should_trigger": false, "rationale": "validation-planner \u2014 testing the navigation, not designing the IA." },
+  { "query": "Generate the branded HTML report from our findings", "should_trigger": false, "rationale": "html-report-generator \u2014 a static readout, not an information architecture." },
+  { "query": "Write the system prompt for the reasoning agent", "should_trigger": false, "rationale": "prompt-designer \u2014 prompt authoring, unrelated to product IA." },
+  { "query": "What job is the reviewer hiring this product to do?", "should_trigger": false, "rationale": "jtbd-creator \u2014 a job-to-be-done, not a structure design." }
+]

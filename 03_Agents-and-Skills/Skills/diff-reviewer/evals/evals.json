@@ -1,0 +1,21 @@
+{
+  "skill": "diff-reviewer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review this prototype diff against the PRD before merging to main; confirm bug fixes and flag any scope creep.",
+      "expected_output": "Output should be a Diff Review with Correctness, Scope, Regressions, Merge gate, and Verdict sections. It must cite specific lines or behaviors, flag any out-of-scope changes, name regression re-tests, classify merge-to-main as irreversible and human-gated, and recommend merge or request-changes with reasons."
+    },
+    {
+      "id": 2,
+      "prompt": "QA says the focus-order fix landed; inspect the patch and decide whether it can be approved.",
+      "expected_output": "A good review confirms the defect fix against the changed lines and checks nearby flows for regressions. It ends with a specific recommend-merge or request-changes verdict, keeps the actual merge as a human gate, and hands off only once blocking issues are resolved."
+    },
+    {
+      "id": 3,
+      "prompt": "Walk the running prototype for contrast, labels, and success-path blockers before user testing.",
+      "expected_output": "The skill should not do runtime QA when no diff review is requested. It should route to prototype-qa for success-path, accessibility, empty-state, and defect repro checks.",
+      "near_miss": true
+    }
+  ]
+}

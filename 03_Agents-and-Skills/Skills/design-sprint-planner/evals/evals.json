@@ -1,0 +1,21 @@
+{
+  "skill": "design-sprint-planner",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Plan a 5-day design sprint for a support workflow team that must choose one escalation-alert concept by Friday. The decider is the Support Operations Director, the candidate users are frontline coordinators and triage leads, and success means testers know the accountable next action without facilitator help.",
+      "expected_output": "A good sprint plan names the one end decision before Day 1 and identifies exactly one decider, not a committee. Each day lists a goal, required participants, and the artifact produced, ending with a decision artifact and a numeric success measure such as 4 of 5 testers completing the action unaided. It includes a scope-out, a traffic-light go/no-go with trigger and expiry if yellow, and hands the winning concept to prototyping-assist with the decider as owner."
+    },
+    {
+      "id": 2,
+      "prompt": "Create a 3-day remote sprint plan to decide whether a manual exception-review queue should use a rules summary card or an evidence timeline as the first prototype. Include only the roles needed each day and make the final call auditable.",
+      "expected_output": "A strong output works backward from the final choice between two prototype concepts and names the accountable deciding role. It maps all 3 days to goals, participants, artifacts, and the last-day yes/no evidence threshold, with no blanket invite list. The go/no-go closes with one traffic light and the plan hands the selected concept to the prototype owner for build."
+    },
+    {
+      "id": 3,
+      "prompt": "We do not have a decision to force yet; we just need a broad survey to learn how many coordinators struggle with handoff notifications across regions.",
+      "expected_output": "The skill should decline to plan a sprint because there is no single end decision and breadth data is the stated need. It should not manufacture a last-day call to justify the time-box. It should route to survey-creator, or to uxr-assist if method selection still needs to be logged, with the research lead owning the survey question.",
+      "near_miss": true
+    }
+  ]
+}

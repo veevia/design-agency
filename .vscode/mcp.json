@@ -1,0 +1,23 @@
+{
+  "servers": {
+    "playwright": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/05_Library/fde-resources/node_modules/.bin/playwright-mcp",
+      "args": [
+        "--headless",
+        "--isolated",
+        "--output-dir",
+        "${userHome}/.cache/playwright-mcp/design-agency"
+      ]
+    },
+    "markitdown": {
+      "type": "stdio",
+      "command": "${workspaceFolder}/.venv/bin/markitdown-mcp",
+      "args": []
+    },
+    "whatships": {
+      "type": "http",
+      "url": "https://whatships.com/mcp/"
+    }
+  }
+}

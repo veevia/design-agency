@@ -139,7 +139,9 @@ def skill_record(skill_dir: Path, origin: str, *, lint=None) -> SkillRecord:
         record.score, _ = lint.contract_score(skill_dir.name, data)
         if fields.get("contract-exempt"):
             record.mode = "exempt"
-        elif any(fields.get(key) for key in ("inputs", "outputs", "lints")):
+        elif any(fields.get(key) for key in ("inputs", "outputs", "lints", "subagent")) or (
+            record.score is not None and record.score >= 10
+        ):
             record.mode = "executable"
     return record
 

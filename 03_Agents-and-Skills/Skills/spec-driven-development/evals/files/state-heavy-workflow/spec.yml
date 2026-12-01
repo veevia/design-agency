@@ -1,0 +1,114 @@
+spec:
+  metadata: {id: SPEC-state-heavy-workflow, version: 1, status: draft, owner: Product Lead, approved_by: null, approved_at: null, supersedes: null, content_hash: null}
+  authority: {product_behavior: _spec.md, downstream_changes: change-proposal, technical_plans: implementation-only}
+  objective:
+    outcome: An operator can review and safely resolve a changing work item.
+    evidence: [EVID-020]
+    metrics: [METRIC-020]
+  evidence:
+    - {id: EVID-020, class: observed, source: research/workflow-observations.md#finding-2}
+  jobs:
+    - {id: JTBD-020, statement: When a work item changes, understand its condition and recover without losing work., evidence: [EVID-020]}
+  journeys:
+    - {id: JNY-020, job: JTBD-020, archetype: A1, steps: [Open, Review, Resolve], evidence: [EVID-020]}
+  serves:
+    archetypes:
+      - {id: A1, archetype: Workflow operator, primary: true}
+    problem_classes:
+      - {id: PC1, problem: Changing work can fail or conflict, felt_by: [A1]}
+    jobs: [JTBD-020]
+    journeys: [JNY-020]
+  boundaries:
+    always: [Preserve entered work across recoverable failures.]
+    ask_first: [Ask before applying a destructive resolution.]
+    never: [Never hide authorization or stale-data failures.]
+  inputs:
+    - {name: work item, shape: id version fields and permissions, trust: authenticated, evidence: [EVID-020]}
+  design_decisions:
+    - id: DD-020
+      decision: Make each recoverable condition explicit in the workflow.
+      alternatives: [Use one generic failure state.]
+      rationale: Operators need a distinct next action for each failure class.
+      traces: [EVID-020, JNY-020]
+      approver: Product Lead
+  requirements:
+    - id: REQ-020
+      status: active
+      behavior: Preserve work and present a condition-specific recovery action.
+      priority: P0
+      owner: Product Lead
+      traces: [DD-020]
+      acceptance: [AC-020, AC-021, AC-022]
+      metrics: [METRIC-020]
+  experience:
+    interactions:
+      - {id: UX-020, requirement: REQ-020, journey: JNY-020, journey_step: Resolve, rule: Keep the condition and recovery action together.}
+    states:
+      - {id: STATE-020, requirement: REQ-020, kind: initial, trigger: The operator opens a work item., response: Show the current version and available action., recovery: [STATE-021], terminal: false}
+      - {id: STATE-021, requirement: REQ-020, kind: loading, trigger: The operator requests current details., response: Preserve context while loading., recovery: [STATE-023, STATE-024, STATE-026, STATE-027], terminal: false}
+      - {id: STATE-022, requirement: REQ-020, kind: empty, trigger: No work item is assigned., response: Show the assignment queue action., recovery: [STATE-020], terminal: false}
+      - {id: STATE-023, requirement: REQ-020, kind: partial, trigger: Some details arrive before the full record., response: Label incomplete fields and keep loading., recovery: [STATE-021, STATE-024], terminal: false}
+      - {id: STATE-024, requirement: REQ-020, kind: success, trigger: The current work item is ready., response: Show the complete item and resolution action., recovery: [], terminal: true}
+      - {id: STATE-025, requirement: REQ-020, kind: validation-error, trigger: Entered data violates a declared rule., response: Preserve values and identify the invalid field., recovery: [STATE-020], terminal: false}
+      - {id: STATE-026, requirement: REQ-020, kind: system-error, trigger: The service cannot return the item., response: Preserve context and offer retry., recovery: [STATE-021], terminal: false}
+      - {id: STATE-027, requirement: REQ-020, kind: offline, trigger: Connectivity is unavailable., response: Preserve work and offer reconnect., recovery: [STATE-021], terminal: false}
+      - {id: STATE-028, requirement: REQ-020, kind: unauthorized, trigger: The operator lacks required permission., response: Explain the permission boundary and escalation owner., recovery: [STATE-020], terminal: false}
+      - {id: STATE-029, requirement: REQ-020, kind: destructive-confirmation, trigger: The operator chooses destructive resolution., response: Name the impact and require confirmation., recovery: [STATE-020, STATE-030], terminal: false}
+      - {id: STATE-030, requirement: REQ-020, kind: destructive-undo, trigger: A reversible destructive resolution completes., response: Show the undo window., recovery: [STATE-024], terminal: false}
+      - {id: STATE-031, requirement: REQ-020, kind: stale-conflict, trigger: A newer item version exists., response: Compare versions and require an explicit resolution., recovery: [STATE-021], terminal: false}
+    state_disposition:
+      - {kind: initial, disposition: specified, rationale: STATE-020}
+      - {kind: loading, disposition: specified, rationale: STATE-021}
+      - {kind: empty, disposition: specified, rationale: STATE-022}
+      - {kind: partial, disposition: specified, rationale: STATE-023}
+      - {kind: success, disposition: specified, rationale: STATE-024}
+      - {kind: validation-error, disposition: specified, rationale: STATE-025}
+      - {kind: system-error, disposition: specified, rationale: STATE-026}
+      - {kind: offline, disposition: specified, rationale: STATE-027}
+      - {kind: unauthorized, disposition: specified, rationale: STATE-028}
+      - {kind: destructive-confirmation, disposition: specified, rationale: STATE-029}
+      - {kind: destructive-undo, disposition: specified, rationale: STATE-030}
+      - {kind: stale-conflict, disposition: specified, rationale: STATE-031}
+  acceptance_scenarios:
+    - id: AC-020
+      requirement: REQ-020
+      given: A current assigned work item.
+      when: The operator opens it.
+      then: [Loading preserves context., Partial data is labeled., The complete item becomes available.]
+      state_refs: [STATE-020, STATE-021, STATE-023, STATE-024]
+      interaction_refs: [UX-020]
+      verifier: {disposition: test, test: TEST-020}
+    - id: AC-021
+      requirement: REQ-020
+      given: A recoverable failure or conflict.
+      when: The operator chooses the displayed recovery action.
+      then: [Entered work is preserved., The workflow lands in a declared destination state.]
+      state_refs: [STATE-025, STATE-026, STATE-027, STATE-028, STATE-031]
+      interaction_refs: [UX-020]
+      verifier: {disposition: golden, golden_case: TEST-021}
+    - id: AC-022
+      requirement: REQ-020
+      given: A destructive resolution with a reversible outcome.
+      when: The operator confirms and then requests undo.
+      then: [Impact is shown before confirmation., Undo returns to the success state.]
+      state_refs: [STATE-029, STATE-030, STATE-024]
+      interaction_refs: [UX-020]
+      verifier: {disposition: human, protocol: Moderated destructive-action walkthrough, owner: Design Lead}
+  tests:
+    - {id: TEST-020, acceptance: [AC-020], kind: e2e, evidence_path: tests/test_primary_flow.py, result: planned}
+    - {id: TEST-021, acceptance: [AC-021], kind: golden, evidence_path: eval/state-recovery-cases.jsonl, result: planned}
+  metrics:
+    - {id: METRIC-020, requirements: [REQ-020], measure: Recovery completion rate, baseline: 0.55, target: 0.85, window: 40 recovery attempts, source: analytics/recovery-events}
+  agents: []
+  guardrails:
+    - {name: preserve-work, target: Zero recoverable failures discard entered work., traces: [REQ-020]}
+  traceability:
+    - {from: EVID-020, through: [DD-020, REQ-020, AC-020, AC-021, AC-022], to: [TEST-020, TEST-021, METRIC-020]}
+  stages:
+    - {id: 01-understand, outputs: [EVID-020, JTBD-020, JNY-020], gate: {id: GATE-01, requires: [EVID-020, JTBD-020, JNY-020], owner: Research Lead, threshold: {protocol: Research Lead evidence review, pass_condition: One observed workflow supports the primary journey.}, verifier: {kind: checklist, ref: CHECKLIST-EVIDENCE-REVIEW}}}
+    - {id: 02-identify, outputs: [DD-020, REQ-020, AC-020, AC-021, AC-022], gate: {id: GATE-02, requires: [DD-020, REQ-020, AC-020, AC-021, AC-022], owner: Product Lead, threshold: {protocol: python scripts/check_spec_contract.py _spec.md, pass_condition: Zero checker errors for the P0 requirement.}, verifier: {kind: command, ref: python scripts/check_spec_contract.py _spec.md}}}
+    - {id: 03-execute, outputs: [UX-020, STATE-020, STATE-021, STATE-022, STATE-023, STATE-024, STATE-025, STATE-026, STATE-027, STATE-028, STATE-029, STATE-030, STATE-031], gate: {id: GATE-03, requires: [UX-020, STATE-020, STATE-021, STATE-022, STATE-023, STATE-024, STATE-025, STATE-026, STATE-027, STATE-028, STATE-029, STATE-030, STATE-031], owner: Design Lead, threshold: {protocol: Design Lead state review, pass_condition: All 12 canonical state kinds are represented.}, verifier: {kind: checklist, ref: CHECKLIST-STATE-CONFORMANCE}}}
+    - {id: 04-validate, outputs: [TEST-020, TEST-021], gate: {id: GATE-04, requires: [TEST-020, TEST-021], owner: Test Lead, threshold: {protocol: python -m unittest, pass_condition: All deterministic and golden recovery cases pass.}, verifier: {kind: command, ref: python -m unittest}}}
+    - {id: 05-ship, outputs: [METRIC-020], gate: {id: GATE-05, requires: [METRIC-020], owner: Product Lead, threshold: {protocol: Product Lead launch review, pass_condition: Recovery measurement source and owner are assigned.}, verifier: {kind: checklist, ref: CHECKLIST-LAUNCH-READINESS}}}
+  change_log:
+    - {version: 1, date: 2026-07-15, changed_ids: [SPEC-state-heavy-workflow, REQ-020], reason: Initial state-complete draft., evidence: [EVID-020], approved_by: null}

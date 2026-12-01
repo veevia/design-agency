@@ -1,0 +1,11 @@
+{
+  "schema": "fde.verification-evidence/v1",
+  "modality": "gate",
+  "record_id": "GATE-05",
+  "spec_id": "SPEC-approved-change-request",
+  "spec_hash": "sha256:3d4b33277cecd39cacb79ace51292d830d21abc86a4529fbf991aaa91cd5663f",
+  "result": "pass",
+  "command": "checklist CHECKLIST-LAUNCH-READINESS",
+  "observed": "The measurement source and review window were assigned.",
+  "gate": "GATE-05"
+}

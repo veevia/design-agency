@@ -51,6 +51,27 @@ class DiscoveryTests(unittest.TestCase):
         self.assertTrue((self.root / ".github/skills/alpha-skill").exists())
         self.assertFalse((self.root / ".github/skills/fixture-kit").exists(), "a mount is not a native skill")
 
+    def test_codex_only_exposes_native_and_plugin_skills(self):
+        write(self.root / "agency.yaml", "discovery: {targets: [codex]}\n")
+        mount = self.root / "03_Agents-and-Skills/Skills/fixture-kit"
+        write(mount / "fixture.json", "{}\n")
+        write(mount / "skills/alpha-skill/SKILL.md", "---\nname: alpha-skill\n---\n")
+        self.assertFalse(self.sync().drift)
+        folder = self.root / ".agents/skills"
+        self.assertEqual({p.name for p in folder.iterdir()}, {"demo-skill", "alpha-skill"})
+        self.assertTrue((folder / "alpha-skill").samefile(mount / "skills/alpha-skill"))
+        self.assertFalse((self.root / ".agents/agents").exists())
+        self.assertFalse((self.root / ".github/skills").exists())
+
+    def test_codex_does_not_write_through_a_shared_runtime_directory(self):
+        write(self.root / "agency.yaml", "discovery: {targets: [codex]}\n")
+        shared = Path(self.tmp.name) / "shared"
+        shared.mkdir()
+        (self.root / ".agents").symlink_to(shared, target_is_directory=True)
+        with self.assertRaisesRegex(RuntimeError, "must be a real directory"):
+            discovery.apply(self.root, discovery.plan(self.root))
+        self.assertEqual(list(shared.iterdir()), [])
+
     def test_stale_links_are_removed_and_conflicts_reported(self):
         self.sync()
         (self.root / "03_Agents-and-Skills/Skills/demo-skill/SKILL.md").unlink()

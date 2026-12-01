@@ -1,0 +1,22 @@
+[
+  { "query": "Pull design tokens and components from our Figma file into the prototype via MCP.", "should_trigger": true },
+  { "query": "Our generated UI diverges from the Figma source — verify fidelity and report the divergences.", "should_trigger": true },
+  { "query": "Sync spacing, color, and type from the Figma node and catch any flattened gradients.", "should_trigger": true },
+  { "query": "Check that the icons in our prototype match the Figma components, not lookalikes.", "should_trigger": true },
+  { "query": "Set up the Figma MCP harness to keep our prototype's tokens in sync with design.", "should_trigger": true },
+  { "query": "The exported CSS turned a gradient stroke into a solid border — verify against the Figma paint array.", "should_trigger": true },
+  { "query": "Map each Figma component into the prototype by its description, with a fidelity report.", "should_trigger": true },
+  { "query": "Our prototype must match the Figma source exactly — sync the tokens and flag mismatches by node.", "should_trigger": true },
+  { "query": "Verify design-token fidelity between Figma and our build.", "should_trigger": true },
+  { "query": "Pull the per-node values from Figma instead of eyeballing the spacing.", "should_trigger": true },
+  { "query": "Author the design.md token system as a shareable canon.", "should_trigger": false, "rationale": "Near-miss: design-system-author documents the canon; this syncs from Figma (shares 'design','tokens')." },
+  { "query": "There's no Figma source — design the tokens locally instead.", "should_trigger": false, "rationale": "Near-miss: no Figma source means design tokens locally, not this sync skill (shares 'design','tokens')." },
+  { "query": "Build the agent's eval harness against golden cases.", "should_trigger": false, "rationale": "Near-miss: literal 'harness' but harness-builder wires an agent to its eval, not Figma sync (shares 'harness')." },
+  { "query": "Build an MCP server for our internal API.", "should_trigger": false, "rationale": "Near-miss: literal 'MCP' but mcp-integration-designer/mcp-builder, not Figma token sync (shares 'mcp')." },
+  { "query": "QA the prototype against the concept's success path.", "should_trigger": false, "rationale": "prototype-qa — the success path, not token fidelity." },
+  { "query": "Review the code diff before merge.", "should_trigger": false, "rationale": "diff-reviewer — change control, not design sync." },
+  { "query": "Write the agent's prompt.", "should_trigger": false, "rationale": "prompt-designer — an agent-build layer." },
+  { "query": "Export our Figma board as a PDF for the deck.", "should_trigger": false, "rationale": "Literal 'Figma' but a one-off export, not a token-fidelity sync into a prototype." },
+  { "query": "Design the information architecture for the hub.", "should_trigger": false, "rationale": "information-architecture-designer — content structure, not Figma tokens." },
+  { "query": "Calibrate the agent's confidence threshold.", "should_trigger": false, "rationale": "confidence-calibrator — a trust module, off-domain." }
+]

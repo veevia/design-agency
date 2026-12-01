@@ -1,0 +1,12 @@
+skill: rubric-authoring
+description: Verifies .rubric.md files flag unanchored subjective abstractions and single-anchor hype phrases.
+updated: '2026-11-30'
+signals:
+- id: catches-abstraction-without-case
+  rule: rubric-abstraction-without-case
+  min_count: 1
+  max_count: 1
+- id: catches-single-anchor-overfit
+  rule: rubric-single-anchor-overfit
+  min_count: 1
+  max_count: 1

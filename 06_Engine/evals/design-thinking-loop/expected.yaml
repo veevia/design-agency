@@ -1,0 +1,8 @@
+skill: design-thinking-loop
+description: Verifies hub _wiki/index.md files declare a Current loop phase block.
+updated: '2026-11-30'
+signals:
+- id: catches-index-missing-phase-block
+  rule: index-missing-phase-block
+  min_count: 1
+  max_count: 1

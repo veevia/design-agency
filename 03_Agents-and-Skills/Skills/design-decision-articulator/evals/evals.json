@@ -1,0 +1,22 @@
+{
+  "skill": "design-decision-articulator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Capture the design review decision: use an inline approval checklist instead of a modal. The design lead supports inline, the compliance reviewer worries about missed legal disclaimers, and we agreed this is conditional.",
+      "expected_output": "A strong decision record includes context, at least two real options, the chosen option with evidence tags such as [reported] and [assumed], exactly one Traffic-Light, and an owner. If the call is 🟡, it must include trigger, expiry, owner-to-unblock, and named disagreement from the compliance reviewer before handing to the design log or PRD."
+    },
+    {
+      "id": 2,
+      "prompt": "Turn our meeting notes into an ADR: should bulk notifications require human approval or can the agent send them automatically? Include the operations manager's pushback and the evidence from pilot finding F4.",
+      "expected_output": "The artifact should be ADR-style with a DD/ADR id, decision context, options considered, chosen rationale traced to F4, owner, and one \ud83d\udfe2/\ud83d\udfe1/\ud83d\udd34 state. It should explicitly record the operations manager's disagreement with their argument, state any trigger/expiry if conditional, and be sufficient for downstream spec authors to cite.",
+      "files": ["evals/files/bulk-notification-decision.json"]
+    },
+    {
+      "id": 3,
+      "prompt": "We have eight opportunity ideas and no ranking yet; decide which one deserves the first sprint.",
+      "expected_output": "The skill should not jump straight to a decision record because the input is an unranked opportunity set. It should route to pathfinder-prioritizer to score value \u00d7 confidence \u00d7 effort first, then return to design-decision-articulator only after a concrete choice and options exist.",
+      "near_miss": true
+    }
+  ]
+}

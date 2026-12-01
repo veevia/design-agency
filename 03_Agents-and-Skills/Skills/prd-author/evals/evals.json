@@ -1,0 +1,23 @@
+{
+  "skill": "prd-author",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write the PRD for the committed POV: case reviewers need to know the next action because exception notices explain the why but not the what. Scope is the next-action card MVP.",
+      "expected_output": "A good PRD opens with a 10-second TL;DR and the inherited POV, then includes goals, owners, requirements traced to findings/POV, success metrics, and an eval link. It must include a non-empty non-goals list and a specific numeric rollback trigger, then hand off to engineering with accountable product and eng owners.",
+      "files": ["evals/files/approved-behavior-inputs.json"]
+    },
+    {
+      "id": 2,
+      "prompt": "Engineering needs a handoff doc for an intake-summary assistant. Include what is explicitly out of scope, how we measure success, and when to roll it back.",
+      "expected_output": "The artifact should be a buildable PRD with TL;DR, background/POV, users, P0/P1 requirements, non-goals, north-star and guardrail metrics, dependencies, and rollout/rollback. The rollback trigger must be measurable, not 'if things go bad,' and every requirement should trace to [observed]/[reported]/[assumed] evidence or the committed POV.",
+      "files": ["evals/files/approved-behavior-inputs.json"]
+    },
+    {
+      "id": 3,
+      "prompt": "We do not have a committed POV yet; draft the single user-need-insight statement for the selected bet.",
+      "expected_output": "The skill should not author a PRD before the POV exists. It should route to design-pov-author first; PRD authoring resumes only after the POV and ranked scope are committed, with TL;DR, non-goals, and rollback trigger ready for engineering.",
+      "near_miss": true
+    }
+  ]
+}

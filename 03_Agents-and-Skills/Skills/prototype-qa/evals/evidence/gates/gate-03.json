@@ -1,0 +1,11 @@
+{
+  "schema": "fde.verification-evidence/v1",
+  "modality": "gate",
+  "record_id": "GATE-03",
+  "spec_id": "SPEC-approved-change-request",
+  "spec_hash": "sha256:3d4b33277cecd39cacb79ace51292d830d21abc86a4529fbf991aaa91cd5663f",
+  "result": "pass",
+  "command": "checklist CHECKLIST-DESIGN-CONFORMANCE",
+  "observed": "The P0 interaction and success state passed design conformance review.",
+  "gate": "GATE-03"
+}

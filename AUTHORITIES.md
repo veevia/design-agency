@@ -18,8 +18,9 @@
 | OS configuration (mode, discovery targets, plug-in overrides) | [agency.yaml](agency.yaml) | `agency.py status` |
 | Plug-in profiles | [06_Engine/plugins/](06_Engine/plugins/) | Plug-in table in the [catalog](03_Agents-and-Skills/INDEX.md); [PLUGINS.md](00_README/PLUGINS.md) explains the schema |
 | Plug-in versions | `.gitmodules` and each mount's pinned submodule commit | `agency.py plugin status <name>` |
+| Public workbench installation set | [Public pins](06_Engine/workbench/public-pins.json) and [library manifest](05_Library/fde-resources/package.json) | The [installer](06_Engine/scripts/install-workbench.py) resolves approved editions from their profiles; the blank distribution mounts none |
 | Plug-in capabilities | The plug-in's own repository | Mounted copy and discovery links; never edited in place |
-| Native skills | `03_Agents-and-Skills/Skills/<slug>/SKILL.md` | Catalog, `.github/skills/`, `.claude/skills/` |
+| Native skills | `03_Agents-and-Skills/Skills/<slug>/SKILL.md` | Catalog, `.github/skills/`, `.claude/skills/`, `.agents/skills/` |
 | Native agents | `03_Agents-and-Skills/Agents/<slug>.agent.md` | `.github/agents/`, `.claude/agents/` |
 | Prompts | `02_Workflows/prompts/<name>.prompt.md` | `.github/prompts/`, `.claude/commands/` |
 | Discovery wiring | [agency engine](06_Engine/agency/) (`agency.py sync`) | Everything in `.github/{skills,agents,prompts}` and `.claude/{skills,agents,commands}` |

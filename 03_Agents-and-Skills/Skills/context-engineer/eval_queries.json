@@ -1,0 +1,22 @@
+[
+  { "query": "Design what our agent keeps in context, retrieves just-in-time, and forgets between steps.", "should_trigger": true },
+  { "query": "Our long-running agent's context keeps growing unbounded — give it a token budget and an eviction policy.", "should_trigger": true },
+  { "query": "The prompt is set; now design the agent's context and state discipline.", "should_trigger": true },
+  { "query": "Decide retain vs retrieve-by-key and externalize the agent's durable state to a scratchpad.", "should_trigger": true },
+  { "query": "The agent appends every tool output and degrades over long runs — fix its context discipline.", "should_trigger": true },
+  { "query": "Define the retrieval keys and what gets evicted first when the token budget is hit.", "should_trigger": true },
+  { "query": "How should our copilot manage what it remembers across a multi-step run?", "should_trigger": true },
+  { "query": "Externalize the agent's progress to a store instead of growing the prompt every turn.", "should_trigger": true },
+  { "query": "Set a context budget for the agent and decide what to forget after distillation.", "should_trigger": true },
+  { "query": "Design just-in-time retrieval so the agent doesn't drown in its own history.", "should_trigger": true },
+  { "query": "Write the agent's system prompt itself.", "should_trigger": false, "rationale": "Near-miss: the prompt is the need, not the context layer — that's prompt-designer (shares 'agent','prompt')." },
+  { "query": "Build the formal domain model / ontology for the agent.", "should_trigger": false, "rationale": "Near-miss: ontology-graph-designer — the formal model, not context discipline (shares 'agent')." },
+  { "query": "Wire the agent's data sources with access paths and freshness.", "should_trigger": false, "rationale": "data-integration-designer — the data plumbing, not what the agent retains." },
+  { "query": "Pull this program's wiki context just-in-time before I answer the question.", "should_trigger": false, "rationale": "Near-miss: that's /context-pull retrieval over a wiki, not engineering an agent's context (shares 'context','retrieve')." },
+  { "query": "Build the runnable harness to run the agent against its eval.", "should_trigger": false, "rationale": "harness-builder — the runnable scaffold, downstream of context." },
+  { "query": "Calibrate the agent's confidence threshold.", "should_trigger": false, "rationale": "confidence-calibrator — a trust module, not context state." },
+  { "query": "Give me background context on our biggest competitor.", "should_trigger": false, "rationale": "Literal 'context' but a research request, not agent state design." },
+  { "query": "Draw the HITL boundary for the agent's irreversible actions.", "should_trigger": false, "rationale": "hitl-boundary-designer — the reversibility line, not context." },
+  { "query": "Set the context for the next sprint review meeting.", "should_trigger": false, "rationale": "Literal 'context' but meeting framing, off-domain." },
+  { "query": "Route my agent-build need to the right stack layer.", "should_trigger": false, "rationale": "agent-skills-creator router — they want routing, not the context module directly." }
+]

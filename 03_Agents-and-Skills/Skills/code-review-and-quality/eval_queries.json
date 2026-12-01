@@ -1,0 +1,22 @@
+[
+  { "query": "review this PR before we merge — correctness, readability, architecture, the works", "should_trigger": true },
+  { "query": "do a structured code review of the signal-dedup diff and label findings by severity", "should_trigger": true },
+  { "query": "would a staff engineer approve this change as-is?", "should_trigger": true },
+  { "query": "this agent-generated diff is up for merge — give me Critical/Important/Suggestion/Nit findings", "should_trigger": true },
+  { "query": "review the server.py changes across all five quality axes", "should_trigger": true },
+  { "query": "is there a correctness bug or an N+1 regression hiding in this 240-line PR?", "should_trigger": true },
+  { "query": "block or approve this change, and name the blocking findings", "should_trigger": true },
+  { "query": "the diff is 500 lines — split it and review each slice for real defects", "should_trigger": true },
+  { "query": "give me a five-axis quality verdict on this pull request before it lands on main", "should_trigger": true },
+  { "query": "catch anything a reviewer would skim past in this branch before merge", "should_trigger": true },
+  { "query": "do a design review of these screens for visual quality", "should_trigger": false, "rationale": "design-review; shares 'review'/'quality' but is visual fidelity, not a code diff" },
+  { "query": "harden this change against OWASP and SSRF specifically", "should_trigger": false, "rationale": "security-and-hardening; shares 'security'/'change' but is a dedicated hardening pass" },
+  { "query": "profile and optimize the page's performance against Core Web Vitals", "should_trigger": false, "rationale": "performance-optimization; shares 'performance' but is a measured speed gate" },
+  { "query": "this code is correct but over-complex — simplify it without changing behavior", "should_trigger": false, "rationale": "code-simplification; shares 'code' but reduces complexity, not a five-axis review" },
+  { "query": "review the UI for WCAG keyboard and contrast", "should_trigger": false, "rationale": "accessibility-verification; shares 'review' but is an a11y audit, not a code review" },
+  { "query": "reproduce this crash and fix it at the root cause", "should_trigger": false, "rationale": "debugging-and-error-recovery; active failure triage, not a merge review" },
+  { "query": "write the failing test first for the new endpoint", "should_trigger": false, "rationale": "test-driven-development; a spec-first flow, not reviewing an existing diff" },
+  { "query": "gate the agent's output stream against golden cases", "should_trigger": false, "rationale": "agentic-eval-harness; output gating, not a code review" },
+  { "query": "write the hero and onboarding copy", "should_trigger": false, "rationale": "content-writing; copy, not code review" },
+  { "query": "what's the JTBD behind this feature?", "should_trigger": false, "rationale": "jtbd-creator; discovery, not a merge gate" }
+]

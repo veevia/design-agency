@@ -1,0 +1,12 @@
+skill: context-intake
+description: 'Verifies context-intake files declare both an ISO capture date and evidence-default: reported.'
+updated: '2026-11-30'
+signals:
+- id: catches-intake-missing-capture-date
+  rule: intake-missing-capture-date
+  min_count: 1
+  max_count: 1
+- id: catches-intake-evidence-not-reported
+  rule: intake-evidence-not-reported
+  min_count: 1
+  max_count: 1

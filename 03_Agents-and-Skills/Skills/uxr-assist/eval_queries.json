@@ -1,0 +1,22 @@
+[
+  { "query": "we need research but I don't know if it's a survey, an analysis, or a sprint — help me choose", "should_trigger": true },
+  { "query": "the team says 'do some user research' — which method actually fits our question?", "should_trigger": true },
+  { "query": "I have a research need but I'm not sure which Understand module owns it", "should_trigger": true },
+  { "query": "pick the lightest research approach for 'do users know what to do when an alert arrives?'", "should_trigger": true },
+  { "query": "should this be a survey or a design sprint? route me to the right one", "should_trigger": true },
+  { "query": "we want to learn something about our users — what's the cheapest method that answers it?", "should_trigger": true },
+  { "query": "dispatch this research need to exactly one capability, don't pull the whole bundle", "should_trigger": true },
+  { "query": "my lead said 'figure out the users' — help me decide instrument vs analysis vs sprint", "should_trigger": true },
+  { "query": "I don't want a 3-in-1 research bundle, just the single module my question needs", "should_trigger": true },
+  { "query": "classify this research need and tell me which method retires the risk fastest", "should_trigger": true },
+  { "query": "I already know I need a survey — just draft the instrument", "should_trigger": false, "rationale": "near-miss: shares 'survey'/'instrument' but the module is already known, so load survey-creator directly (router is overhead)" },
+  { "query": "analyze the responses we already have into findings", "should_trigger": false, "rationale": "near-miss: shares 'responses'/'findings' but this is the survey-analytics job, loaded directly" },
+  { "query": "plan the 5-day sprint, I already know that's what we need", "should_trigger": false, "rationale": "near-miss: shares 'sprint' but the choice is made — load design-sprint-planner directly" },
+  { "query": "model the job-to-be-done from our evidenced findings", "should_trigger": false, "rationale": "near-miss: shares 'findings' but modeling an evidenced job is jtbd-creator, not research routing" },
+  { "query": "gather feedback on the feature we already shipped", "should_trigger": false, "rationale": "post-build reaction-gathering is uxr-feedback-assist (Learn)" },
+  { "query": "build the persona for our primary user", "should_trigger": false, "rationale": "persona-archetype-creator" },
+  { "query": "route this support ticket to the right on-call engineer", "should_trigger": false, "rationale": "different sense of 'route' — ops triage, not UX-research module selection" },
+  { "query": "I'm stuck writing the research question itself", "should_trigger": false, "rationale": "near-miss: shares 'research'/'question' but framing the question is socratic-intake" },
+  { "query": "schedule the research sessions on everyone's calendar", "should_trigger": false, "rationale": "near-miss: 'research' but this is scheduling/ops" },
+  { "query": "decide which concept to ship using a traffic light", "should_trigger": false, "rationale": "recording a decision is design-decision-articulator" }
+]

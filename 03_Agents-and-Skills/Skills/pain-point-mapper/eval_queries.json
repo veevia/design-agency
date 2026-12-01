@@ -1,0 +1,22 @@
+[
+  { "query": "map each pain point to the role that feels it and the finding that sources it", "should_trigger": true },
+  { "query": "we have a committed problem statement — now make the per-role pains explicit", "should_trigger": true },
+  { "query": "rank these user pains by intensity and evidence, not by whoever argued loudest", "should_trigger": true },
+  { "query": "tie every asserted pain back to a finding ID before we prioritize", "should_trigger": true },
+  { "query": "which role feels this pain, and where's the evidence for it?", "should_trigger": true },
+  { "query": "build a sourced pain map from our research findings", "should_trigger": true },
+  { "query": "my PM keeps asserting pains in standup — let's ground them in evidence first", "should_trigger": true },
+  { "query": "cluster the ranked pains into named problem classes tagged by archetype", "should_trigger": true },
+  { "query": "I want a pain → role → finding table so prioritization runs on sourced pains", "should_trigger": true },
+  { "query": "flag the cross-role pains that many personas feel", "should_trigger": true },
+  { "query": "write the committed problem statement — we haven't named the problem yet", "should_trigger": false, "rationale": "problem-statement-builder; near-miss shares 'problem' but this maps pains AFTER a statement exists" },
+  { "query": "rank our prioritization list of framed opportunities so one bet goes first", "should_trigger": false, "rationale": "pathfinder-prioritizer ranks opportunities; near-miss shares 'prioritization' but that's not per-role pain mapping" },
+  { "query": "generate How-Might-We opportunities from these pains", "should_trigger": false, "rationale": "hmw-opportunity-generator; near-miss shares 'pains' but opens opportunities rather than sourcing pains" },
+  { "query": "debug the null pointer in our pain mapper service", "should_trigger": false, "rationale": "code; literal 'mapper' collision, not a design skill" },
+  { "query": "plot the pain on a customer journey map across stages", "should_trigger": false, "rationale": "journey-mapping-creator; near-miss shares 'pain'/'map' but this is journey mapping" },
+  { "query": "summarize the user research findings into a report", "should_trigger": false, "rationale": "Understand-phase research synthesis; near-miss shares 'findings' but no pain mapping" },
+  { "query": "what's our design point of view on this problem?", "should_trigger": false, "rationale": "design-pov-author; near-miss shares 'problem' but wants a POV stance" },
+  { "query": "make the single go/no-go traffic-light decision", "should_trigger": false, "rationale": "traffic-light-decider; a decision, not a pain map" },
+  { "query": "create the persona archetypes for our primary users", "should_trigger": false, "rationale": "persona-archetype-creator; near-miss shares 'archetypes' but builds personas, not a pain map" },
+  { "query": "map the growth flywheel for the product", "should_trigger": false, "rationale": "flywheel-mapper; a strategy frame, not pain mapping" }
+]

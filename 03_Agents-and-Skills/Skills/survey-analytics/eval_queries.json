@@ -1,0 +1,22 @@
+[
+  { "query": "I ran a survey, here are 47 responses in a CSV — pull out the findings with sources", "should_trigger": true },
+  { "query": "synthesize these open-text answers into themes and tell me honestly how confident we can be at n=9", "should_trigger": true },
+  { "query": "turn our questionnaire results into evidence-tagged findings — observed vs reported vs assumed", "should_trigger": true },
+  { "query": "we got the data back; what can we actually claim, and what's just inference?", "should_trigger": true },
+  { "query": "code these open responses into themes and count how many people support each", "should_trigger": true },
+  { "query": "my PM wants to say 'users want X' but we only have 11 answers — give me an honest read", "should_trigger": true },
+  { "query": "analyze survey_results.xlsx and flag anything decision-critical for a human gate", "should_trigger": true },
+  { "query": "the responses are in — separate what we saw from what people said from what we're guessing", "should_trigger": true },
+  { "query": "extract findings from the pilot survey and mark any made-up numbers as illustrative", "should_trigger": true },
+  { "query": "make sense of this raw response export without overclaiming on a small sample", "should_trigger": true },
+  { "query": "we have no data yet — write the survey questions first", "should_trigger": false, "rationale": "near-miss: shares 'survey' but authoring the instrument is survey-creator; there are no responses to analyze yet" },
+  { "query": "build a persona from the findings we already have", "should_trigger": false, "rationale": "near-miss: shares 'findings' but modeling a persona is persona-archetype-creator" },
+  { "query": "gather reactions to the feature we shipped last week", "should_trigger": false, "rationale": "post-build reaction-gathering is uxr-feedback-assist (Learn)" },
+  { "query": "what's the job-to-be-done behind these findings?", "should_trigger": false, "rationale": "near-miss: shares 'findings' but JTBD modeling is jtbd-creator" },
+  { "query": "format these findings into an exec report", "should_trigger": false, "rationale": "near-miss: shares 'findings' but shaping them into a report is analysis-report-formatter" },
+  { "query": "design the survey scale so it isn't leading", "should_trigger": false, "rationale": "near-miss: shares 'survey' but instrument design is survey-creator" },
+  { "query": "fix the SQL query that aggregates our survey responses in the dashboard", "should_trigger": false, "rationale": "near-miss: 'survey'/'responses' but this is a code/data-pipeline bug, not synthesis" },
+  { "query": "schedule interviews with five users", "should_trigger": false, "rationale": "recruiting/ops, not response analysis" },
+  { "query": "plan a sprint to decide which concept wins", "should_trigger": false, "rationale": "forcing a decision under a time-box is design-sprint-planner" },
+  { "query": "run a regression to build a predictive churn model", "should_trigger": false, "rationale": "predictive modeling/data science, not UXR finding synthesis" }
+]

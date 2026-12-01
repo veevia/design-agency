@@ -1,0 +1,12 @@
+skill: house-principles
+description: Verifies syntheses take an explicit Point of view and avoid laundered consensus phrases.
+updated: '2026-11-30'
+signals:
+- id: catches-laundered-consensus
+  rule: laundered-consensus
+  min_count: 1
+  max_count: 1
+- id: catches-synthesis-without-pov
+  rule: synthesis-without-pov
+  min_count: 1
+  max_count: 1

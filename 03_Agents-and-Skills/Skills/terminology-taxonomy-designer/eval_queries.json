@@ -1,0 +1,22 @@
+[
+  { "query": "Settle one controlled vocabulary for the domain \u2014 one canonical term per concept", "should_trigger": true },
+  { "query": "Our team uses three words for the same thing \u2014 define the canonical terms and map the synonyms", "should_trigger": true },
+  { "query": "Retire the ambiguous terms where one word means two concepts", "should_trigger": true },
+  { "query": "Build the taxonomy: nest the concepts consistently before we touch structure", "should_trigger": true },
+  { "query": "Humans and the agent must mean the same thing \u2014 settle the terminology first", "should_trigger": true },
+  { "query": "Harvest the domain terms, cluster them by concept, and pick the canonical word", "should_trigger": true },
+  { "query": "'Standard' means two things here \u2014 disambiguate it in the controlled vocabulary", "should_trigger": true },
+  { "query": "Create the controlled vocabulary and align it to the domain ontology", "should_trigger": true },
+  { "query": "Our language is inconsistent across the product \u2014 settle a single set of terms", "should_trigger": true },
+  { "query": "Map every synonym to its canonical term and nest them into a taxonomy", "should_trigger": true },
+  { "query": "The vocabulary is settled \u2014 now structure the navigation and information architecture", "should_trigger": false, "rationale": "Near-miss: shares 'vocabulary'/'structure' but structuring a settled vocabulary is information-architecture-designer; this skill settles the vocabulary itself." },
+  { "query": "I need a formal model with entities and relationships, not a flat term list", "should_trigger": false, "rationale": "Near-miss: shares 'term' but a relational model is ontology-graph-designer; this skill produces the flat controlled vocabulary." },
+  { "query": "Write the interface language and microcopy for the buttons", "should_trigger": false, "rationale": "Near-miss: shares 'language' but writing UI copy is content-designer; this skill settles the canonical terms, it doesn't write the copy." },
+  { "query": "Design the agent's tools as MCP contracts", "should_trigger": false, "rationale": "mcp-integration-designer \u2014 tool contracts, not a vocabulary." },
+  { "query": "Write the system prompt with role and constraints", "should_trigger": false, "rationale": "prompt-designer \u2014 prompt authoring, unrelated to terminology." },
+  { "query": "Generate the branded HTML report from the findings", "should_trigger": false, "rationale": "html-report-generator \u2014 a readout, not a vocabulary." },
+  { "query": "Calibrate the agent's confidence score", "should_trigger": false, "rationale": "confidence-calibrator \u2014 scoring confidence, unrelated to terminology." },
+  { "query": "Design the provenance ledger for the agent's claims", "should_trigger": false, "rationale": "provenance-ledger-designer \u2014 the evidence ledger, not the controlled vocabulary." },
+  { "query": "Map the user journey from trigger to goal", "should_trigger": false, "rationale": "journey-mapping-creator \u2014 a journey artifact, not a taxonomy." },
+  { "query": "Plan a PoC for the technical feasibility of the search index", "should_trigger": false, "rationale": "poc-planner \u2014 a feasibility spike, not vocabulary design." }
+]

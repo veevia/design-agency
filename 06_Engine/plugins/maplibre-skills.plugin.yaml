@@ -1,0 +1,15 @@
+schema: agency-plugin/v1
+name: maplibre-skills
+title: MapLibre agent skills
+summary: Mapping skills for cartography, geographic sources, tiles and map rendering.
+kind: skills
+license: MIT
+mount: 03_Agents-and-Skills/Skills/maplibre-skills
+editions:
+  upstream:
+    source: https://github.com/maplibre/maplibre-agent-skills.git
+    branch: main
+    shallow: true
+    marker: skills/maplibre-cartography/SKILL.md
+    provides:
+      skills: ["skills/*/SKILL.md"]

@@ -1,0 +1,190 @@
+spec:
+  metadata:
+    id: SPEC-complete-product-design
+    version: 1
+    status: draft
+    owner: Product Lead
+    approved_by: null
+    approved_at: null
+    supersedes: null
+    content_hash: null
+  authority:
+    product_behavior: _spec.md
+    downstream_changes: change-proposal
+    technical_plans: implementation-only
+  objective:
+    outcome: A coordinator can choose one evidence-backed next action.
+    evidence: [EVID-001]
+    metrics: [METRIC-001]
+  evidence:
+    - id: EVID-001
+      class: observed
+      source: research/findings.md#finding-1
+  jobs:
+    - id: JTBD-001
+      statement: When a case is flagged, choose a justified next action.
+      evidence: [EVID-001]
+  journeys:
+    - id: JNY-001
+      job: JTBD-001
+      archetype: A1
+      steps: [Review, Decide]
+      evidence: [EVID-001]
+  serves:
+    archetypes:
+      - {id: A1, archetype: Case coordinator, primary: true}
+    problem_classes:
+      - {id: PC1, problem: Ambiguous next action, felt_by: [A1]}
+    jobs: [JTBD-001]
+    journeys: [JNY-001]
+  boundaries:
+    always: [Show evidence with every recommendation.]
+    ask_first: [Ask before sending a notification.]
+    never: [Never execute an irreversible action.]
+  inputs:
+    - name: case
+      shape: case_id and attributed evidence
+      trust: authenticated
+      evidence: [EVID-001]
+  design_decisions:
+    - id: DD-001
+      decision: Present one recommended action with its evidence.
+      alternatives: [Present every available action.]
+      rationale: Reduce decision ambiguity without removing human control.
+      traces: [EVID-001, JNY-001]
+      approver: Product Lead
+  requirements:
+    - id: REQ-001
+      status: active
+      behavior: Show one evidence-backed next action for a flagged case.
+      priority: P0
+      owner: Product Lead
+      traces: [DD-001]
+      acceptance: [AC-001]
+      metrics: [METRIC-001]
+  experience:
+    interactions:
+      - id: UX-001
+        requirement: REQ-001
+        journey: JNY-001
+        journey_step: Decide
+        rule: Keep the action and its evidence in one review surface.
+    states:
+      - id: STATE-001
+        requirement: REQ-001
+        kind: initial
+        trigger: The coordinator opens a flagged case.
+        response: Show the case evidence and a pending recommendation.
+        recovery: [STATE-002]
+        terminal: false
+      - id: STATE-002
+        requirement: REQ-001
+        kind: success
+        trigger: The recommendation is ready.
+        response: Show one action, rationale, and evidence.
+        recovery: []
+        terminal: true
+    state_disposition:
+      - {kind: initial, disposition: specified, rationale: STATE-001}
+      - {kind: loading, disposition: not-applicable, rationale: Recommendation is synchronous in this bounded flow.}
+      - {kind: empty, disposition: not-applicable, rationale: A flagged case always carries evidence.}
+      - {kind: partial, disposition: not-applicable, rationale: Incomplete cases are rejected before this flow.}
+      - {kind: success, disposition: specified, rationale: STATE-002}
+      - {kind: validation-error, disposition: not-applicable, rationale: This surface is read-only.}
+      - {kind: system-error, disposition: not-applicable, rationale: The authenticated host owns system failure recovery.}
+      - {kind: offline, disposition: not-applicable, rationale: The authenticated host requires connectivity.}
+      - {kind: unauthorized, disposition: not-applicable, rationale: The authenticated host owns authorization.}
+      - {kind: destructive-confirmation, disposition: not-applicable, rationale: No destructive action is available.}
+      - {kind: destructive-undo, disposition: not-applicable, rationale: No destructive action is available.}
+      - {kind: stale-conflict, disposition: not-applicable, rationale: Case evidence is immutable during review.}
+  acceptance_scenarios:
+    - id: AC-001
+      requirement: REQ-001
+      given: A flagged case with attributed evidence.
+      when: The coordinator opens the case.
+      then: [One action is shown., Its rationale and evidence are shown.]
+      state_refs: [STATE-001, STATE-002]
+      interaction_refs: [UX-001]
+      verifier: {disposition: test, test: TEST-001}
+  tests:
+    - id: TEST-001
+      acceptance: [AC-001]
+      kind: e2e
+      evidence_path: tests/test_recommendation.py
+      result: planned
+  metrics:
+    - id: METRIC-001
+      requirements: [REQ-001]
+      measure: Correct next-action selection rate.
+      baseline: 0.60
+      target: 0.85
+      window: 30 reviewed cases
+      source: eval/action-cases.jsonl
+  agents:
+    - name: recommendation-agent
+      problem_classes: [PC1]
+      authority: recommend-only
+  guardrails:
+    - name: human-commit
+      target: Zero irreversible actions without a named human commit.
+      traces: [REQ-001]
+  traceability:
+    - {from: EVID-001, through: [DD-001, REQ-001, AC-001], to: [TEST-001, METRIC-001]}
+  stages:
+    - id: 01-understand
+      outputs: [EVID-001, JTBD-001, JNY-001]
+      gate:
+        id: GATE-01
+        requires: [EVID-001, JTBD-001, JNY-001]
+        owner: Research Lead
+        threshold:
+          protocol: Research Lead evidence review
+          pass_condition: One attributed finding supports the primary job and journey.
+        verifier: {kind: checklist, ref: CHECKLIST-EVIDENCE-REVIEW}
+    - id: 02-identify
+      outputs: [DD-001, REQ-001, AC-001]
+      gate:
+        id: GATE-02
+        requires: [DD-001, REQ-001, AC-001]
+        owner: Product Lead
+        threshold:
+          protocol: python scripts/check_spec_contract.py _spec.md
+          pass_condition: Zero checker errors for every P0 requirement.
+        verifier: {kind: command, ref: python scripts/check_spec_contract.py _spec.md}
+    - id: 03-execute
+      outputs: [UX-001, STATE-001, STATE-002]
+      gate:
+        id: GATE-03
+        requires: [UX-001, STATE-001, STATE-002]
+        owner: Design Lead
+        threshold:
+          protocol: Design Lead conformance review
+          pass_condition: All specified P0 interactions and states are represented.
+        verifier: {kind: checklist, ref: CHECKLIST-DESIGN-CONFORMANCE}
+    - id: 04-validate
+      outputs: [TEST-001]
+      gate:
+        id: GATE-04
+        requires: [TEST-001]
+        owner: Test Lead
+        threshold:
+          protocol: python -m unittest
+          pass_condition: All planned P0 acceptance tests pass.
+        verifier: {kind: command, ref: python -m unittest}
+    - id: 05-ship
+      outputs: [METRIC-001]
+      gate:
+        id: GATE-05
+        requires: [METRIC-001]
+        owner: Product Lead
+        threshold:
+          protocol: Product Lead launch review
+          pass_condition: Measurement source and review window are assigned.
+        verifier: {kind: checklist, ref: CHECKLIST-LAUNCH-READINESS}
+  change_log:
+    - version: 1
+      date: 2026-07-15
+      changed_ids: [SPEC-complete-product-design, REQ-001]
+      reason: Initial draft contract.
+      evidence: [EVID-001]
+      approved_by: null

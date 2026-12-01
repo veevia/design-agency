@@ -1,0 +1,21 @@
+{
+  "skill": "design-pov-author",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Use the selected bet HMW-2 and findings F1/F2 to write a design POV for a claims coordinator who can detect a case issue but cannot tell the next action.",
+      "expected_output": "A good output is one sentence in '[user] needs [need] because [insight]' form, with user, need, and insight each traced to F1/F2 or a JTBD id. The insight should be non-obvious, avoid feature nouns, include a numeric win condition or measurement window when available, and hand off to prd-author after the design owner commits it."
+    },
+    {
+      "id": 2,
+      "prompt": "We ranked 'make exception review action-ready' as the top bet. Draft the POV using reported research that reviewers understand why an exception exists but not what to do next.",
+      "expected_output": "The artifact should name exactly one reviewer role, one outcome-oriented need, and a 'because' insight backed by [reported] evidence rather than a generic complaint. It should include trace lines for the three clauses, reject committee wording, and provide a clear downstream handoff to PRD or decision recording."
+    },
+    {
+      "id": 3,
+      "prompt": "Now that the POV is approved, write functional requirements, non-goals, metrics, and rollback triggers for engineering.",
+      "expected_output": "The skill should not keep refining the POV because the ask is now a buildable spec. It should route to prd-author, noting that design-pov-author's job ended once the single traced user-need-insight statement was committed.",
+      "near_miss": true
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 skill: traffic-light-decisions
 description: Verifies lint catches Yellow without trigger/expiry, Red without unblock_owner, and team-owner.
-updated: 2026-10-29
+updated: 2026-11-30
 signals:
   - id: catches-yellow-missing-trigger
     rule: yellow-missing-trigger

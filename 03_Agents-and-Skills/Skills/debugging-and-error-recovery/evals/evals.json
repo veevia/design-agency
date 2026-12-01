@@ -1,0 +1,21 @@
+{
+  "skill": "debugging-and-error-recovery",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The queue processor intermittently creates duplicate jobs; triage it to root cause and ship a guarded fix so the bug cannot return.",
+      "expected_output": "Produces a Triage record showing reliable reproduction before changes, localization, a minimal failing case, stop-the-line decision if blast radius is unknown, root-cause fix, safe fallback, and guard. The regression test must fail on old code and pass on new code, with command output and a clear cause-removed or hold status."
+    },
+    {
+      "id": 2,
+      "prompt": "Our agent sometimes approves low-confidence recommendations after retry; debug the failure and prevent recurrence without guessing.",
+      "expected_output": "Reproduces the failure with fixed inputs or seed, localizes the retry/gate path, reduces the case, and escalates if an irreversible approval path has unknown blast radius. The final artifact names the root cause, fallback behavior, regression test red-green evidence, and owner for any stop-the-line exception."
+    },
+    {
+      "id": 3,
+      "prompt": "Write the first tests for a new ranking feature before any implementation starts.",
+      "expected_output": "Recognizes there is no existing failure to triage, so debugging-and-error-recovery should not over-trigger. It routes to test-driven-development for Red-Green-Refactor and a failing test first.",
+      "near_miss": true
+    }
+  ]
+}

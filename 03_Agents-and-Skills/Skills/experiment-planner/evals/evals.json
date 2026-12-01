@@ -1,0 +1,21 @@
+{
+  "skill": "experiment-planner",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We need to test whether coordinators trust a recommendation card; choose whether this is MVE/MVP or PoC and route it.",
+      "expected_output": "Output should be an Experiment Route that classifies the risk as desirability or human trust. It must select exactly mve-mvp-planner, pass the riskiest assumption plus a numeric success measure, include one Traffic-Light decision, and avoid bundling PoC work."
+    },
+    {
+      "id": 2,
+      "prompt": "Can our graph query return a blast-radius answer under 2 seconds on representative data? Decide which experiment module owns this.",
+      "expected_output": "A good route classifies the question as technical feasibility and selects only poc-planner. It should pass the capability and pass bar, such as median under 2s and p95 under 5s, record the route with \ud83d\udfe2/\ud83d\udfe1/\ud83d\udd34, and keep validation-planner out of scope."
+    },
+    {
+      "id": 3,
+      "prompt": "Create a full Learn-phase validation plan with recruiting, interview script, and analysis method.",
+      "expected_output": "The router should not scope a Build-stage experiment when the ask is a full Learn validation plan. It should route to validation-planner and state that experiment-planner only chooses between MVE/MVP and PoC.",
+      "near_miss": true
+    }
+  ]
+}

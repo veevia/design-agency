@@ -1,0 +1,17 @@
+{
+  "skill": "excalidraw-diagramming",
+  "queries": [
+    {
+      "query": "Convert legacy architecture.excalidraw into a clean token-aligned SVG plate for our demo video",
+      "should_trigger": true
+    },
+    {
+      "query": "Block a system topology diagram for a VPG node that binds excalidraw-diagramming",
+      "should_trigger": true
+    },
+    {
+      "query": "Write a SQL migration for user sessions",
+      "should_trigger": false
+    }
+  ]
+}

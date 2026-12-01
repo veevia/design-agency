@@ -1,0 +1,7 @@
+{
+  "provenance": "synthetic",
+  "items": [
+    { "id": "sample-01", "label": "Folded card", "state": "Ready" },
+    { "id": "sample-02", "label": "Blank tile", "state": "Needs review" }
+  ]
+}

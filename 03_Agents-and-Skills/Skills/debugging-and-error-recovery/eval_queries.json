@@ -1,0 +1,22 @@
+[
+  { "query": "the scoring job intermittently double-counts a signal — find the root cause and guard it", "should_trigger": true },
+  { "query": "reproduce this crash reliably, then fix it at the cause, not the symptom", "should_trigger": true },
+  { "query": "this test is flaky — triage it and add a regression test so it can't return", "should_trigger": true },
+  { "query": "we're seeing a 503 on 1 of 5 signals at random; drive it to a root cause", "should_trigger": true },
+  { "query": "the agent returns the wrong output sometimes — debug it down to a guarded fix", "should_trigger": true },
+  { "query": "bisect this regression to the commit that introduced it and reduce to a minimal repro", "should_trigger": true },
+  { "query": "stop the line — this bug could trigger an auto-action, what's the blast radius?", "should_trigger": true },
+  { "query": "fix this NullPointerException and ship a test that fails on the old code", "should_trigger": true },
+  { "query": "an unhandled promise rejection shows in the console intermittently — get to the cause", "should_trigger": true },
+  { "query": "make sure this fix can't reintroduce the same failure on the next change", "should_trigger": true },
+  { "query": "write a failing test first to drive brand-new behavior from scratch", "should_trigger": false, "rationale": "test-driven-development; shares 'test' but builds new behavior, not triaging an existing failure" },
+  { "query": "gate the agent's whole output stream against golden cases and guardrails", "should_trigger": false, "rationale": "agentic-eval-harness; shares 'agent'/'output' but gates the stream, not one failure" },
+  { "query": "the UI throws an error in the browser — verify runtime behavior with DevTools", "should_trigger": false, "rationale": "browser-testing-with-devtools; shares 'error' but is a general runtime walk, not root-cause triage" },
+  { "query": "this code is correct but over-complex — reduce it without changing behavior", "should_trigger": false, "rationale": "code-simplification; shares 'reduce' but refactors correct code, no failure to triage" },
+  { "query": "review this PR across five quality axes before merge", "should_trigger": false, "rationale": "code-review-and-quality; pre-merge review, not active debugging" },
+  { "query": "harden this change against the OWASP Top 10", "should_trigger": false, "rationale": "security-and-hardening; hardening, not failure triage" },
+  { "query": "profile the page and fix the LCP regression", "should_trigger": false, "rationale": "performance-optimization; measured speed, not a crash" },
+  { "query": "audit the UI for WCAG keyboard operability", "should_trigger": false, "rationale": "accessibility-verification; a11y, not debugging" },
+  { "query": "write the error-message copy for the failed-fetch state", "should_trigger": false, "rationale": "content-writing; copy, not root-cause analysis" },
+  { "query": "map the JTBD for the supervising analyst", "should_trigger": false, "rationale": "jtbd-creator; discovery, not debugging" }
+]

@@ -1,0 +1,21 @@
+{
+  "skill": "flywheel-mapper",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Map the flywheel for a bet that agent recommendations help support analysts resolve duplicate cases faster, and show how usage should improve the next recommendation.",
+      "expected_output": "A good flywheel map names the bet/outcome, stages such as detect \u2192 recommend \u2192 resolve \u2192 learn \u2192 back to detect, and the explicit compounding mechanism with evidence tags or data gaps. It names the weakest link with a strengthening action, includes an invest/iterate traffic-light, and hands the loop to concept-creator or the strategy owner."
+    },
+    {
+      "id": 2,
+      "prompt": "Our renewal-risk assistant has a prioritized bet, but leadership asks why this gets better with use rather than just shipping once. Build the loop and identify the weakest link.",
+      "expected_output": "The artifact should be a closed-loop map where the last stage feeds the first and each stage has a data source or flagged [assumed] gap. It should explain why each turn makes the next cheaper or better, single out one weakest stage, propose a concrete fix, and record a sequencing owner."
+    },
+    {
+      "id": 3,
+      "prompt": "List everything we know, do not know, and might be overconfident about for the renewal-risk assistant.",
+      "expected_output": "The skill should not force a flywheel onto an uncertainty question. It should route to known-unknown-mapper, because the requested artifact is a four-quadrant uncertainty map with a riskiest unknown and cheapest test.",
+      "near_miss": true
+    }
+  ]
+}

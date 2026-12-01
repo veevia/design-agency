@@ -1,0 +1,39 @@
+[submodule "03_Agents-and-Skills/Skills/anthropic-skills"]
+	path = 03_Agents-and-Skills/Skills/anthropic-skills
+	url = https://github.com/anthropics/skills.git
+[submodule "03_Agents-and-Skills/Skills/diagram-design-kit"]
+	path = 03_Agents-and-Skills/Skills/diagram-design-kit
+	url = https://github.com/cathrynlavery/diagram-design.git
+[submodule "03_Agents-and-Skills/Skills/fde-design-toolkit"]
+	path = 03_Agents-and-Skills/Skills/fde-design-toolkit
+	url = https://github.com/veevia/fde-design-toolkit.git
+[submodule "03_Agents-and-Skills/Skills/impeccable"]
+	path = 03_Agents-and-Skills/Skills/impeccable
+	url = https://github.com/pbakaus/impeccable.git
+[submodule "03_Agents-and-Skills/Skills/hallmark-kit"]
+	path = 03_Agents-and-Skills/Skills/hallmark-kit
+	url = https://github.com/Nutlope/hallmark.git
+[submodule "03_Agents-and-Skills/Skills/img2threejs"]
+	path = 03_Agents-and-Skills/Skills/img2threejs
+	url = https://github.com/img2threejs/img2threejs.git
+[submodule "03_Agents-and-Skills/Skills/mapcn-kit"]
+	path = 03_Agents-and-Skills/Skills/mapcn-kit
+	url = https://github.com/AnmolSaini16/mapcn.git
+[submodule "03_Agents-and-Skills/Skills/maplibre-skills"]
+	path = 03_Agents-and-Skills/Skills/maplibre-skills
+	url = https://github.com/maplibre/maplibre-agent-skills.git
+[submodule "02_Workflows/prototype-design"]
+	path = 02_Workflows/prototype-design
+	url = https://github.com/veevia/prototype-production-graph.git
+[submodule "03_Agents-and-Skills/Skills/taste-kit"]
+	path = 03_Agents-and-Skills/Skills/taste-kit
+	url = https://github.com/Leonxlnx/taste-skill.git
+[submodule "03_Agents-and-Skills/Skills/ui-ux-pro-max-skill"]
+	path = 03_Agents-and-Skills/Skills/ui-ux-pro-max-skill
+	url = https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git
+[submodule "02_Workflows/video-production"]
+	path = 02_Workflows/video-production
+	url = https://github.com/veevia/video-production-graph.git
+[submodule "03_Agents-and-Skills/Skills/video-shotcraft"]
+	path = 03_Agents-and-Skills/Skills/video-shotcraft
+	url = https://github.com/Vincentwei1021/video-shotcraft.git

@@ -27,7 +27,7 @@ class ConfigTests(unittest.TestCase):
         config = load_config(self.root)
         self.assertFalse(config.exists)
         self.assertEqual(config.mode, "template")
-        self.assertEqual(config.targets, ("copilot", "claude"))
+        self.assertEqual(config.targets, ("copilot", "claude", "codex"))
 
     def test_rejects_unknown_keys_and_values(self):
         for body in ("schema: agency/v1\nmode: production\n", "schema: agency/v2\n", "colour: blue\n",

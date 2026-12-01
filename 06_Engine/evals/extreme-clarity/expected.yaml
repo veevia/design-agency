@@ -1,6 +1,6 @@
 skill: extreme-clarity
 description: Verifies lint catches missing TL;DR and adjective-only magnitudes.
-updated: 2026-10-29
+updated: 2026-11-30
 signals:
   - id: catches-missing-tldr
     rule: missing-tldr

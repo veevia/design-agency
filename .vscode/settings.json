@@ -3,7 +3,8 @@
   "chat.useClaudeMdFile": false,
   "chat.agentSkillsLocations": {
     ".github/skills": true,
-    ".claude/skills": false
+    ".claude/skills": false,
+    ".agents/skills": false
   },
   "chat.agentFilesLocations": {
     ".github/agents": true,
@@ -13,10 +14,12 @@
     ".github/prompts": true
   },
   "files.watcherExclude": {
+    "**/.agency/workbench/**": true,
     "**/.venv*/**": true,
     "**/node_modules/**": true
   },
   "search.exclude": {
+    "**/.agency/workbench/**": true,
     "**/.venv*/**": true,
     "**/node_modules/**": true
   }

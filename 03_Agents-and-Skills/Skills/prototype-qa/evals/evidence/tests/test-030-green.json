@@ -1,0 +1,15 @@
+{
+  "schema": "fde.verification-evidence/v1",
+  "modality": "tdd-green",
+  "record_id": "TEST-030",
+  "spec_id": "SPEC-approved-change-request",
+  "spec_hash": "sha256:3d4b33277cecd39cacb79ace51292d830d21abc86a4529fbf991aaa91cd5663f",
+  "requirement": "REQ-030",
+  "acceptance": "AC-030",
+  "result": "pass",
+  "command": "python evidence/tests/replay_test_030.py --mode green --test-id TEST-030 --test-path tests/test_case_action.py --record-id TEST-030",
+  "observed": "PASS after implementation because one evidence-backed action was shown.",
+  "test_id": "TEST-030",
+  "exit_code": 0,
+  "assertion": "Exactly one evidence-backed action is shown."
+}

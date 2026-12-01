@@ -1,0 +1,11 @@
+:root {
+  --paper: #f3f5f2;
+  --ink: #20302a;
+  --space: 1rem;
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+}
+
+main { max-width: 46rem; margin: auto; padding: var(--space); }
+#map { height: clamp(14rem, 45vh, 24rem); background: var(--paper); }
+li { margin-block: calc(var(--space) / 2); }

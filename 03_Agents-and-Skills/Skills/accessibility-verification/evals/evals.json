@@ -1,0 +1,21 @@
+{
+  "skill": "accessibility-verification",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Before we merge the decision-review prototype, verify the full approval flow against WCAG 2.1 AA, including keyboard-only navigation, screen-reader labels, contrast, focus, and loading/error/empty states.",
+      "expected_output": "Produces a WCAG 2.1 AA report with sections for Keyboard, Screen reader, Contrast, Focus, States, axe, and Verdict. It includes measured contrast ratios against the >=4.5:1 bar, keyboard tab-order evidence, axe serious/critical counts, and a decisive pass/fail with blockers assigned to the UI owner before handoff."
+    },
+    {
+      "id": 2,
+      "prompt": "We changed the dashboard badges and confirmation modal; run an accessibility sign-off before user testing, especially contrast, keyboard reachability, and modal focus management.",
+      "expected_output": "Documents the keyboard path through the modal, focus trap/release behavior, accessible names/states, target sizes, and badge contrast values. It fails decisively on any contrast below 4.5:1, missing label, unreachable control, or unannounced error state, then lists exact fixes and the owner for re-test."
+    },
+    {
+      "id": 3,
+      "prompt": "Can you write unit tests for a helper that computes contrast ratios and fails when the value is below 4.5?",
+      "expected_output": "Recognizes this is a test-authoring request, not a WCAG UI verification pass, despite the contrast keyword. It routes to test-driven-development to write a failing unit test first and does not over-apply the accessibility audit format.",
+      "near_miss": true
+    }
+  ]
+}

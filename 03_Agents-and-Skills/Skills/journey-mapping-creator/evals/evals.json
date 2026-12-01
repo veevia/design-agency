@@ -1,0 +1,21 @@
+{
+  "skill": "journey-mapping-creator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Map the current-state journey for Persona P1, an Intake Coordinator, from a new request arriving in a shared queue through final resolution. Use findings F1-F8 about queue scanning, eligibility checks, supervisor approval, requester updates, and after-action logging; call out the HITL gate.",
+      "expected_output": "A good journey has six flywheel stages, Sense, Qualify, Assess, Decide, Inform, and Learn, and each stage includes doing, thinking, feeling, pain, opportunity, and evidence tags. It names 2-4 moments of truth, marks exactly one HITL stage such as Decide, and pairs every pain with a concrete opportunity. It emits both journey-map.md and journey-map.html and hands the ranked pains to pain-point-mapper with the research lead approving fidelity."
+    },
+    {
+      "id": 2,
+      "prompt": "Using an approved Procurement Reviewer persona, chart the as-is supplier-exception journey from receiving an exception notice to approving, rejecting, or escalating it. The team needs emotions, drop-off points, and design implications before ideation.",
+      "expected_output": "A strong output stays current-state and persona-centered, not a system data flow, across six consistent stages. Every feeling or pain is tagged observed/reported/assumed with a source, inferred emotions are marked assumed, and each opportunity ties back to a pain. It ends with must/should/avoid design implications, an explicit human gate, and a Markdown plus HTML handoff for downstream pain mapping."
+    },
+    {
+      "id": 3,
+      "prompt": "Create the primary reviewer persona from six interview transcripts because we do not yet know who the journey should be about.",
+      "expected_output": "The skill should recognize that journey mapping cannot start because no persona exists. It should not invent a persona or collapse multiple roles into a journey. It should route to persona-archetype-creator first, with the research lead owning the primary role selection before any journey artifact is produced.",
+      "near_miss": true
+    }
+  ]
+}

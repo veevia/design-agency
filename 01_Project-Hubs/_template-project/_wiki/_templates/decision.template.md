@@ -10,7 +10,7 @@ applies-skills:
 
 # Decision template — use the typed records
 
-**TL;DR:** A wiki decision is an ordinary typed decision record (`decision-record/v2`): reuse existing rationale first, then copy the smallest matching canonical template — there is no wiki-specific decision format.
+**TL;DR:** Wiki decisions use `decision-record/v2` with zero separate format: reuse existing rationale first, or copy the smallest matching canonical W5 template.
 
 A wiki decision captures a durable *knowledge* choice that later pages and artifacts must follow: a taxonomy, which
 source is authoritative, a definition the team commits to. Routine ingests, edits and lint fixes need no record —

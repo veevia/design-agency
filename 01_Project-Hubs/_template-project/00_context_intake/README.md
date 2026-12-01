@@ -9,7 +9,7 @@
 - Decks, documents, spreadsheets, screenshots, sketches and their Markdown conversions. Sub-folder by kind
   (`decks/`, `data/`, `_assets/`) once volume grows.
 - Recordings only per [CONVENTIONS §9](../../../00_README/CONVENTIONS.md#9-large-media): Git LFS, or external
-  storage plus a small manifest. Transcripts and summaries stay here either way.
+  storage plus a 1-page manifest. Transcripts and summaries stay here either way.
 - `_drafts/` — raw pastes awaiting cleanup (git-ignored).
 
 ## Workflow

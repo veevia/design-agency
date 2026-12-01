@@ -1,0 +1,22 @@
+[
+  { "query": "Generate a realistic, testable UI prototype from the IA and concept", "should_trigger": true },
+  { "query": "The approved journey is exploratory question and follow-up work; realize it as a conversational prototype on a scratch branch", "should_trigger": true },
+  { "query": "We have the IA \u2014 generate the prototype with realistic content, and don't auto-merge it", "should_trigger": true },
+  { "query": "Render a user-facing activity summary with rationale, attributed evidence, confidence, and uncertainty", "should_trigger": true },
+  { "query": "Generate a high-fidelity facade to put the concept in front of real users", "should_trigger": true },
+  { "query": "The journey is triage many alerts then inspect one; build the queue and detail flow on a scratch branch", "should_trigger": true },
+  { "query": "Render the prototype with canonical IA, REQ, UX, STATE, and recovery coverage plus a human commit gate", "should_trigger": true },
+  { "query": "Choose the prototype interaction model from the approved journey instead of assuming one shell", "should_trigger": true },
+  { "query": "Generate the front-end prototype from the information architecture and design tokens", "should_trigger": true },
+  { "query": "Stand up the testable UI with realistic content on the path under test", "should_trigger": true },
+  { "query": "The IA isn't set yet \u2014 design the information architecture first", "should_trigger": false, "rationale": "Near-miss: shares 'information'/'architecture' but designing the IA is information-architecture-designer; this skill needs the IA as input before generating." },
+  { "query": "QA the prototype I already generated against the success path", "should_trigger": false, "rationale": "Near-miss: shares 'prototype'/'generated' but checking it is prototype-qa; this skill generates, it doesn't QA." },
+  { "query": "Review the prototype code change before we merge to main", "should_trigger": false, "rationale": "Near-miss: shares 'prototype'/'merge' but reviewing the change is diff-reviewer; this skill generates to a scratch branch and never auto-merges." },
+  { "query": "Design the evidence ledger data model for the agent's claims", "should_trigger": false, "rationale": "Near-miss: shares 'evidence'/'ledger' but designing the ledger is provenance-ledger-designer; this skill only renders it in the prototype." },
+  { "query": "Generate the branded HTML analysis report from the findings", "should_trigger": false, "rationale": "Near-miss: shares 'generate' but a static report is html-report-generator; this skill builds an interactive, testable prototype." },
+  { "query": "Sync the design tokens from the Figma library", "should_trigger": false, "rationale": "Near-miss: shares 'tokens' but syncing them is figma-mcp-harness; this skill consumes tokens, it doesn't sync them." },
+  { "query": "Pick which prototyping module I need for this moment", "should_trigger": false, "rationale": "Near-miss: shares 'prototyping' but routing is prototyping-assist; this is one of the modules it routes to." },
+  { "query": "Write the agent's system prompt", "should_trigger": false, "rationale": "prompt-designer \u2014 prompt authoring, not prototype generation." },
+  { "query": "Set the human-in-the-loop boundary policy for the agent", "should_trigger": false, "rationale": "hitl-boundary-designer \u2014 the boundary policy; this skill only renders the HITL states in the prototype." },
+  { "query": "Calibrate the confidence score the answer carries", "should_trigger": false, "rationale": "confidence-calibrator \u2014 scoring confidence, not building the UI." }
+]

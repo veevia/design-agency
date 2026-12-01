@@ -1,0 +1,22 @@
+[
+  { "query": "draft a survey to find out how warehouse staff handle spec-change alerts today", "should_trigger": true },
+  { "query": "I need a questionnaire — make sure none of the questions lead the respondent", "should_trigger": true },
+  { "query": "we want to validate this with 200 users; write the items and balance the scales", "should_trigger": true },
+  { "query": "review my existing survey for double-barreled or loaded questions before we launch", "should_trigger": true },
+  { "query": "build an instrument where every question traces back to our one research question", "should_trigger": true },
+  { "query": "help me ask 'what do you do today' instead of 'would you want our feature'", "should_trigger": true },
+  { "query": "my VP asked for a broad pulse across all five regions — design the questions", "should_trigger": true },
+  { "query": "screen this draft questionnaire for leading wording and add a neutral midpoint", "should_trigger": true },
+  { "query": "we need breadth across many roles — author the items before we field it", "should_trigger": true },
+  { "query": "turn this research question into a non-leading set of items plus a pilot plan", "should_trigger": true },
+  { "query": "we already have the survey responses — pull the findings out", "should_trigger": false, "rationale": "near-miss: shares 'survey' but analyzing responses into findings is survey-analytics" },
+  { "query": "I need depth not breadth — write a 1:1 interview guide about trust", "should_trigger": false, "rationale": "depth interview guide, not a breadth survey instrument" },
+  { "query": "force a decision on the concept inside a 5-day time-box", "should_trigger": false, "rationale": "design-sprint-planner" },
+  { "query": "I'm stuck on what research question we should even ask", "should_trigger": false, "rationale": "near-miss: shares 'research'/'question' but framing the question is socratic-intake, upstream of instrument design" },
+  { "query": "fix the form-validation bug in our customer survey web app", "should_trigger": false, "rationale": "near-miss: 'survey' but this is a code bug, not instrument authoring" },
+  { "query": "build the persona once we have the data", "should_trigger": false, "rationale": "persona-archetype-creator" },
+  { "query": "map the journey of a brand-new user", "should_trigger": false, "rationale": "journey-mapping-creator" },
+  { "query": "route this research need to the right method for us", "should_trigger": false, "rationale": "near-miss: shares 'research' but choosing the module is the uxr-assist router" },
+  { "query": "schedule the survey launch in our email tool", "should_trigger": false, "rationale": "near-miss: 'survey' but this is launch logistics/ops, not authoring" },
+  { "query": "score the responses against our success metric", "should_trigger": false, "rationale": "scoring responses is survey-analytics / eval territory" }
+]

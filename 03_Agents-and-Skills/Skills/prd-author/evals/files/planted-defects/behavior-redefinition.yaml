@@ -1,0 +1,28 @@
+prd:
+  metadata: {id: PRD-redefinition, version: 1, owner: Product Lead}
+  spec_ref:
+    id: SPEC-approved-change-request
+    version: 1
+    content_hash: sha256:3d4b33277cecd39cacb79ace51292d830d21abc86a4529fbf991aaa91cd5663f
+  background: {situation: Reviewers need an action., why_now: Release planning is active., strategic_fit: Improve review quality.}
+  problem: The release projection attempts to redefine approved behavior.
+  users: [{persona: A1, role_in_release: core, job: JTBD-030}]
+  goals: [{outcome: Improve correct action selection., metric: METRIC-030, owner: Product Lead}]
+  non_goals: [Automatic sending.]
+  requirement_refs:
+    - requirement: REQ-030
+      acceptance: [AC-030]
+      release_priority: P0
+      behavior: Show three ranked actions instead of the one action approved by the spec.
+  stories:
+    - {id: STORY-001, requirement: REQ-030, acceptance: [AC-030]}
+  metrics:
+    north_star: {metric: METRIC-030, baseline: 0.60, target: 0.80, window: 30 cases, source: eval/action-cases.jsonl}
+    supporting: []
+    guardrails: []
+  nfr: {performance: No regression., accessibility: WCAG-2.1-AA, security: Authenticated users only., privacy: No new personal data., compliance: Human confirmation.}
+  rollout:
+    items: [{id: ROLLOUT-001, requirements: [REQ-030], acceptance: [AC-030], owner: Product Lead}]
+    rollback: {trigger: Correct selection falls below 0.50., mechanism: Return to draft-only.}
+  change_proposals: []
+  risks: [{id: RISK-001, risk: Behavior drift., mitigation: Reject projection., owner: Product Lead}]

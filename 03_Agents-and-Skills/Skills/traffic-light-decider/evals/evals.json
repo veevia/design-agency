@@ -1,0 +1,21 @@
+{
+  "skill": "traffic-light-decider",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make the go/no-go call on releasing the next-action card pilot. Evidence shows 18 of 25 test cases pass, but legal review is unfinished; propose the disciplined traffic-light record.",
+      "expected_output": "A good decision record states options, evidence, exactly one of \ud83d\udfe2\ud83d\udfe1\ud83d\udd34, rationale, and a named owner. If \ud83d\udfe1 is chosen, it must include a numeric trigger such as 24/25 cases passing plus legal sign-off, an expiry date, and the owner accountable for re-decision and PRD handoff."
+    },
+    {
+      "id": 2,
+      "prompt": "Decide whether an agent may auto-send customer follow-ups or must stay draft-only. We need the call recorded with conditions, owner, and evidence from eval E2.",
+      "expected_output": "The output should pick one \ud83d\udfe2\ud83d\udfe1\ud83d\udd34 light only, cite eval E2, name the owner, and state why other options were rejected. A conditional \ud83d\udfe1 must have a numeric trigger, for example error rate below 1% across 100 drafts, plus an expiry date; a \ud83d\udd34 must name the unblock owner."
+    },
+    {
+      "id": 3,
+      "prompt": "Rank five roadmap opportunities by impact, confidence, and effort before we decide anything.",
+      "expected_output": "The skill should not over-apply a \ud83d\udfe2\ud83d\udfe1\ud83d\udd34 call before the ranking exists. It should route to pathfinder-prioritizer for value \u00d7 confidence \u00d7 effort scoring, then return for a decision with owner, numeric trigger, and expiry only if a conditional call is needed.",
+      "near_miss": true
+    }
+  ]
+}

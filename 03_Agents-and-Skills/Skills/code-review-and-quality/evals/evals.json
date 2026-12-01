@@ -1,0 +1,21 @@
+{
+  "skill": "code-review-and-quality",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Review this 180-line PR adding dedupe logic before merge; check correctness, readability, architecture, security, and performance, and say whether a staff engineer would approve.",
+      "expected_output": "Produces a code review with line count/slices, all five axes scored, every finding labeled Critical, Important, Suggestion, or Nit, and tests or run evidence for the claimed behavior. The verdict clearly approves or blocks under the staff-engineer bar, with any Critical named as merge-blocking and assigned back to the author."
+    },
+    {
+      "id": 2,
+      "prompt": "An agent generated a patch to normalize API errors; do a merge-quality review that catches real defects without bikeshedding style.",
+      "expected_output": "Covers correctness, readability, architecture, security, and performance, explicitly writing clean when an axis has no finding. It ranks actionable defects by severity, avoids style-only noise unless labeled Nit, and ends with a staff-engineer approve/block decision plus required follow-up owners."
+    },
+    {
+      "id": 3,
+      "prompt": "The code works but the 650-line scoring function is hard to read; simplify it without changing behavior.",
+      "expected_output": "Recognizes this is a behavior-preserving refactor request, not a five-axis merge review. It routes to code-simplification for Chesterton's Fence notes, protected-block checks, and before/after test parity rather than over-applying the review rubric.",
+      "near_miss": true
+    }
+  ]
+}

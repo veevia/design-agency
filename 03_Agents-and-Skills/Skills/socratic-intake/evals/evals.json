@@ -1,0 +1,21 @@
+{
+  "skill": "socratic-intake",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We need a copilot for our supply-chain analysts. My VP just said 'make it smart about risk.' That's all I have \u2014 help me before I start building.",
+      "expected_output": "A one-question-at-a-time dialogue that grounds the request: it does NOT jump to a solution. It surfaces the requester's real job, the analysts' tasks, the constraints, and what 'risk' means here, tagging each answer observed/reported/assumed, reflecting back to confirm, and ending in a decision-ready brief with a confidence meter and a logged list of open assumptions."
+    },
+    {
+      "id": 2,
+      "prompt": "build me an internal tool for onboarding new hires",
+      "expected_output": "Recognizes the request is underspecified and opens with the single highest-leverage question (not a feature list). Avoids assuming the platform, users, or success metric. Produces an evidence-tagged brief naming people/problem/constraints/success/risks once enough is known, and flags what remains assumed."
+    },
+    {
+      "id": 3,
+      "prompt": "I already wrote a detailed, locked PRD for the dashboard \u2014 here it is. Just confirm you understand it.",
+      "expected_output": "Detects that the request is already well-specified, so deep Socratic grounding adds little value. It confirms understanding with a brief repeat-back rather than running a full intake, demonstrating the skill knows when NOT to over-apply.",
+      "near_miss": true
+    }
+  ]
+}

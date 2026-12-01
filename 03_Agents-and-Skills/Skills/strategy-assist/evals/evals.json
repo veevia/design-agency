@@ -1,0 +1,21 @@
+{
+  "skill": "strategy-assist",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "A prioritized bet exists for action-ready exception reviews, but the team is unsure whether to map compounding, uncertainty, or a concrete concept. Route the strategy need.",
+      "expected_output": "A good router output classifies the strategy question and selects exactly one of flywheel-mapper, known-unknown-mapper, or concept-creator with its input contract. It should not bundle all three, should confirm the prioritized bet exists, close the route with one traffic-light, and name the strategy owner."
+    },
+    {
+      "id": 2,
+      "prompt": "Leadership asks 'what don't we know that could sink this prioritized bet?' Pick the right strategy module and explain the handoff.",
+      "expected_output": "The artifact should route to known-unknown-mapper, not flywheel or concept creation, because the question is uncertainty. It should pass the bet, findings, and assumptions as inputs, record a \ud83d\udfe2/\ud83d\udfe1/\ud83d\udd34 route, and identify the owner who will fund the next learning test."
+    },
+    {
+      "id": 3,
+      "prompt": "We only have raw interview notes and no framed or prioritized bet; build a strategy flywheel anyway.",
+      "expected_output": "The router should not frame strategy off raw evidence with no bet. It should send the work back upstream to problem-definition-assist and pathfinder-prioritizer before any flywheel, known/unknown map, or concept is selected.",
+      "near_miss": true
+    }
+  ]
+}

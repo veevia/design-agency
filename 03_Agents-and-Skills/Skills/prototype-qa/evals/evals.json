@@ -1,0 +1,21 @@
+{
+  "skill": "prototype-qa",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "QA a generated approval-flow prototype before user testing; check success path, focus, contrast, and labels.",
+      "expected_output": "Output should be a QA Report with Success path, A11y, Defects, Empty/error states, and Verdict sections. It must walk the concept path end-to-end, check contrast/focus/labels on the path, give every defect exact repro plus expected/actual/fix, fail on any blocking defect, and hand off to diff-reviewer when green."
+    },
+    {
+      "id": 2,
+      "prompt": "The demo has dead controls and an empty state; verify blockers before anyone merges.",
+      "expected_output": "A good report distinguishes blocking defects from cosmetic issues and includes steps to reproduce each dead control or empty-state failure. It should verify accessibility basics, name required fixes, issue a pass/fail verdict, and explicitly avoid performing the merge."
+    },
+    {
+      "id": 3,
+      "prompt": "Review the code diff and decide whether to merge to main.",
+      "expected_output": "The skill should not perform diff review or merge recommendations. It should route to diff-reviewer, which owns changed-line review, scope creep, regressions, and the human-gated merge recommendation.",
+      "near_miss": true
+    }
+  ]
+}

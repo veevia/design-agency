@@ -1,0 +1,22 @@
+[
+  { "query": "write a product spec before we touch any code", "should_trigger": true },
+  { "query": "we're starting a new agentic product and there's no spec yet", "should_trigger": true },
+  { "query": "define the input and output schemas, agents, guardrails, and per-stage decision gates", "should_trigger": true },
+  { "query": "conclude the spec from our persona archetypes and problem classes", "should_trigger": true },
+  { "query": "the team's about to build without an agreed I/O contract — frame the spec first", "should_trigger": true },
+  { "query": "set the Always / Ask-first / Never boundaries and a decision gate between each stage", "should_trigger": true },
+  { "query": "this work spans Understand→Ship; we need one source of truth to evaluate against", "should_trigger": true },
+  { "query": "build a coverage matrix so every spec element traces to an archetype or a problem", "should_trigger": true },
+  { "query": "draft the _spec.md that drives the end-to-end build", "should_trigger": true },
+  { "query": "my lead wants a gated, evaluable pipeline spec, not a 'just build it' vibe", "should_trigger": true },
+  { "query": "write the detailed release spec — the PRD with non-goals and rollback", "should_trigger": false, "rationale": "prd-author; near-miss shares 'spec' but that's the release PRD, while this skill frames the E2E contract the PRD sits in" },
+  { "query": "it's a trivial change — a two-line spec is plenty", "should_trigger": false, "rationale": "near-miss shares 'spec' but this is the explicit When-NOT-to-use case (obvious acceptance criteria)" },
+  { "query": "rank the framed opportunities by value and effort", "should_trigger": false, "rationale": "pathfinder-prioritizer; prioritization, not spec authoring" },
+  { "query": "write our design POV on the problem", "should_trigger": false, "rationale": "design-pov-author; a stance, not an I/O spec" },
+  { "query": "run test-driven development and write the failing unit tests first", "should_trigger": false, "rationale": "code/TDD; literal 'driven development' collision, not a product spec" },
+  { "query": "create the persona archetypes for our users", "should_trigger": false, "rationale": "persona-archetype-creator; near-miss shares 'persona'/'archetypes' but builds personas, not the spec" },
+  { "query": "map the per-role pains to their findings", "should_trigger": false, "rationale": "pain-point-mapper; near-miss shares 'problem' framing but maps pains, not authors a spec" },
+  { "query": "make the go/no-go traffic-light decision on this gate", "should_trigger": false, "rationale": "traffic-light-decider; near-miss shares 'decision'/'gate' but it's one decision, not the whole spec" },
+  { "query": "synthesize the user research findings into themes", "should_trigger": false, "rationale": "Understand-phase research, not spec authoring" },
+  { "query": "author the agent's individual skill files and metadata", "should_trigger": false, "rationale": "agent-skills-creator; designing agent internals, not the product spec" }
+]

@@ -1,0 +1,23 @@
+{
+  "skill": "survey-analytics",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Analyze a de-identified survey export from 9 operations reviewers about action clarity in queue alerts. The file has Likert ratings, multi-select risk choices, and open text comments; leadership wants to know what we can actually claim and which finding needs a human decision gate.",
+      "expected_output": "A good readout computes distributions and themes while reporting every percentage with its denominator, such as 6 of 9, and calls the small-n confidence directional. Findings have IDs and each carries observed/reported/assumed plus a source trail, while any illustrative figure is clearly marked and never used as observed evidence. Decision-critical findings include a designed gate with role, evidence IDs, and recommend/commit split, then hand off sourced findings to persona-archetype-creator or the research outcome owner.",
+      "files": ["evals/files/action-clarity-n9.json"]
+    },
+    {
+      "id": 2,
+      "prompt": "Turn 24 questionnaire responses from coordinators and reviewers into evidence-tagged findings about notification relevance, queue triage, and exception ownership. Include open-text theme counts and flag anything that should not be overclaimed.",
+      "expected_output": "A strong output separates what was observed, what respondents reported, and what the analyst inferred, with source tags on 100% of findings. It reports n=24 with each metric, clusters open text into themes with counts, and labels weak or inferential claims as assumed or to test instead of stating them as fact. It names the human role that commits any irreversible workflow change and hands the findings to persona or report formatting with clear IDs.",
+      "files": ["evals/files/notification-ownership-n24.json"]
+    },
+    {
+      "id": 3,
+      "prompt": "We have not launched the survey yet; draft a neutral questionnaire to learn whether coordinators know which queue item needs action.",
+      "expected_output": "The skill should recognize there are no responses to analyze, so survey analytics is not the right job. It should not fabricate findings, counts, or evidence tags from a future survey. It should route to survey-creator with the research question, target participant profile, target n, and research lead owner.",
+      "near_miss": true
+    }
+  ]
+}

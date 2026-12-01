@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """check-privacy.py — personal data, client terms and file metadata that must not ship.
 
-Scans the tracked files (default) or every blob and commit reachable from a ref (`--history REF`) for:
+Scans tracked and non-ignored untracked files (default) or the history reachable from a ref (`--history REF`) for:
   * email addresses outside example, placeholder and no-reply domains;
   * GUIDs (tenant, subscription, conversation IDs) other than the all-zero placeholder;
   * meeting and document links that carry IDs (Teams, Zoom, Meet, Webex, SharePoint, OneDrive,
@@ -217,21 +217,34 @@ def scan_text(text: str, where: str, denylist, *, lockfile: bool = False, extra_
     return findings
 
 
-def _png_chunks(data: bytes) -> list[str]:
-    found, offset = [], 8
+_PNG_PIXEL_CHUNKS = {"IHDR", "IDAT", "IEND", "PLTE", "tRNS", "bKGD", "cHRM", "gAMA", "sRGB", "pHYs", "sBIT"}
+
+
+def _png_chunks(data: bytes) -> tuple[list[str], bytes]:
+    found, non_pixel, offset = [], bytearray(), 8
     while offset + 8 <= len(data):
         length = int.from_bytes(data[offset:offset + 4], "big")
         kind = data[offset + 4:offset + 8].decode("latin-1")
         body = data[offset + 8:offset + 8 + length]
         if kind in ("tEXt", "zTXt", "iTXt"):
-            key = body.split(b"\0", 1)[0].decode("latin-1")[:40]
+            parts = body.split(b"\0", 1)
+            key = parts[0].decode("latin-1")[:40]
             found.append(f"{kind}:{key}")
+            if kind == "zTXt" and len(parts) == 2 and parts[1][:1] == b"\0":
+                non_pixel.extend(parts[0] + b"\n" + _inflate(parts[1][1:]) + b"\n")
+            else:
+                non_pixel.extend(body + b"\n")
         elif kind in ("eXIf", "caBX"):
             found.append(kind)
+            non_pixel.extend(body + b"\n")
+        elif kind not in _PNG_PIXEL_CHUNKS:
+            non_pixel.extend(body + b"\n")
         offset += 12 + length
         if kind == "IEND":
             break
-    return found
+    if offset < len(data):
+        non_pixel.extend(data[offset:])
+    return found, bytes(non_pixel)
 
 
 def _inflate(data: bytes) -> bytes:
@@ -267,7 +280,9 @@ def binary_metadata(name: str, data: bytes) -> tuple[list[str], str]:
     notes: list[str] = []
     text = ""
     if ext == ".png" and data.startswith(b"\x89PNG\r\n\x1a\n"):
-        notes = [f"PNG chunk {chunk}" for chunk in _png_chunks(data)]
+        chunks, extra_bytes = _png_chunks(data)
+        notes = [f"PNG chunk {chunk}" for chunk in chunks]
+        text = binary_strings(extra_bytes)
     elif ext in IMAGE_EXT:
         for marker, label in ((b"Exif\x00\x00", "EXIF"), (b"http://ns.adobe.com/xap/1.0/", "XMP"), (b"jumb", "C2PA/JUMBF")):
             if marker in data:
@@ -414,7 +429,8 @@ def scan_blob(name: str, data: bytes, denylist, *, extra_domains: tuple[str, ...
     if text is None:
         notes, extra_text = binary_metadata(own_path, data)
         findings += [Finding("metadata", name, f"embedded metadata: {note} (strip it before publishing)") for note in notes]
-        strings = binary_strings(data) + ("\n" + extra_text if extra_text else "")
+        raw_strings = "" if (ext == ".png" and data.startswith(b"\x89PNG\r\n\x1a\n")) else binary_strings(data)
+        strings = (raw_strings + "\n" + extra_text).strip() if extra_text else raw_strings
         findings += [Finding(f.kind, name, f.detail) for f in scan_text(strings, name, denylist, detectors=STRINGS)]
         return findings
     if ext == ".svg" and SVG_META.search(text):
@@ -436,43 +452,26 @@ def git(root: Path, *args: str, binary: bool = False):
     return result.stdout if binary else result.stdout.decode("utf-8", "replace")
 
 
-def _index_entries(root: Path) -> list[tuple[str, str]]:
-    out = git(root, "ls-files", "-s", "-z")
-    return [(entry.split(" ", 1)[0], entry.split("\t", 1)[1]) for entry in out.split("\0") if entry]
-
-
-def tracked_files(root: Path) -> list[str]:
-    try:
-        entries = _index_entries(root)
-    except RuntimeError:
-        return [str(p.relative_to(root)) for p in root.rglob("*") if p.is_file() and ".git" not in p.parts]
-    return [name for mode, name in entries if mode not in ("120000", "160000")]  # links and plug-in gitlinks are not content
-
-
-def tracked_symlinks(root: Path) -> list[str]:
-    try:
-        return [name for mode, name in _index_entries(root) if mode == "120000"]
-    except RuntimeError:
-        return []
-
-
 def scan_tree(root: Path, denylist, extra_domains: tuple[str, ...] = ()) -> list[Finding]:
     findings: list[Finding] = []
-    for name in tracked_files(root):
-        path = root / name
-        if path.resolve() == SELF or not path.is_file() or path.is_symlink():
-            continue
-        if path.stat().st_size > MAX_BYTES:
-            findings.append(Finding("unscanned", name, "larger than 20 MB, not scanned: review it by hand or keep it out of the repository"))
-            continue
-        findings += scan_blob(name, path.read_bytes(), denylist, extra_domains=extra_domains)
-    for name in tracked_symlinks(root):
+    try:
+        names = git(root, "ls-files", "--cached", "--others", "--exclude-standard", "-z")
+    except RuntimeError as error:
+        return [Finding("unscanned", ".", f"cannot enumerate the Git working tree: {error}")]
+    for name in filter(None, names.split("\0")):
         path = root / name
         if path.is_symlink():
             target = os.readlink(path)
             findings += [Finding(f.kind, f"{name} (link target)", f.detail)
                          for f in scan_text(target, name, denylist, extra_domains=extra_domains, detectors=LINK_TARGET)]
             findings += [Finding("denylist", name, f"denylisted term {term!r} in the file path") for term in denylist_hits(name, denylist)]
+            continue
+        if path.resolve() == SELF or not path.is_file():
+            continue
+        if path.stat().st_size > MAX_BYTES:
+            findings.append(Finding("unscanned", name, "larger than 20 MB, not scanned: review it by hand or keep it out of the repository"))
+            continue
+        findings += scan_blob(name, path.read_bytes(), denylist, extra_domains=extra_domains)
     return findings
 
 
@@ -554,7 +553,7 @@ def main() -> int:
         scope = f"history of {args.history} ({commits} commits)"
     else:
         findings = scan_tree(root, denylist, extra)
-        scope = "tracked files"
+        scope = "tracked and non-ignored untracked files"
     unique = list(dict.fromkeys(findings))
     if args.json:
         print(json.dumps({"scope": scope, "denylists": [str(p) for p in denylist_paths(root)], "denylist_terms": len(denylist),

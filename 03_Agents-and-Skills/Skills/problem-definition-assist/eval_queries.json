@@ -1,0 +1,22 @@
+[
+  { "query": "we have evidence — help me pick the right framing module", "should_trigger": true },
+  { "query": "not sure if I need a problem statement, a pain map, an HMW, or a hypothesis — route me", "should_trigger": true },
+  { "query": "which framing step owns where we are right now?", "should_trigger": true },
+  { "query": "move us from findings to a framed, testable bet — where do I start?", "should_trigger": true },
+  { "query": "dispatch a subagent to exactly one framing capability", "should_trigger": true },
+  { "query": "the team's framing the problem but we haven't chosen statement vs pains vs HMW", "should_trigger": true },
+  { "query": "route this framing need to a single atomic module, not a 4-in-1 bundle", "should_trigger": true },
+  { "query": "we have JTBDs and findings; what's the next framing step?", "should_trigger": true },
+  { "query": "sequence statement → pains → HMW → hypothesis and tell me which one first", "should_trigger": true },
+  { "query": "help me choose among problem-statement-builder, pain-point-mapper, hmw-opportunity-generator, and hypothesis-creator", "should_trigger": true },
+  { "query": "write the committed problem statement", "should_trigger": false, "rationale": "problem-statement-builder directly; near-miss shares 'problem'/'statement' but the module is known — don't route" },
+  { "query": "map each pain point to its role and finding", "should_trigger": false, "rationale": "pain-point-mapper directly; near-miss shares 'pain' but module is known" },
+  { "query": "generate the How-Might-We opportunities", "should_trigger": false, "rationale": "hmw-opportunity-generator directly; module known, no routing" },
+  { "query": "form the testable hypothesis to validate", "should_trigger": false, "rationale": "hypothesis-creator directly; near-miss shares 'hypothesis'/'testable' but module is known" },
+  { "query": "we have no evidence yet — run the survey back in Understand", "should_trigger": false, "rationale": "survey-analytics; near-miss shares 'evidence' but framing can't start without it" },
+  { "query": "route the prioritization/alignment need to a module", "should_trigger": false, "rationale": "prioritization-alignment-assist; near-miss shares 'route'/'router' but it's the sibling prioritization router" },
+  { "query": "write the TypeScript type definition for this interface", "should_trigger": false, "rationale": "code; literal 'definition' collision, not problem framing" },
+  { "query": "scope the whole engagement", "should_trigger": false, "rationale": "engagement-scoping-assist; not a framing-step choice" },
+  { "query": "what's our design POV on the problem?", "should_trigger": false, "rationale": "design-pov-author; near-miss shares 'problem' but wants a POV, not a framing route" },
+  { "query": "build the persona archetypes", "should_trigger": false, "rationale": "persona-archetype-creator; Understand-phase, not framing routing" }
+]

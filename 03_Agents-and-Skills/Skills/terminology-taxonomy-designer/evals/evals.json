@@ -1,0 +1,21 @@
+{
+  "skill": "terminology-taxonomy-designer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The domain uses case, request, and ticket inconsistently. Create a controlled vocabulary before prompts are built.",
+      "expected_output": "Output should be a Controlled Vocabulary table with Concept, Canonical term, Synonyms, Retired/ambiguous, Taxonomy, and Ontology alignment sections. It must choose exactly one canonical term per concept, map every synonym, tag term evidence such as [observed] or [reported], retire ambiguous terms, flag ontology divergences, name the SME approver, and hand off to information-architecture-designer."
+    },
+    {
+      "id": 2,
+      "prompt": "One term, standard, means both policy rule and product specification; disambiguate the taxonomy.",
+      "expected_output": "A good artifact splits the ambiguous term into two canonical concepts and tombstones or qualifies the overloaded word. It should nest each concept under one parent unless a cross-link is justified, map synonyms to the chosen canonicals, cite source usage with evidence tags, and record contested choices for human ratification."
+    },
+    {
+      "id": 3,
+      "prompt": "Build the sitemap using the settled terms and make the primary action easy to find.",
+      "expected_output": "The skill should not design navigation once terms are already settled. It should route to information-architecture-designer, which owns sitemap structure, primary-action reachability, canonical labels, and orphan checks.",
+      "near_miss": true
+    }
+  ]
+}

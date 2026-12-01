@@ -1,0 +1,15 @@
+{
+  "schema": "fde.verification-evidence/v1",
+  "modality": "tdd-red",
+  "record_id": "TEST-030",
+  "spec_id": "SPEC-approved-change-request",
+  "spec_hash": "sha256:3d4b33277cecd39cacb79ace51292d830d21abc86a4529fbf991aaa91cd5663f",
+  "requirement": "REQ-030",
+  "acceptance": "AC-030",
+  "result": "fail",
+  "command": "python evidence/tests/replay_test_030.py --mode red --test-id TEST-030 --test-path tests/test_case_action.py --record-id TEST-030",
+  "observed": "Assertion failed before implementation because zero evidence-backed actions were shown.",
+  "test_id": "TEST-030",
+  "exit_code": 1,
+  "assertion": "Exactly one evidence-backed action is shown."
+}

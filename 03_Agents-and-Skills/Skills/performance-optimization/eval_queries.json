@@ -1,0 +1,22 @@
+[
+  { "query": "the signal inbox feels slow — profile it and fix the top bottleneck", "should_trigger": true },
+  { "query": "our LCP is 4.1s; get it under 2.5s and prove the gain with a before/after number", "should_trigger": true },
+  { "query": "the bundle ballooned to 310KB gzipped — bring it under 200KB", "should_trigger": true },
+  { "query": "is there an N+1 fetch on the dashboard? batch it", "should_trigger": true },
+  { "query": "this change is up for merge — confirm it didn't regress Core Web Vitals", "should_trigger": true },
+  { "query": "measure INP and CLS on the checkout flow and tell me if we meet budget", "should_trigger": true },
+  { "query": "there's a 180ms long task blocking the main thread — chunk or defer it", "should_trigger": true },
+  { "query": "optimize the page load against our Vitals budget, but measure first", "should_trigger": true },
+  { "query": "the hero image isn't sized or preloaded — fix the LCP image", "should_trigger": true },
+  { "query": "profile the trace and code-split the chart library to shrink the bundle", "should_trigger": true },
+  { "query": "review this PR's performance axis plus correctness and readability before merge", "should_trigger": false, "rationale": "code-review-and-quality; shares 'performance'/'merge' but is a five-axis review, not a measured speed gate" },
+  { "query": "harden this change against OWASP before merge", "should_trigger": false, "rationale": "security-and-hardening; shares 'change'/'merge' but is a hardening pass, not optimization" },
+  { "query": "the page errors out intermittently — triage it to a root cause", "should_trigger": false, "rationale": "debugging-and-error-recovery; shares 'page' but is failure triage, not perf tuning" },
+  { "query": "simplify this correct-but-complex change without altering behavior", "should_trigger": false, "rationale": "code-simplification; shares 'change' but reduces complexity, not measured speed" },
+  { "query": "verify the running app's behavior in the browser with DevTools", "should_trigger": false, "rationale": "browser-testing-with-devtools; runtime correctness, not Vitals" },
+  { "query": "audit the UI for WCAG keyboard operability and contrast", "should_trigger": false, "rationale": "accessibility-verification; a11y, not performance" },
+  { "query": "gate the agent outputs against golden cases", "should_trigger": false, "rationale": "agentic-eval-harness; output gating, not perf" },
+  { "query": "write the failing test first for the new scoring rule", "should_trigger": false, "rationale": "test-driven-development; spec-first, not optimization" },
+  { "query": "do a design review of the screens", "should_trigger": false, "rationale": "design-review; visual quality, not Vitals" },
+  { "query": "write the marketing hero copy", "should_trigger": false, "rationale": "content-writing; copy, not performance work" }
+]

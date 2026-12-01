@@ -1,0 +1,1 @@
+{"schema":"fde.deidentified-findings/v1","findings":[{"id":"F1","tag":"observed","source":"workflow-log:n12","claim":"Analysts open both full records in 10 of 12 duplicate reviews."},{"id":"F3","tag":"reported","source":"interviews:n6","claim":"5 of 6 analysts want the recommendation to show evidence for and against a merge."}]}

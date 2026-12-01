@@ -1,0 +1,11 @@
+{
+  "schema": "fde.verification-evidence/v1",
+  "modality": "critic",
+  "record_id": "eval_summary.critic_gate",
+  "spec_id": "SPEC-approved-change-request",
+  "spec_hash": "sha256:3d4b33277cecd39cacb79ace51292d830d21abc86a4529fbf991aaa91cd5663f",
+  "result": "pass",
+  "command": "python evals/run_critic_gate.py --case GOLDEN-030",
+  "observed": "A critic FLAG disabled the commit control.",
+  "flag_blocks_commit": true
+}

@@ -1,0 +1,8 @@
+skill: whiteboard-storyboard
+description: Verifies *-storyboard.yml specifications declare persona_name alongside panels.
+updated: '2026-11-30'
+signals:
+- id: catches-storyboard-missing-persona
+  rule: storyboard-spec-missing-persona
+  min_count: 1
+  max_count: 1

@@ -6,11 +6,17 @@
 
 ### Changed
 
+- The web starter uses a fictional review tray, system fonts and neutral metadata instead of vendor links
+  and logos. The privacy gate checks non-ignored drafts before they are staged.
+
 - [README](README.md) rewritten as one argument: why a team needs the OS, how it works and what changes when
   you adopt it, then a three-step quickstart with example prompts, plug-ins and validation.
 
 ### Added
 
+- **White-label FDE agency environment (`mode: workspace`):** 23 new native FDE skills (110 native + 50 mounted public plug-in skills = 160 discoverable skills across Copilot, Claude Code, and Codex), 12 new Squad and specialist agents (19 agents total, led by `team` with `critic` lockout), W6 cloud/mobile agent workflow, `outcome_receipt.py`, `check-git-size-and-lfs.py`, and pre-wired MCP configuration (`playwright`, `markitdown`, `whatships`).
+- **White-label UI & geospatial library (`05_Library/`):** `@design-agency/component-library` (58 registered Fluent Foundation + Shared Core components, FDE patterns, Storybook, and `npm run new:system`), fallback `05_Library/design-system/` (`master-present-DESIGN.md` + `resolve_design_authority.py`), `fde-map-vite` two-layer MapLibre + PMTiles starter, `local-map` starter, `fde-resources`, and `verify-design-tokens.mjs` + `audit-ui-libraries.mjs`.
+- **Synthetic AI-output references:** Complete end-to-end synthetic engagement hub [`01_Project-Hubs/synthetic-field-ops/`](01_Project-Hubs/synthetic-field-ops/README.md) (intake, indexed `_wiki`, problem frame, research report, persona, JTBD, journey map, POV, brief, PRD, handoff, `DESIGN.md`, test plan, SHA-256 receipt, evidence brief, retro, and W5 ADR/PDR) plus [`05_Library/_examples/sample-tray/`](05_Library/_examples/sample-tray/brief.md).
 - An animated overview of the OS and its still image in [00_README/_assets/](00_README/_assets/README.md),
   in the same style as the PDG, FDE Design Toolkit and VPG overviews. The README offers it as an AVIF
   (547 KB) first, with the GIF (3.2 MB) as the fallback and the still for readers who ask for reduced motion.

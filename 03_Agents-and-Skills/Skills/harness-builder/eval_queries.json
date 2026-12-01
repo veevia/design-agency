@@ -1,0 +1,22 @@
+[
+  { "query": "Build the runnable harness that wires the agent's prompt, context, and tools into a loop.", "should_trigger": true },
+  { "query": "We need to run the agent against its eval set and log every step for replay.", "should_trigger": true },
+  { "query": "Scaffold the agent loop so a run produces a score, not just output.", "should_trigger": true },
+  { "query": "Stub the irreversible write-backs in the harness so it never executes them for real.", "should_trigger": true },
+  { "query": "Make the agent runnable end-to-end against the eval with full step logging.", "should_trigger": true },
+  { "query": "Wire prompt + context + tools + data into one re-runnable command for the agent.", "should_trigger": true },
+  { "query": "Build the scaffold that binds our agent to its eval and isolates failures per case.", "should_trigger": true },
+  { "query": "Our agent's prompt and tools exist — now build the runnable harness around them.", "should_trigger": true },
+  { "query": "Log inputs, tool calls, and intermediate state so the agent's run is replayable.", "should_trigger": true },
+  { "query": "Create the harness that runs the copilot against golden cases and emits a score.", "should_trigger": true },
+  { "query": "Write the eval set and golden cases themselves.", "should_trigger": false, "rationale": "Near-miss: the eval is the need — agent-harness-eval-assist; this builds the runnable scaffold (shares 'harness','eval')." },
+  { "query": "Sync design tokens from Figma via the MCP harness.", "should_trigger": false, "rationale": "Near-miss: literal 'harness' but figma-mcp-harness syncs design tokens, not an agent eval loop (shares 'harness')." },
+  { "query": "Design the MCP tool integrations the agent calls.", "should_trigger": false, "rationale": "mcp-integration-designer — the tool protocol, not the runnable loop." },
+  { "query": "Harden the agent for production deployment.", "should_trigger": false, "rationale": "deployment-readiness-assist — production hardening, not an eval harness." },
+  { "query": "Engineer the agent's context budget and retrieval keys.", "should_trigger": false, "rationale": "context-engineer — the context layer, upstream of the harness." },
+  { "query": "Write the agent's system prompt.", "should_trigger": false, "rationale": "prompt-designer — an agent-build layer." },
+  { "query": "Set up a CI harness for our unit-test suite.", "should_trigger": false, "rationale": "Literal 'harness' but generic CI, not an agent-vs-eval harness." },
+  { "query": "Wire the agent's data sources with freshness and write gates.", "should_trigger": false, "rationale": "data-integration-designer — the data layer, not the runnable loop." },
+  { "query": "Calibrate the agent's confidence threshold.", "should_trigger": false, "rationale": "confidence-calibrator — a trust module, off-domain." },
+  { "query": "Build a wiring-harness diagram for the hardware board.", "should_trigger": false, "rationale": "Literal 'harness' but electrical hardware, off-domain." }
+]

@@ -4,7 +4,7 @@
 
 **TL;DR:** Search this list, then load only the capability the task needs; the catalog is a discovery index, not default context.
 
-Native: **87** skills · **6** agents · **31** prompts · **7** SOPs. Plug-in profiles: **7** (0 in this repository).
+Native: **178** skills · **19** agents · **34** prompts · **7** SOPs. Plug-in profiles: **13** (13 in this repository).
 
 Find a capability with `rg -n -i "<keyword>" 03_Agents-and-Skills/INDEX.md`. Runtimes discover the same capabilities through generated links in `.github/` and `.claude/` (`python3 06_Engine/scripts/agency.py sync`).
 
@@ -12,70 +12,148 @@ Find a capability with `rg -n -i "<keyword>" 03_Agents-and-Skills/INDEX.md`. Run
 
 | Skill | Status | Contract | Use it to |
 |---|---|---|---|
+| [accessibility-verification](Skills/accessibility-verification/SKILL.md) | stable | - | Verifies a UI against WCAG 2.1 AA through keyboard navigation, screen-reader semantics, contrast at or above 4.5:1, focus management, target sizes, and the loading/ error/empty states — backed by axe/… |
 | [affinity-map](Skills/affinity-map/SKILL.md) | stable | exempt | Cluster all HMW sticky notes from talks and interviews into themes — silently, then label — to reveal the problem space structure. Use after all Lightning Talks and HMW note-taking are complete, befo… |
+| [agent-skills-creator](Skills/agent-skills-creator/SKILL.md) | stable | exempt | Thin router for the Execute-phase agent-build modules. Picks exactly one of prompt-designer, context-engineer, harness-builder, data-integration-designer, mcp-integration-designer, or ontology-graph-… |
+| [agentic-eval-harness](Skills/agentic-eval-harness/SKILL.md) | stable | - | Gates an agentic app against golden cases derived from approved AC IDs and exact REQ/GATE coverage while preserving confidence calibration, provenance, critic-gate enforcement, the no-auto-execute in… |
+| [agentic-trust-architecture](Skills/agentic-trust-architecture/SKILL.md) | stable | - | Sequences the four trust modules (HITL boundary, confidence, provenance ledger, grounding critic) into ONE coherent trust_architecture spec with an immutable audit trail, and checks the coherence inv… |
+| [ai-3d-workflow-designer](Skills/ai-3d-workflow-designer/SKILL.md) | stable | exempt | Select, orchestrate, and validate a deterministic 3D workflow across direct procedural Three.js, img2threejs image-to-code sculpting, headless Blender bpy, live Blender MCP, and glTF/GLB web delivery… |
 | [alignment-playbook](Skills/alignment-playbook/SKILL.md) | stable | executable | Force conflicting stakeholder positions onto the page before a decision closes: name names, quote positions verbatim, and classify each topic as aligned, informed disagreement, or misaligned. Launder… |
+| [analysis-report-formatter](Skills/analysis-report-formatter/SKILL.md) | stable | - | Shapes an evidence-tagged synthesis into a stakeholder-ready report with a finding→opportunity spine — a one-sentence TL;DR, the core gap in three numbers, who/ what/how sections, every finding paired… |
 | [art-museum](Skills/art-museum/SKILL.md) | stable | exempt | Post all solution sketches on the wall for silent, independent review before any discussion begins. Prevents anchoring and authority bias. Use after all Solution Sketches are complete, before any dis… |
 | [asset-collection](Skills/asset-collection/SKILL.md) | stable | exempt | Gather all visual assets, data samples, and media required for the prototype before Makers start building — so building is never blocked by missing content. Use when the concept involves real product… |
 | [assumption-mapping](Skills/assumption-mapping/SKILL.md) | stable | exempt | Externalise every belief the team is treating as fact and plot it on an importance × certainty 2×2, so the high-importance / low-certainty assumptions become the things you test first. Use to convert… |
 | [assumptions-board](Skills/assumptions-board/SKILL.md) | stable | exempt | Re-examine the team's assumptions in light of the winning concept. Map each assumption by importance and certainty. Flag what the prototype must test. Use after Supervote, before starting the prototy… |
+| [blender-film-blocking](Skills/blender-film-blocking/SKILL.md) | stable | exempt | Block sets, clay/CAD stand-ins, focal lengths, and deterministic camera kinematics in Blender (via headless bpy or Blender MCP) to establish exact shot framing and beat timing before final rendering… |
+| [briefing-dashboard](Skills/briefing-dashboard/SKILL.md) | stable | exempt | Render any Markdown weekly status, synthesis digest, or executive briefing into a deterministic, zero-dependency, offline HTML tabbed dashboard that preserves Traffic-Light counts and observed/report… |
+| [browser-testing-with-devtools](Skills/browser-testing-with-devtools/SKILL.md) | stable | - | Verifies a running prototype or app in a real browser via DevTools — the live DOM, console, network, and screenshots — instead of trusting the source code, and proves the human-in-the-loop critic gat… |
 | [canonical-artifacts](Skills/canonical-artifacts/SKILL.md) | stable | executable | Author or review one of the design loop's canonical deliverables (problem frame, research report, persona, JTBD, journey map, POV, brief, PRD, handoff, test plan, evidence brief, retro) so it cites t… |
+| [change-proof](Skills/change-proof/SKILL.md) | stable | exempt | Exercise concurrency races, lock or lease handoffs, retry idempotency, crash recovery, and multi-step state-machine transitions with a deterministic check before claiming a reliability fix works. Use… |
+| [choice-rationale](Skills/choice-rationale/SKILL.md) | stable | exempt | Recover historical rationale for an undocumented rule, constraint, or code path from git log, git blame, and pull-request reviews without writing filler ADRs. Use when a constraint or behavior has no… |
+| [code-review-and-quality](Skills/code-review-and-quality/SKILL.md) | stable | - | Reviews a single change across five quality axes — correctness, readability, architecture, security, and performance — sized to ~100 lines per pass, with severity-labelled findings (Critical / Import… |
+| [code-simplification](Skills/code-simplification/SKILL.md) | stable | - | Simplify correct-but-complex code without changing observable behavior. Use when a working function is a mess, a reviewer flags accidental complexity, a file exceeds the Rule of 500, duplicated branc… |
 | [competitive-landscape](Skills/competitive-landscape/SKILL.md) | stable | exempt | Survey existing solutions — competitors, analogous industries, adjacent products — to find what's already working that can be adapted, combined, or inverted. Use before sketching to ensure no one rei… |
+| [concept-creator](Skills/concept-creator/SKILL.md) | stable | - | Turns a strategic bet into a single concrete concept — one named experience, with a clear before/after for a specific user — and surfaces its riskiest assumption, tagged for testing, so there is some… |
 | [concept-rumble](Skills/concept-rumble/SKILL.md) | stable | exempt | When two strong concepts can't be resolved to one, prototype both and let user testing determine the winner — with an explicit decision trigger defined in advance. Use when the Supervote produces a g… |
+| [confidence-calibrator](Skills/confidence-calibrator/SKILL.md) | stable | - | Defines an agent's confidence as a 0-1 composite of stated factors (coverage · linkage · freshness) with an autonomy threshold below which the agent defers to a human, plus assert/ flag/refuse bands a… |
 | [constraint-mapping](Skills/constraint-mapping/SKILL.md) | stable | exempt | Explicitly document every constraint — technical, business, legal, time — before sketching begins, so the team designs within reality. Use after the Ecosystem Map and Stakeholder Map surface potentia… |
+| [content-designer](Skills/content-designer/SKILL.md) | stable | exempt | Thin router for the Execute-phase content modules. Picks exactly one of terminology-taxonomy-designer or information-architecture-designer — not a 2-in-1 bundle. Use when an agent's language and its… |
 | [content-writing](Skills/content-writing/SKILL.md) | stable | exempt | Write realistic, specific placeholder copy for every prototype screen — so the prototype tests the experience of the real product, not the experience of Lorem Ipsum. Use when the sprint question is a… |
+| [context-engineer](Skills/context-engineer/SKILL.md) | stable | - | Design an agent's context discipline — what it retains, what it retrieves just-in-time, what it forgets, and how durable state is externalized — within a stated token budget. The single-job split-out… |
 | [context-intake](Skills/context-intake/SKILL.md) | draft | executable | File an inbound knowledge-work artifact — an email thread, a team-chat or channel export, a pasted chat log, a shared document, or call notes — as a dated Markdown file in a project hub's 00_context_… |
 | [context-pull](Skills/context-pull/SKILL.md) | stable | exempt | Score a hub's _wiki/index.jsonl against a question and return the top few page paths with one-line summaries — never page bodies — so the caller loads only what it needs. Use before answering a quest… |
 | [crazy-8s](Skills/crazy-8s/SKILL.md) | stable | exempt | Generate 8 distinct solution variations in 8 minutes. Speed kills perfectionism and forces creative range before committing to a single concept. Use after Mind Mapping and Lightning Demos, before Sol… |
+| [data-integration-designer](Skills/data-integration-designer/SKILL.md) | stable | - | Design the agent's data-integration layer — which sources it reads, the access path and freshness of each, and how writes are gated — grounded in proven data reality. The single-job split-out from ag… |
+| [debugging-and-error-recovery](Skills/debugging-and-error-recovery/SKILL.md) | stable | - | Triages a failure through a disciplined five-step sequence — reproduce, localize, reduce, fix, guard — with a stop-the-line rule the moment the blast radius is unknown, safe fallbacks over guesses, a… |
 | [decision-capture](Skills/decision-capture/SKILL.md) | stable | executable | Decide whether a choice needs a record at all, reuse existing rationale when it does not, and otherwise capture the smallest truthful typed record (ADR, PDR, ops note, or release) through W5, beside… |
 | [decision-matrix](Skills/decision-matrix/SKILL.md) | stable | exempt | Make a comparative choice transparent and defensible by scoring each option against weighted criteria — especially when options are close in quality. Use when you're stuck between 2–3 concepts, when… |
 | [demo-master](Skills/demo-master/SKILL.md) | stable | - | Transform a raw meeting or talk transcript into an optimized presentation script, then generate a single self-contained .html file that plays like a video: each click advances one narration beat, eve… |
 | [design-criteria](Skills/design-criteria/SKILL.md) | stable | exempt | Translate Sprint Questions into explicit criteria a winning concept must satisfy — the scorecard used in Speed Critique and Supervote. Use after Sprint Questions and POV Statement are confirmed, befo… |
+| [design-decision-articulator](Skills/design-decision-articulator/SKILL.md) | stable | - | Articulates one design decision as a defensible record — the context, the options considered, the choice and its reasoning, exactly one Traffic-Light (🟢 decided / 🟡 conditional with trigger + expiry… |
+| [design-pov-author](Skills/design-pov-author/SKILL.md) | stable | - | Distill research into one design POV — "(user) needs (need) because (insight)" — that commits the team to a user-centered bet. The single-job split-out from prioritization-alignment-assist. De-identi… |
 | [design-principles](Skills/design-principles/SKILL.md) | stable | exempt | Agree on 3–5 guiding values the team commits to in every design decision — the sprint's design constitution. Use after POV Statement and Sprint Questions, before Phase 3 Sketch. Use when the team has… |
+| [design-review](Skills/design-review/SKILL.md) | stable | - | Critique the visual design of rendered screens, mockups, landing pages, components, or prototypes before launch or customer testing. Use when someone asks whether a UI looks production-grade, templat… |
+| [design-sprint-planner](Skills/design-sprint-planner/SKILL.md) | stable | - | Plan a time-boxed design sprint whose last day produces one named decision, mapping each day to a goal and the participants/artifacts it needs, with a named decider who makes the binding call. The si… |
 | [design-sprint-tookit](Skills/design-sprint-tookit/SKILL.md) | stable | exempt | Plan, facilitate, and close design-sprint workshops with a library of 62 method skills across six phases (Understand, Define, Sketch, Decide, Prototype, Validate), from a half-day alignment session t… |
 | [design-system-as-infrastructure](Skills/design-system-as-infrastructure/SKILL.md) | beta | executable | Treat the design system as the encoded taste that AI tools generate UI from: reach for existing tokens and components first, treat off-system output (hard-coded colours, rebuilt components, magic-num… |
+| [design-system-author](Skills/design-system-author/SKILL.md) | stable | - | Author a design.md design-system file — a token spine (colors, typography, spacing, components) where every value carries provenance and every drift is closed with a Traffic-Light decision. The de-id… |
 | [design-thinking-loop](Skills/design-thinking-loop/SKILL.md) | stable | executable | Verify a project is in the phase it claims — Frame, Understand, Design, Build, Learn — and has not skipped a gate, by checking the named evidence each gate requires; match prototype fidelity to the p… |
 | [desirability-testing](Skills/desirability-testing/SKILL.md) | stable | exempt | Measure participants' emotional responses to the prototype using reaction cards or word-association — to surface desirability and brand-fit signals that task-based testing misses. Use when the sprint… |
+| [diagram-export-doctor](Skills/diagram-export-doctor/SKILL.md) | stable | exempt | Verify HTML/SVG architecture and process diagrams for text clipping, connector collisions, WCAG contrast, and reduced motion, and emit deterministic .registry.json block sidecars or PNG/SVG/PDF expor… |
+| [diagram-import-redraw](Skills/diagram-import-redraw/SKILL.md) | stable | exempt | Extract normalized nodes, edges, swimlanes, and annotations from Mermaid (.mmd), draw.io (.drawio/.xml), PlantUML (.puml), or historical Excalidraw (.excalidraw) files and redraw them as clean, token… |
+| [diff-reviewer](Skills/diff-reviewer/SKILL.md) | stable | - | Reviews a prototype's code or design diff for correctness, scope creep, and regressions before the irreversible merge-to-main — then recommends merge or request-changes with reasons, but never merges… |
 | [dividing-roles](Skills/dividing-roles/SKILL.md) | stable | exempt | Assign prototype build roles before the day starts — Makers, Stitcher, Writer, Asset Collector, and Interviewer each have a clear lane with no overlap. Use after the storyboard is complete, at the st… |
+| [documentation-and-adrs](Skills/documentation-and-adrs/SKILL.md) | stable | - | Captures an architectural decision as an Architecture Decision Record — the WHY behind a choice, the options considered, the trade-offs, and a Traffic-Light status (🟢 accepted / 🟡 provisional with a… |
 | [drift-check](Skills/drift-check/SKILL.md) | beta | executable | Compare a build against its original brief, PRD, and design system across four drift signals — circling feedback, unexplained friction, distance from the pitch, and no conviction — cite evidence for… |
 | [ecosystem-map](Skills/ecosystem-map/SKILL.md) | stable | exempt | Map the full ecosystem of actors, systems, and relationships surrounding the user — to understand the broader context the solution must fit into. Use when the sprint topic touches multiple integrated… |
 | [empathy-map](Skills/empathy-map/SKILL.md) | stable | exempt | Map what a specific user says, thinks, does, and feels — surface the emotional and cognitive landscape beneath their surface behaviour. Use after Lightning Talks and Expert Interviews, to synthesise… |
 | [evidence-tagging](Skills/evidence-tagging/SKILL.md) | stable | executable | Label every non-trivial claim, finding, or pain point as observed, reported, or assumed, cite the source for observed and reported claims, and name the cheapest test for each assumption — so unvalida… |
+| [excalidraw-diagramming](Skills/excalidraw-diagramming/SKILL.md) | stable | - | Migrate legacy Excalidraw (.excalidraw) whiteboard topologies or rough node-edge sketches into clean, token-aligned HTML/SVG/PNG architecture and storyboard visuals via diagram-import-redraw and diag… |
+| [experiment-planner](Skills/experiment-planner/SKILL.md) | stable | exempt | Thin router for the Execute-phase experiment modules. Picks exactly one of mve-mvp-planner (scope the smallest experiment that tests the riskiest assumption) or poc-planner (prove a technical capabil… |
 | [expert-interviews](Skills/expert-interviews/SKILL.md) | stable | exempt | Gather deep domain knowledge from internal experts in structured 15–20 min sessions. Use to build shared team understanding before problem framing. Use when opening a sprint when team members have un… |
 | [extreme-clarity](Skills/extreme-clarity/SKILL.md) | stable | executable | Make any page pass three tests — the 10-second test (a conclusion-first TL;DR of at most 25 words at the top), the repeat-back test (a cross-functional reader can restate it), and the numbers test (m… |
+| [fde-map-architect](Skills/fde-map-architect/SKILL.md) | stable | exempt | Scaffold, review, and harden geospatial web applications using a framework-agnostic MapEngine (maplibre-gl + pmtiles) cleanly separated from a responsive React/Tailwind/vaul UI shell, backed by 05_Li… |
+| [feedback-collector](Skills/feedback-collector/SKILL.md) | stable | - | Structure raw feedback that already exists: session notes, usability observations, participant comments, a heap of quotes, or a messy reaction dump. Use when collected reactions need themes, particip… |
 | [figma-icon-sync](Skills/figma-icon-sync/SKILL.md) | stable | exempt | Keep a React or Vite project's SVG icons in lock-step with a Figma library: list icons in a reviewable figma-icons.json manifest and pull fresh SVGs through the Figma REST API with npm run icons:sync… |
+| [figma-mcp-harness](Skills/figma-mcp-harness/SKILL.md) | stable | - | Pulls design tokens, components, and specs from a Figma source through an MCP harness into the prototype — with fidelity checks that catch the known traps: flattened gradient strokes, substituted ico… |
+| [finding-proof](Skills/finding-proof/SKILL.md) | stable | exempt | Interrogate Critical and Important code or design review findings so a finding blocks handoff only when a reproducible command or concrete check proves the failure. Use when reviewing a diff, UI prot… |
 | [fishbone-diagram](Skills/fishbone-diagram/SKILL.md) | stable | exempt | Map all contributing causes of a problem on a single diagram — visualise the full cause structure before deciding which root cause to address. Use when a problem has multiple suspected causes and the… |
 | [five-act-interview](Skills/five-act-interview/SKILL.md) | stable | exempt | Run a 60-minute structured user interview in five acts — from warm-up to debrief — that tests prototype assumptions without leading the participant. Use on Validate day. Use when a prototype needs to… |
 | [five-whys](Skills/five-whys/SKILL.md) | stable | exempt | Ask "why" five times to drill past symptoms to the root cause of a problem — before designing a solution that treats the wrong thing. Use when a problem feels like a symptom of something deeper, befo… |
+| [flywheel-mapper](Skills/flywheel-mapper/SKILL.md) | stable | - | Map how a chosen bet compounds into a self-reinforcing flywheel — each stage feeding the next so value grows with use — and name the weakest link. The single-job split-out from strategy-assist. De-id… |
+| [focus-group-planner](Skills/focus-group-planner/SKILL.md) | stable | - | Plan a moderated focus-group or usability session — recruit the right roles, write non-leading prompts, and structure it so it yields decision-grade signal, not anecdotes. The single-job split-out fr… |
+| [framework-handoff](Skills/framework-handoff/SKILL.md) | stable | - | Transition an approved, verified product contract from design to delivery without redefining behavior. Use when someone asks to freeze an approved spec for engineering, hand verified work to agent-sk… |
+| [g6-interactive-graph](Skills/g6-interactive-graph/SKILL.md) | stable | exempt | Design and implement interactive node-link graphs, knowledge ontologies, lineage explorers, and dependency topologies in React, Next.js, or TypeScript using @antv/g6 v5 with React StrictMode lifecycl… |
 | [goal-harness](Skills/goal-harness/SKILL.md) | beta | executable | Turn a fuzzy task into a goal with five elements — a concrete outcome, a verification that proves it, constraints that fence the scope, an iteration policy, and error handling — plus a rubric, then r… |
+| [grounding-critic-designer](Skills/grounding-critic-designer/SKILL.md) | stable | - | Designs the second-pass critic that re-checks each claim against its source, confidence against the autonomy threshold, the composed-irreversibility chain, and injection-resistance — and on ANY flag… |
+| [harness-builder](Skills/harness-builder/SKILL.md) | stable | - | Build the runnable harness that wires an agent's prompt, context, tools, and data into a loop that runs against the eval and logs every step for replay. The single-job split-out from agent-skills-cre… |
 | [heat-map-voting](Skills/heat-map-voting/SKILL.md) | stable | exempt | Each team member places dot stickers on the most interesting or compelling elements across all sketches — before any verbal discussion. Use whenever you need to surface team preferences without socia… |
 | [heuristic-evaluation](Skills/heuristic-evaluation/SKILL.md) | stable | exempt | Evaluate the prototype against the 10 usability heuristics — a structured expert review that surfaces systematic design problems before user testing exposes them. Use when time allows a quality gate… |
+| [hitl-boundary-designer](Skills/hitl-boundary-designer/SKILL.md) | stable | - | Classifies every action an agent can take as auto-run (cheap, reversible) or human-commits (consequential, irreversible) — including composed-irreversibility chains where individually reversible step… |
+| [hmw-opportunity-generator](Skills/hmw-opportunity-generator/SKILL.md) | stable | - | Reframes ranked pain points into open "How Might We" opportunity statements — broad enough to invite many solutions, narrow enough to act on — de-duplicated and clustered, each traceable to its pain… |
 | [house-principles](Skills/house-principles/SKILL.md) | stable | executable | Pressure-test any synthesis, POV, brief, PRD, or decision rationale against seven working principles (this OS's house principles) — have a point of view, solve the right problem first, rigor compound… |
 | [how-might-we](Skills/how-might-we/SKILL.md) | stable | exempt | Convert research pain points, complaints, and constraints into open-ended "How Might We…" opportunity questions — the gateway from problem to possibility. Use when reframing a finding into something… |
 | [how-might-we-voting](Skills/how-might-we-voting/SKILL.md) | stable | exempt | Vote on the HMW clusters from Phase 1 to select which ones become Sprint Questions — the specific prioritisation step that closes Understand and opens Define. Use after Affinity Map is completed and… |
+| [html-report-generator](Skills/html-report-generator/SKILL.md) | stable | - | Generates a polished, single-file HTML analysis report from evidence-tagged findings — a hero and three KPIs computed from the underlying n, evidence panels, persona cards, an intensity matrix, and f… |
+| [hypothesis-creator](Skills/hypothesis-creator/SKILL.md) | stable | - | Converts an opportunity into a falsifiable, testable hypothesis — a predicted effect, a population, a named metric, a threshold, and a kill condition — so the bet can be proven or dropped and "define… |
 | [i-like-i-wish-what-if](Skills/i-like-i-wish-what-if/SKILL.md) | stable | exempt | Structured appreciative critique — each person names one thing they like, one they wish were different, and one "what if" — before any debate begins. Use when critique is devolving into debate or per… |
+| [img2threejs-procedural-sculpt](Skills/img2threejs-procedural-sculpt/SKILL.md) | stable | exempt | Turn a reference image of an object, industrial module, or prop into a staged, quality-gated procedural Three.js TypeScript model with zero runtime mesh fetches, backed by the img2threejs plug-in. Us… |
 | [individual-ideation](Skills/individual-ideation/SKILL.md) | stable | exempt | Before sketching, individuals capture rough ideas and inspiration notes from their own knowledge — priming divergent thinking before Crazy 8s. Use after Lightning Demos, before Crazy 8s. Use when the… |
+| [information-architecture-designer](Skills/information-architecture-designer/SKILL.md) | stable | - | Organizes a product's information into a navigable structure that mirrors the user's task flow — labels drawn from the controlled vocabulary, depth tuned to the decision, the primary action reachable… |
 | [interview-debrief](Skills/interview-debrief/SKILL.md) | stable | exempt | Run a 10-minute structured team debrief after each interview session — to capture fresh reactions, flag emerging patterns, and prevent insight from degrading before Synthesis. Use after every partici… |
 | [jobs-to-be-done](Skills/jobs-to-be-done/SKILL.md) | stable | exempt | Understand what job a user is really hiring the product to do — the functional, emotional, and social progress they are trying to make. Use when early in Phase 1, before or alongside Expert Interview… |
+| [journey-mapping-creator](Skills/journey-mapping-creator/SKILL.md) | stable | - | Map one persona's current-state journey — six flywheel stages with doing/ thinking/ feeling/ pain/opportunity, the moments of truth, and the human-gate (HITL) stage — emitting both a Markdown journey an… |
+| [jtbd-creator](Skills/jtbd-creator/SKILL.md) | stable | - | Derive one Job-To-Be-Done — a when/ want/so-that statement with the current solution, desired outcomes, switch triggers, and the four forces — from a persona and findings, emitting both a Markdown job… |
+| [known-unknown-mapper](Skills/known-unknown-mapper/SKILL.md) | stable | - | Sort what the team knows and doesn't into the four known/unknown quadrants and surface the single riskiest unknown — with the cheapest test that retires it — to target the next learning investment. U… |
 | [lightning-demos](Skills/lightning-demos/SKILL.md) | stable | exempt | 3-minute demos of inspiring existing solutions — competitors, analogues, adjacent industries — to fuel ideation before sketching begins. Use immediately before Crazy 8s and Solution Sketch. Use when… |
 | [lightning-talks](Skills/lightning-talks/SKILL.md) | stable | exempt | Structured short presentations by internal experts — each speaks for 10–20 minutes, team captures HMW notes in parallel. Use as the first activity on Day 1 of the sprint, before any ideation. Use whe… |
 | [long-term-goal](Skills/long-term-goal/SKILL.md) | stable | exempt | Articulate where the team wants to be in 2 years — optimistic but grounded. The north star that prevents sprint scope from shrinking to a local fix. Use when at the start of a sprint's Define phase,… |
+| [mapcn-shadcn-ui](Skills/mapcn-shadcn-ui/SKILL.md) | stable | exempt | Compose accessible desktop floating inspectors, layer switches, basemap selectors, and mobile vaul bottom-sheet drawers around a MapLibre canvas using owned Radix/Tailwind UI primitives in src/compon… |
+| [maplibre-cartography-layers](Skills/maplibre-cartography-layers/SKILL.md) | stable | exempt | Author token-aligned MapLibre GL JS v6 layers — GPU-clustered GeoJSON point layers, service-zone polygon choropleths, route lines, and hit-testable selection halos — resolved from DESIGN.md CSS custo… |
+| [maplibre-pmtiles-sources](Skills/maplibre-pmtiles-sources/SKILL.md) | stable | exempt | Configure PMTiles protocol registration, HTTP Range / local static archive delivery, source-layer inspection, and offline basemap fallbacks in MapLibre GL JS v6. Use when serving vector or raster til… |
+| [mcp-integration-designer](Skills/mcp-integration-designer/SKILL.md) | stable | - | Design an agent's tools as Model Context Protocol contracts — typed inputs, clear descriptions, example calls, edge cases, and explicit boundaries between sibling tools — mistake-proofed by construct… |
+| [measurement-checklist](Skills/measurement-checklist/SKILL.md) | stable | exempt | Validate any non-Web-Vital duration, latency, throughput, memory footprint, bundle size, or build-time delta against a seven-item checklist before calling it a speedup or regression. Use before repor… |
 | [mind-mapping](Skills/mind-mapping/SKILL.md) | stable | exempt | Free-association warm-up that breaks fixation on the first idea and opens the solution space before structured sketching. Use when the team is anchored on one solution (the same idea keeps coming up)… |
+| [mve-mvp-planner](Skills/mve-mvp-planner/SKILL.md) | stable | - | Scope a minimum viable experiment (MVE) — the smallest build that tests the riskiest assumption with a named success measure and a kill condition — plus the MVE→MVP path. Use when a riskiest desirabi… |
 | [note-and-vote](Skills/note-and-vote/SKILL.md) | stable | exempt | A cross-phase silent prioritisation technique — everyone writes ideas or votes on sticky notes simultaneously, then the group reveals and clusters. Use after Affinity Mapping, after generating Sprint… |
+| [observability-and-instrumentation](Skills/observability-and-instrumentation/SKILL.md) | stable | - | Instruments a change so it is observable in production: structured (JSON) logging with correlation IDs, RED metrics (Rate, Errors, Duration), OpenTelemetry tracing across service hops, and symptom-ba… |
+| [office-hours](Skills/office-hours/SKILL.md) | stable | exempt | Run a structured seven-question office-hours interrogation of a proposed direction, PRD, or build plan — Why this? Why now? Who specifically hurts? What has to be true? What kills it? What is the che… |
+| [ontology-graph-designer](Skills/ontology-graph-designer/SKILL.md) | stable | - | Design the domain ontology — entities, relationships, and the knowledge-graph shape an agent traverses to reason — grounded in real data and aligned to the controlled vocabulary. The single-job split… |
+| [pain-point-mapper](Skills/pain-point-mapper/SKILL.md) | stable | - | Map each user pain point to the role that feels it and the finding that sources it, ranked by intensity and evidence weight. The single-job split-out from problem-definition-assist. De-identified. Us… |
 | [paper-prototype](Skills/paper-prototype/SKILL.md) | stable | exempt | Build a fast, low-fidelity physical prototype using paper, sticky notes, and printed screens — to test flows and layouts before committing to digital tools. Use when the sprint needs to test an infor… |
+| [pathfinder-prioritizer](Skills/pathfinder-prioritizer/SKILL.md) | stable | - | Rank framed opportunities into a sequenced plan using an explicit value × confidence × effort score, showing the math and surfacing the single highest-value next bet. Use when several opportunities o… |
+| [performance-optimization](Skills/performance-optimization/SKILL.md) | stable | - | Profile and fix a measured web-performance bottleneck, then prove the gain with before/after numbers. Use when a page feels slow, LCP exceeds 2.5s, INP exceeds 200ms, CLS exceeds 0.1, a gzipped bundl… |
 | [persona](Skills/persona/SKILL.md) | stable | exempt | Synthesise what's known about a specific user into a named, evidence-grounded profile that the team can design for throughout the sprint. Use after Lightning Talks and Expert Interviews, once the tea… |
+| [persona-archetype-creator](Skills/persona-archetype-creator/SKILL.md) | stable | - | Create research-backed user personas and archetypes from interview data or discovery findings. Use when someone asks who the primary user or real decision-maker is, wants evidence-backed personas rat… |
 | [persona-critic](Skills/persona-critic/SKILL.md) | draft | executable | Build an evidence-tagged persona of a specific reviewer or decision-maker (a sponsor, an executive, a skeptical engineering lead) from public or explicitly shared material only, then run your own dra… |
+| [poc-planner](Skills/poc-planner/SKILL.md) | stable | - | Plan a proof-of-concept (throwaway spike) that proves or disproves one technical capability against a clear pass bar, scoped to the feasibility risk only and feeding a go/no-go. Use when the open ris… |
 | [post-test-survey](Skills/post-test-survey/SKILL.md) | stable | exempt | Collect structured quantitative feedback from participants after testing — using SUS or a custom instrument — to complement qualitative interview observations with a numeric usability signal. Use whe… |
 | [pov-statement](Skills/pov-statement/SKILL.md) | stable | exempt | Distil research into a single, user-centred problem statement — "(User) needs (need) because (insight)" — that frames every design decision. Use when at the start of Phase 2, as the first synthesis s… |
+| [prd-author](Skills/prd-author/SKILL.md) | stable | - | Turn a committed POV and ranked scope into a PRD with explicit goals, non-goals, success metrics, and rollback triggers, ready for engineering handoff. The single-job split-out from prioritization-al… |
+| [prioritization-alignment-assist](Skills/prioritization-alignment-assist/SKILL.md) | stable | exempt | Thin router for the Identify-phase prioritization and alignment modules — picks exactly one of traffic-light-decider, pathfinder-prioritizer, design-pov-author, or prd-author, never a 4-in-1 bundle.… |
+| [problem-definition-assist](Skills/problem-definition-assist/SKILL.md) | stable | exempt | Thin router for the Identify-phase framing modules — given a framing need, picks exactly one of problem-statement-builder, pain-point-mapper, hmw-opportunity-generator, or hypothesis-creator, never a… |
 | [problem-framing](Skills/problem-framing/SKILL.md) | beta | executable | Produce a Problem Frame — the pre-research artifact that grounds an engagement in the people-problem (no solution nouns), the decisions the product must enable, the gap between what stakeholders want… |
+| [problem-statement-builder](Skills/problem-statement-builder/SKILL.md) | stable | - | Write one crisp, evidence-grounded problem statement before designing a solution. Use when someone asks "what problem are we actually solving?", needs messy research reframed into a sharp problem def… |
+| [prompt-designer](Skills/prompt-designer/SKILL.md) | stable | - | Design one agent's prompt — role, task, constraints, output contract, and worked examples — tuned to the named pattern and mistake-proofed against common failures. The single-job split-out from agent… |
+| [prototype-qa](Skills/prototype-qa/SKILL.md) | stable | - | Check a generated prototype against an approved _spec.md, its exact REQ/AC/STATE IDs, the Execute conformance manifest, accessibility, and browser evidence before Verify can pass. Use when a protot… |
 | [prototype-review](Skills/prototype-review/SKILL.md) | stable | exempt | Run an internal quality check of the assembled prototype before participants arrive — catching broken links, missing screens, pacing issues, and fidelity gaps that would corrupt test data. Use when a… |
+| [prototyping-assist](Skills/prototyping-assist/SKILL.md) | stable | exempt | Thin router for the Execute-phase prototyping modules. Picks exactly one of ui-creative-technologist, prototype-qa, diff-reviewer, or figma-mcp-harness — not a 4-in-1 bundle — and classifies generate… |
 | [prototyping-principles](Skills/prototyping-principles/SKILL.md) | stable | exempt | Set the right fidelity target before building — prototype just enough to get honest reactions, not a finished product. Use when at the start of Prototype day, before role assignment, when the team is… |
+| [provenance-ledger-designer](Skills/provenance-ledger-designer/SKILL.md) | stable | - | Design the evidence ledger (claim × source × confidence × trust-class) so every shown fact traces to a source and retrieved content carries a trust class (trusted vs untrusted-retrieved) — a claim wi… |
 | [recruit-and-schedule](Skills/recruit-and-schedule/SKILL.md) | stable | exempt | Find and schedule five test participants before the sprint ends — the right users, confirmed, with logistics handled, ready for Validate day. Use when starting Day 3 or 4 of the sprint, in parallel w… |
 | [remotion](Skills/remotion/SKILL.md) | beta | exempt | Create real .mp4 videos by writing React components with Remotion. A video is a function of frames: a component reads useCurrentFrame() and draws that frame; animate with interpolate() — CSS transiti… |
 | [research-review](Skills/research-review/SKILL.md) | stable | exempt | Synthesise existing research — reports, prior studies, usage data — before the sprint starts, so the team builds on what's already known. Use before the sprint starts. Use when the team has conducted… |
 | [research-synthesis](Skills/research-synthesis/SKILL.md) | stable | exempt | Find patterns across five interviews, vote on insights, and make the forward decision — iterate, ship wider, pivot, or stop — with a Traffic Light ADR. Use after the last interview session on Validat… |
 | [rose-bud-thorn](Skills/rose-bud-thorn/SKILL.md) | stable | exempt | Evaluate an existing solution or experience through three lenses — what works (Rose), what could improve (Thorn), and new opportunities (Bud). Use when the sprint topic involves improving or replacin… |
 | [rubric-authoring](Skills/rubric-authoring/SKILL.md) | beta | executable | Convert 'I know good when I see it' into a scoreable rubric in six steps — run a baseline, mine your frowns, group them into weighted dimensions, rewrite each as concrete NEVER/ALWAYS cases, add at l… |
+| [safety-fact](Skills/safety-fact/SKILL.md) | stable | exempt | State the one falsifiable invariant that makes a small diff (~100 lines) safe to merge and execute one command that would fail if that invariant were false. Use when reviewing, approving, or handing… |
+| [security-and-hardening](Skills/security-and-hardening/SKILL.md) | stable | - | Hardens a change against OWASP Top 10 and OWASP LLM Top 10 risks using three-tier trust boundaries, secrets management, input validation, and the invariant that model output is untrusted (never flows… |
+| [security-scan](Skills/security-scan/SKILL.md) | stable | exempt | Scan native or third-party agent skills offline before installation or graduation to catch remote pipe-to-shell execution, shell expansion obfuscation, credential exfiltration, and hidden bidirection… |
+| [shipping-and-launch](Skills/shipping-and-launch/SKILL.md) | stable | - | Takes a change to production behind a staged, reversible launch: a pre-launch checklist that composes the review, security, and test gates into one go/no-go, a feature-flag lifecycle (off → canary →… |
+| [skill-portability-lint](Skills/skill-portability-lint/SKILL.md) | stable | exempt | Audit one or more SKILL.md files offline to verify they auto-trigger across GitHub Copilot, Claude Code, and Codex from front-matter description alone rather than relying on custom fields. Use when a… |
+| [socratic-intake](Skills/socratic-intake/SKILL.md) | stable | - | Turn a fuzzy idea, one-line brief, or "not sure what it should do" request into clear, evidence-tagged requirements before anyone scopes, specs, or builds. Use when someone asks to figure out the act… |
 | [solution-sketch](Skills/solution-sketch/SKILL.md) | stable | exempt | A detailed, annotated 3-panel storyboard of one solution concept. The artefact that goes to the Decision phase for critique and voting. Use after Crazy 8s, to develop the top 1–2 ideas in depth. Use… |
+| [spec-driven-development](Skills/spec-driven-development/SKILL.md) | stable | - | Write the _spec.md that drives an end-to-end feature or agentic product before code starts. Use when no product spec exists, the team lacks an agreed input/output contract, work spans Understand th… |
 | [speed-critique](Skills/speed-critique/SKILL.md) | stable | exempt | Structured 3-minute critique of each sketch — focused on what's interesting, not what's wrong. Efficient, fair, and opinion-surface without debate. Use after Art Museum and Heat Map Voting, before St… |
 | [sprint-map](Skills/sprint-map/SKILL.md) | stable | exempt | Build a simple, shared journey map that becomes the sprint's working surface — placing HMW notes, the target, and the design solution space on one artefact. Use after Expert Interviews and before Ske… |
 | [sprint-map-update](Skills/sprint-map-update/SKILL.md) | stable | exempt | Update the sprint's primary artifacts — Sprint Map, Assumptions Board, and Long-Term Goal — with validated knowledge from Validate day, closing the sprint loop with evidence-grounded decisions. Use w… |
@@ -85,13 +163,25 @@ Find a capability with `rg -n -i "<keyword>" 03_Agents-and-Skills/INDEX.md`. Run
 | [start-at-the-end](Skills/start-at-the-end/SKILL.md) | stable | exempt | Envision the future state two years out — then list what could go wrong. Sets the optimistic north star and the failure scenarios that become Sprint Questions. Use at the start of Phase 1, before res… |
 | [stitching](Skills/stitching/SKILL.md) | stable | exempt | Assemble individual prototype components — screens, interactions, transitions, and data — into a single navigable prototype the participant experiences as one coherent product. Use after Makers compl… |
 | [storyboard](Skills/storyboard/SKILL.md) | stable | exempt | Translate the winning Solution Sketch into a scene-by-scene prototype script — 10–15 panels, each with a clear purpose and realistic content. Use first thing on Prototype day, after team roles are as… |
+| [strategy-assist](Skills/strategy-assist/SKILL.md) | stable | exempt | Thin router for the Identify-phase strategy modules — picks exactly one of flywheel-mapper, known-unknown-mapper, or concept-creator, never a 3-in-1 bundle. Use when a framed, prioritized bet must be… |
 | [straw-poll](Skills/straw-poll/SKILL.md) | stable | exempt | Each team member votes for their favourite concept — non-binding. Surfaces team preference before the Decider makes the final call. Use after Speed Critique, before Supervote. Use when there are 2–4… |
 | [success-metrics](Skills/success-metrics/SKILL.md) | stable | exempt | Define how success will be measured — quantitative signals that confirm the sprint's goal has been reached, not just that a prototype was tested. Use after Long-Term Goal and Sprint Questions are con… |
 | [supervote](Skills/supervote/SKILL.md) | stable | exempt | The Decider makes the binding final decision on which concept to prototype. Three special votes, full authority. The sprint moves forward on their choice. Use after Straw Poll. Use when the team has… |
+| [survey-analytics](Skills/survey-analytics/SKILL.md) | stable | - | Analyze raw survey responses into findings that each carry an observed/ reported/assumed tag and a source, with honest small-n confidence and illustrative figures marked. Use when survey or questionna… |
+| [survey-creator](Skills/survey-creator/SKILL.md) | stable | - | Build a survey instrument whose every item traces to one research question, with neutral wording, balanced scales, and a neutral midpoint, piloted before launch. The single-job split-out from uxr-ass… |
+| [team](Skills/team/SKILL.md) | stable | exempt | Classify an FDE request into solo, review, insight, change, prototype, or film, dispatch the minimal specialist agent wave, log dispatches and verdicts with reviewer lockout, and stop at human gates.… |
 | [team-observation](Skills/team-observation/SKILL.md) | stable | exempt | The sprint team observes each interview session live — silently, with structured notes — so synthesis is already half-done when the last session ends. Use when a sprint team wants to build a shared u… |
+| [terminology-taxonomy-designer](Skills/terminology-taxonomy-designer/SKILL.md) | stable | - | Settle one controlled vocabulary and taxonomy for a domain — one canonical term per concept, synonyms mapped, ambiguous terms retired — so humans and the agent mean the same thing. Use when a domain… |
+| [test-driven-development](Skills/test-driven-development/SKILL.md) | stable | - | Test-driven development for new code, endpoint behavior, bug fixes, and agent confidence rules. Use when someone asks to write the failing test first, write a unit test before coding, drive Red→Green… |
+| [threejs-glb-rig-and-prompt-kit](Skills/threejs-glb-rig-and-prompt-kit/SKILL.md) | stable | exempt | Select and apply the five canonical 3D prompt-kit contracts (build, glb-force-measured, glb-animated-character, single-defect polish, and mixer-measured vfx) backed by the img2threejs plug-in. Use wh… |
+| [traffic-light-decider](Skills/traffic-light-decider/SKILL.md) | stable | - | Force any non-trivial decision to close with exactly one light — Green (committed), Yellow (committed with a named trigger + expiry), or Red (blocked with a named unblock owner) — stating the rationa… |
 | [traffic-light-decisions](Skills/traffic-light-decisions/SKILL.md) | stable | executable | Validate, amend, supersede, or retire typed decision records. Use when working on files under decisions/ or handling an explicit durable-decision request; first reuse existing rationale through W5. N… |
+| [ui-creative-technologist](Skills/ui-creative-technologist/SKILL.md) | stable | - | Generate a realistic, testable UI prototype from an approved spec, traced information architecture, concept, and design tokens. Select the interaction model that best serves the approved journey inst… |
+| [ui-design-laws](Skills/ui-design-laws/SKILL.md) | stable | exempt | Apply and verify scoped FDE product UI laws — laptop viewport bounds (1366x768 and 1440x900 with zero horizontal overflow), neutral normal-status surfaces so color is reserved for real exceptions, Es… |
 | [usability-metrics](Skills/usability-metrics/SKILL.md) | stable | exempt | Measure objective task performance — completion rate, time-on-task, and error rate — to quantify usability and anchor qualitative observations with behavioural data. Use when the sprint question incl… |
 | [user-journey-map](Skills/user-journey-map/SKILL.md) | stable | exempt | Map the current user experience from trigger to goal — including emotions, pain points, and key moments. The empathy anchor for the whole sprint. Use on Day 1 of the sprint to build shared team empat… |
+| [uxr-assist](Skills/uxr-assist/SKILL.md) | stable | exempt | Choose exactly one Understand module for an ambiguous research need. Trigger when the caller is not sure which research method owns the question, asks for the lightest or cheapest approach, wants a s… |
+| [uxr-feedback-assist](Skills/uxr-feedback-assist/SKILL.md) | stable | exempt | Choose exactly one Learn-phase feedback module when a prototype has reached users and the caller is not sure which capability owns the reaction-gathering need. Trigger on "which feedback module?", "p… |
 | [video-prototype](Skills/video-prototype/SKILL.md) | stable | exempt | Record a narrated walkthrough of the prototype concept as a video — to communicate the experience, gather async reactions, or simulate a live demo for remote participants. Use when the sprint's key a… |
 | [whiteboard-storyboard](Skills/whiteboard-storyboard/SKILL.md) | stable | executable | Compress a user journey, before/after story, or flywheel concept into one hand-drawn five-panel storyboard a stakeholder understands in 10 seconds — rendered offline from a YAML spec (deterministic,… |
 | [wiki-ingest](Skills/wiki-ingest/SKILL.md) | stable | executable | Turn one raw source (a deck, transcript, vendor document, export, or clipped URL) into the smallest sufficient wiki update — a sources/ summary with evidence-tagged facts, selective entity and concep… |
@@ -99,17 +189,31 @@ Find a capability with `rg -n -i "<keyword>" 03_Agents-and-Skills/INDEX.md`. Run
 | [wiki-maintenance](Skills/wiki-maintenance/SKILL.md) | stable | executable | Umbrella for every hub's _wiki/: route to wiki-ingest, wiki-query, or wiki-lint for the actual operation, and hold the shared architecture (immutable intake → agent-maintained wiki → cited artifacts)… |
 | [wiki-query](Skills/wiki-query/SKILL.md) | stable | executable | Answer a question from a hub's wiki by reading index.md first, drilling into only the few relevant pages, and citing a wiki page for every claim — then offer to file a non-trivial answer as a synthes… |
 | [wizard-of-oz](Skills/wizard-of-oz/SKILL.md) | stable | exempt | Simulate AI, complex backend logic, or live data with a human operator — so the prototype tests the user experience of intelligent behaviour without building it. Use when the sprint's riskiest assump… |
+| [work-journal](Skills/work-journal/SKILL.md) | stable | exempt | Maintain bounded, runtime-neutral task state on disk (context, plan, notes, append-only step receipts, and SHA-256 resume JSON) so any agent runtime can resume after interruption without replaying ch… |
 
 ## Native agents
 
 | Agent | Use it to |
 |---|---|
+| [**critic**](Agents/critic.agent.md) | Read-only independent UX, design-compliance, evidence, and engineering critic that pressure-tests Understand, Design, and Build deliverables without editing them, requiring rerun-proven failures for… |
 | [**demo-deck-producer**](Agents/demo-deck-producer.agent.md) | Demo and deck producer that turns a transcript, brief, prototype, or foundation slides into a source-grounded demo script and a rendered, visually verified deck, and that drives the Video Production… |
 | [**design-sprint-toolkit**](Agents/design-sprint-toolkit.agent.md) | End-to-end product design partner that diagnoses a project before prescribing a method, right-sizes the format (full sprint, compressed sprint, workshop, solo, single method), facilitates sprint phas… |
 | [**design-synthesist**](Agents/design-synthesist.agent.md) | Evidence-to-artifact synthesist that turns a hub's grounded wiki and research into the Understand → Design chain — affinity clusters, JTBDs, personas, journey map, POV — each cited, evidence-tagged,… |
+| [**design-system-lead**](Agents/design-system-lead.agent.md) | Design system authority and token steward that resolves governing DESIGN.md files, maintains 05_Library/ design-system/ and 05_Library/ component-library/, scaffolds white-label client systems, and aud… |
+| [**diagram-designer**](Agents/diagram-designer.agent.md) | Editorial diagram and interactive graph specialist that authors token-aligned HTML/SVG/PNG/PDF architecture and process diagrams, redraws legacy Mermaid/draw.io/PlantUML/Excalidraw topologies, and bu… |
+| [**experience-designer**](Agents/experience-designer.agent.md) | Product experience, information architecture, and UX content designer that turns a Design POV or PRD into concrete user flows, domain terminology, screen-by-screen realistic copy, synthetic fixtures,… |
+| [**film-director**](Agents/film-director.agent.md) | Creative director and storyboard lead for product launch and FDE demo films that researches launch-video benchmarks via What Ships, locks narrative arcs, and writes source-grounded scripts and storyb… |
 | [**goal-runner**](Agents/goal-runner.agent.md) | Long-horizon executor-reviewer orchestrator that runs a goal plus rubric as an optimization loop — analyze, plan, draft, evaluate, test, repeat — until the reviewer certifies every MUST row of the ru… |
+| [**interactive-map-designer**](Agents/interactive-map-designer.agent.md) | Geospatial UX and MapLibre specialist that builds modular two-layer MapLibre GL JS v6 and PMTiles web maps from 05_Library/_starters/ fde-map-vite/ and 05_Library/_starters/ local-map/, separating fram… |
+| [**knowledge-steward**](Agents/knowledge-steward.agent.md) | Hub wiki, work-journal, and decision-hygiene steward that ingests immutable intake into evidence-tagged _wiki/ pages, rebuilds retrieval indexes, maintains L1 resume checkpoints, and prepares typed W… |
+| [**motion-3d-artist**](Agents/motion-3d-artist.agent.md) | 3D camera blocking, motion graphics, and audio-cue artist that builds Blender blocking scenes, Remotion motion cuts, and synchronized narration/SFX timings governed by DESIGN.md tokens and VPG media… |
+| [**prototype-engineer**](Agents/prototype-engineer.agent.md) | FDE front-end and full-stack prototype engineer that builds verified, token-compliant web slices in 03_build/ from 05_Library/ component-library/ and 05_Library/_starters/, keeping data synthetic or a… |
+| [**prototype-runner-qa**](Agents/prototype-runner-qa.agent.md) | Prototype runner and front-end QA that drives the Prototype Production Graph (PDG) plug-in from a brief to a verified prototype — working task packets, submitting through the engine, and stopping at… |
+| [**qa-engineer**](Agents/qa-engineer.agent.md) | Browser, accessibility, and release QA engineer that verifies web prototypes, maps, diagrams, component libraries, and media deliverables with Playwright, WCAG 2.2 AA checks, WebGL fallbacks, and SHA… |
 | [**repo-steward**](Agents/repo-steward.agent.md) | Repository steward that makes clean, verified, pathspec-scoped commits in a shared working tree: it reconciles the pending tree, stages only the files the task touched, runs the OS gates, writes a co… |
 | [**skill-agent-smith**](Agents/skill-agent-smith.agent.md) | Capability smith that authors and refines skills, agents, prompts, and SOPs against the harness gates — portable spec, contract score, declared lints, evals, links and depth parity, SOP references —… |
+| [**spatial-3d-developer**](Agents/spatial-3d-developer.agent.md) | 3D workflow architect and Three.js/Blender specialist that routes among procedural Three.js (img2threejs), headless Blender bpy, and glTF/GLB web delivery, enforcing draw-call, VRAM, parity, and came… |
+| [**team**](Agents/team.agent.md) | Squad lead and work-type router that classifies an FDE request into solo, review, insight, change, prototype, or film, selects the smallest specialist seat roster, enforces independent critic lockout… |
 
 ## Prompts
 
@@ -122,6 +226,7 @@ Find a capability with `rg -n -i "<keyword>" 03_Agents-and-Skills/INDEX.md`. Run
 | [**/design-pov**](../02_Workflows/prompts/design-pov.prompt.md) | Draft an opinionated Design POV from UNDERSTAND artifacts — who we design for, who we design against, the insight, the win condition |
 | [**/drift-check**](../02_Workflows/prompts/drift-check.prompt.md) | Compare a hub's current build against its original brief/PRD and design system, detect drift across four signals, and close with a Traffic Light decision. |
 | [**/eval-run**](../02_Workflows/prompts/eval-run.prompt.md) | Run golden-task evals against the lint contracts declared in upgraded skills. PASS/FAIL per signal. |
+| [**/fde-handoff**](../02_Workflows/prompts/fde-handoff.prompt.md) | Prepare a scoped FDE work packet or return a verification receipt, without granting human approval. |
 | [**/go-wider**](../02_Workflows/prompts/go-wider.prompt.md) | Generate real alternatives before deciding — break out of low-conviction debate by producing concrete directions to compare side by side. |
 | [**/journey-map**](../02_Workflows/prompts/journey-map.prompt.md) | Produce a user journey map: one persona doing one job across sequential stages with thoughts, feelings, pain points, opportunities |
 | [**/jtbd-draft**](../02_Workflows/prompts/jtbd-draft.prompt.md) | Draft a Jobs-to-be-Done statement with forces of progress and switching triggers |
@@ -129,6 +234,7 @@ Find a capability with `rg -n -i "<keyword>" 03_Agents-and-Skills/INDEX.md`. Run
 | [**/persona-draft**](../02_Workflows/prompts/persona-draft.prompt.md) | Draft 1–3 evidence-grounded personas from a UX research report |
 | [**/plugin-optimize**](../02_Workflows/prompts/plugin-optimize.prompt.md) | Improve a mounted plug-in's capabilities (for example FDE Design Toolkit skills, or a PDG or VPG workflow) from a measured baseline: report it with agency.py plugin report, check, and smoke, form one… |
 | [**/prd-draft**](../02_Workflows/prompts/prd-draft.prompt.md) | Draft a full Product PRD from Design Brief, POV, and UNDERSTAND artifacts — buildable spec with non-goals, guardrails, and rollback plan |
+| [**/prototype-design**](../02_Workflows/prompts/prototype-design.prompt.md) | Host adapter for the Prototype Production Graph (PDG) plug-in: take a brief to a validated, functional prototype in a hub's 03_build/ folder — agents work task packets and submit through the engine,… |
 | [**/research-synthesize**](../02_Workflows/prompts/research-synthesize.prompt.md) | Synthesize raw UX research notes into a structured research report with evidence-tagged findings |
 | [**/session-snapshot**](../02_Workflows/prompts/session-snapshot.prompt.md) | Compact the current session into a wiki _wiki/ sessions/<YYYY-MM-DD>-<slug>.md handoff. Decisions, files touched, open questions, next action. Resume by reading the latest snapshot. |
 | [**/skill-lint**](../02_Workflows/prompts/skill-lint.prompt.md) | Run the lints(*) rules declared in a SKILL.md against the workspace. Reports severity \| skill \| rule \| file:line \| message per finding. |
@@ -142,6 +248,7 @@ Find a capability with `rg -n -i "<keyword>" 03_Agents-and-Skills/INDEX.md`. Run
 | [**/sprint-plan**](../02_Workflows/prompts/sprint-plan.prompt.md) | Build a right-sized sprint plan from a diagnosis. Picks methods, schedule, decider, and outputs for the chosen format (full / compressed / workshop / solo / single-method). |
 | [**/sprint-project-diagnose**](../02_Workflows/prompts/sprint-project-diagnose.prompt.md) | Run the 7-question intake on a project / problem / engagement. Output: phase, gap, recommended sprint format, first method, decider, riskiest assumption. |
 | [**/trade-off**](../02_Workflows/prompts/trade-off.prompt.md) | Force the trade-off conversation — for each candidate direction, name what it gives up, so the team chooses from shared context instead of debating in the abstract. |
+| [**/video-production**](../02_Workflows/prompts/video-production.prompt.md) | Host adapter for the Video Production Graph (VPG) plug-in: produce or revise a product demo film in a hub's 03_build/ folder — agents work task packets, deterministic tools measure audio, legibility,… |
 | [**/wiki-ingest**](../02_Workflows/prompts/wiki-ingest.prompt.md) | Read a raw source from a project's 00_context_intake/, summarize it as a wiki source page, touch affected entity/concept pages, update index.md and log.md. |
 | [**/wiki-lint**](../02_Workflows/prompts/wiki-lint.prompt.md) | Health-check a hub's wiki — run discipline lint (skills) and structural lint (orphans, stale, contradictions, gaps) and return a triage table. |
 | [**/wiki-query**](../02_Workflows/prompts/wiki-query.prompt.md) | Answer a question by reading the wiki's index first, drilling into relevant pages, citing claims, and offering to file the answer as a new synthesis page. |
@@ -153,25 +260,186 @@ Find a capability with `rg -n -i "<keyword>" 03_Agents-and-Skills/INDEX.md`. Run
 |---|---|---|
 | [**capability-spot**](../02_Workflows/SOPs/capability-spot/SOP.md) | beta | End of a week or milestone, after three or more session snapshots or run records accumulate, or on demand |
 | [**optimization-loop**](../02_Workflows/SOPs/optimization-loop/SOP.md) | beta | A ranked item in 00_Agentic-OS/OPTIMIZATION-BACKLOG.md, an initiative cycle, or a plug-in improvement is ready to work |
+| [**prototype-design**](../02_Workflows/SOPs/prototype-design/SOP.md) | beta | A product brief must become a validated, functional prototype with traceable evidence, targeted rework, and named human gates, and the prototype-design plug-in is mounted |
 | [**session-snapshot**](../02_Workflows/SOPs/session-snapshot/SOP.md) | beta | A working session is wrapping up, context pressure is rising, or a milestone is reached |
 | [**skill-refine**](../02_Workflows/SOPs/skill-refine/SOP.md) | beta | A capability repeatedly under-performs (a failing eval, a recurring lint finding, or a repeated reviewer frown in run records), or alongside a periodic capability review |
+| [**video-production**](../02_Workflows/SOPs/video-production/SOP.md) | beta | A product demo film must be produced or revised to a measured quality bar with named human approvals, and the video-production plug-in is mounted |
 | [**workflow-audit**](../02_Workflows/SOPs/workflow-audit/SOP.md) | beta | Weekly, or the moment the same manual sequence has been run three or more times |
 
 ## Host adapters waiting for a plug-in
 
-These native files drive a plug-in. Discovery exposes them once the plug-in is added.
-
-| Adapter | Surface | Plug-in |
-|---|---|---|
-| **prototype-runner-qa** | agents | **prototype-design** |
-| **prototype-design** | prompts | **prototype-design** |
-| **video-production** | prompts | **video-production** |
-| **prototype-design** | sops | **prototype-design** |
-| **video-production** | sops | **video-production** |
+None: every host adapter's plug-in is plugged in.
 
 ## Plug-in skills
 
-None: no plug-in is pinned in this repository.
+Skills from pinned plug-ins. Configured runtimes load them through generated discovery links; engines that bind skills by name check them against this list.
+
+### anthropic-skills
+
+<!-- plugin:anthropic-skills pin:e4bb5d960d87126ff3b3a8af1a104b7db67560ba -->
+Edition **upstream** · 12 skills
+
+| Skill | Use it to |
+|---|---|
+| `algorithmic-art` | Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, o… |
+| `brand-guidelines` | Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or style guidelines, visual formattin… |
+| `canvas-design` | Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create or… |
+| `claude-api` | Reference for the Claude API / Anthropic SDK — model ids, pricing, params, streaming, tool use, MCP, agents, caching, token counting, model migration. TRIGGER — read BEFORE opening the target file; d… |
+| `frontend-design` | Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defa… |
+| `internal-comms` | A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use. Claude should use this skill whenever asked to write some sort of internal co… |
+| `mcp-builder` | Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate extern… |
+| `skill-creator` | Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skil… |
+| `slack-gif-creator` | Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use when users request animated GIFs for Slack like "make me a… |
+| `theme-factory` | Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact… |
+| `web-artifacts-builder` | Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state mana… |
+| `webapp-testing` | Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser… |
+<!-- /plugin:anthropic-skills -->
+
+### diagram-design
+
+<!-- plugin:diagram-design pin:795eec47fd376e5dda0b9e056a49520060cd2f13 -->
+Edition **upstream** · 1 skills
+
+| Skill | Use it to |
+|---|---|
+| `diagram-design` | Create branded architecture, architecture delta, IT current-state, flowchart, sequence, state machine, ER/data model, steps, timeline, git graph, swimlane, quadrant, radar/spider, polar chart (polar/… |
+<!-- /plugin:diagram-design -->
+
+### fde-design-toolkit
+
+<!-- plugin:fde-design-toolkit pin:b0d96276773a8f4f43ea10624b8fa5bac9426763 -->
+Edition **public** · 12 skills
+
+| Skill | Use it to |
+|---|---|
+| `ai-experience-spec` | Specify a selected AI product concept as testable user-visible behavior, states, source use, grounding, uncertainty, provenance, and human control. Use after a concept decision and before experiment… |
+| `concept-prioritization` | Define materially different product concepts and select one against explicit evidence, value, risk, and learning criteria. Use when an opportunity frame is approved but the team needs a defensible di… |
+| `decision-log` | Close a consequential product or design choice with evidence, options, named disagreement, and a Green, Yellow, or Red commitment. Use whenever field evidence, concept selection, experiment results,… |
+| `delivery-handoff` | Transfer an approved and validated product experience to engineering without redefining behavior, evidence, trust boundaries, or acceptance criteria. Use after a Green delivery decision when requirem… |
+| `experience-architecture` | Translate approved product requirements into a coherent task model, information architecture, content vocabulary, state content, and design-system contract. Use before UX/UI prototyping when users ne… |
+| `experiment-architecture` | Design the smallest experiment that can change a named product decision, with a falsifiable hypothesis, precommitted measures, thresholds, guardrails, and stop rules. Use when a selected concept or A… |
+| `fde-intake` | Turn an ambiguous customer or field request into a bounded product brief and ranked unknowns register. Use when an FDE needs to clarify who is affected, which outcome matters, what evidence exists, a… |
+| `field-feedback` | Plan and capture user sessions as traceable observations, task measures, quotes, and interpretation limits tied to a precommitted experiment. Use when a validated prototype or field workflow is ready… |
+| `field-research-synthesis` | Convert interviews, observations, surveys, support signals, and prior research into traceable findings and a decision-relevant current-state model. Use when field evidence exists but the team needs p… |
+| `problem-opportunity-frame` | Turn traceable field findings into one bounded problem and a small set of evidence-linked opportunities. Use when the team must agree on the user, blocked outcome, context, and cause before comparing… |
+| `prototype-validation` | Verify a UX/UI prototype against approved requirements, states, experiment scope, visual quality, responsive behavior, accessibility, and AI trust semantics. Use before field testing or handoff to se… |
+| `ui-prototyping` | Build an inspectable UX/UI prototype that exercises approved requirements, realistic content, AI states, and the exact experiment path without becoming a production engineering project. Use when a de… |
+<!-- /plugin:fde-design-toolkit -->
+
+### hallmark
+
+<!-- plugin:hallmark pin:52328cb3129135499e4e178d4864ee90029dea2b -->
+Edition **upstream** · 1 skills
+
+| Skill | Use it to |
+|---|---|
+| `hallmark` | Design skill for websites and new pages that look designed, not generated. Use when the user asks to build or design something new, or names Hallmark. Never use it on an existing design unless the us… |
+<!-- /plugin:hallmark -->
+
+### img2threejs
+
+<!-- plugin:img2threejs pin:0c0c49bc168e648dbaf9c8c080474de0b3a941b6 -->
+Edition **upstream** · 1 skills
+
+| Skill | Use it to |
+|---|---|
+| `img2threejs` | Turn an object or character reference image into a quality-gated, animation-ready procedural Three.js model built in code. Use for image-to-3D reconstruction, detail-accurate object rebuilds, stylize… |
+<!-- /plugin:img2threejs -->
+
+### impeccable
+
+<!-- plugin:impeccable pin:e133001fee028d577d3640aecc107f4d6805cf34 -->
+Edition **upstream** · 1 skills
+
+| Skill | Use it to |
+|---|---|
+| `impeccable` | Use to design, redesign, critique, audit, polish or animate a frontend: websites, landing pages, dashboards, app UI, components, native iOS/Android screens, or a design system (DESIGN.md). |
+<!-- /plugin:impeccable -->
+
+### mapcn
+
+<!-- plugin:mapcn pin:fd8ce8f7581a80376d7a9426364edeed17c99f35 -->
+Edition **upstream** · 1 skills
+
+| Skill | Use it to |
+|---|---|
+| `mapcn` | Build maps in React with mapcn, themeable shadcn-style map components on MapLibre GL and Tailwind CSS. Use when the user wants to add, customize or theme a map: markers, popups, tooltips, routes, arc… |
+<!-- /plugin:mapcn -->
+
+### maplibre-skills
+
+<!-- plugin:maplibre-skills pin:b47a2c5eba8ce93f0b983b58595912514221c047 -->
+Edition **upstream** · 12 skills
+
+| Skill | Use it to |
+|---|---|
+| `maplibre-cartography` | Cartographic principles for MapLibre GL JS — label and symbol legibility on imagery vs. vector basemaps, figure-ground for point icons, styling vector roads over aerial imagery, visual hierarchy, lay… |
+| `maplibre-fonts-glyphs` | Configuring fonts and glyphs for MapLibre GL JS and MapLibre Native — the style's glyphs URL, self-hosting or generating font PBFs, the GL JS local-font fallback (omitted glyphs or a failed glyph… |
+| `maplibre-mapbox-migration` | Migrating from Mapbox GL JS to MapLibre GL JS — package, import and namespace changes, removing the access token, replacing mapbox:// styles, tile sources, plugin equivalents (draw, geocoder, directi… |
+| `maplibre-native-gl-js-parity` | Six places where MapLibre Native (Android, iOS) and MapLibre GL JS differ, release by release — custom URL schemes (addProtocol), globe projection, 3D terrain, interpolate-hcl and interpolate-la… |
+| `maplibre-pmtiles-patterns` | Serverless vector and raster tiles with PMTiles for MapLibre GL JS — single-file format, HTTP range requests, hosting on S3/R2/GitHub Pages, generating with Planetiler or tippecanoe, and the pmtiles… |
+| `maplibre-running-evals` | The step-by-step procedure for running this repo's Promptfoo evals with a generator and a judge over provider APIs. Use when starting a new skill and needing a baseline before writing content, when a… |
+| `maplibre-skill-authoring` | How to turn a working session into a MapLibre agent skill — you researched something MapLibre's docs did not cover, got it wrong before you got it right, shipped it, and the session is about to end.… |
+| `maplibre-source-wiring` | Getting a MapLibre GL JS source to actually render — TileJSON url versus hand-wired tiles templates, matching source-layer names to the tile schema, layer order and inserting below labels, pro… |
+| `maplibre-sprites-icons` | Sprites and icon images for MapLibre GL JS — choosing a Marker, a sprite, or addImage; the sprite base URL and its {id, url} array form for several sheets; self-hosting and building sprites;… |
+| `maplibre-terrain-rendering` | Drawing elevation in MapLibre GL JS once a raster-dem source works — hillshade and hillshade-method, the color-relief layer and the ("elevation") expression, runtime contours with maplibre-con… |
+| `maplibre-tile-sources` | Choosing what form your data needs for MapLibre GL JS — GeoJSON read straight from a file versus vector or raster tiles, the feature-count and file-size thresholds where each stops working, how a bas… |
+| `maplibre-v6-migration` | Upgrading a MapLibre GL JS app from v5 to v6 — the ESM-only build, the removed default export, CommonJS require() breakage, the styleimagemissing/setMissingStyleImageResolver change, the removal of t… |
+<!-- /plugin:maplibre-skills -->
+
+### prototype-design
+
+<!-- plugin:prototype-design pin:1b770dc67d061ce45a3b43c2adb291bf4140a491 -->
+Edition **standalone** · 0 skills
+
+| Skill | Use it to |
+|---|---|
+<!-- /plugin:prototype-design -->
+
+### taste-skill
+
+<!-- plugin:taste-skill pin:12af471f627f866411b4bd785b19646d3672784c -->
+Edition **upstream** · 1 skills
+
+| Skill | Use it to |
+|---|---|
+| `taste-skill` | tasteskill v2, the anti-slop frontend skill. Art direction for websites, distilled from a study of 247 curated gallery sites (One Page Love, Awwwards Sites of the Day). Deals researched directions (i… |
+<!-- /plugin:taste-skill -->
+
+### ui-ux-pro-max
+
+<!-- plugin:ui-ux-pro-max pin:8dcc92c1970fa40d204dcdcce42bda9862371501 -->
+Edition **upstream** · 7 skills
+
+| Skill | Use it to |
+|---|---|
+| `banner-design` | Design banners for social media, ads, website heroes, creative assets, and print. Multiple art direction options with optional generated or supplied visuals. Actions: design, create, generate banner.… |
+| `brand` | Brand voice, visual identity, messaging frameworks, asset management, brand consistency. Activate for branded content, tone of voice, marketing assets, brand compliance, style guides. |
+| `design` | Comprehensive design skill: brand identity, design tokens, UI styling, logo generation (55 styles, Gemini, Atlas Cloud, MuAPI, or UberLLM AI), corporate identity program (50 deliverables, CIP mockups… |
+| `design-system` | Token architecture, component specifications, and slide generation. Three-layer tokens (primitive→semantic→component), CSS variables, spacing/typography scales, component specs, strategic slide creat… |
+| `slides` | Create strategic HTML presentations with Chart.js, design tokens, responsive layouts, copywriting formulas, and contextual slide strategies. |
+| `ui-styling` | Create beautiful, accessible user interfaces with shadcn/ui components (built on Radix UI + Tailwind), Tailwind CSS utility-first styling, and canvas-based visual designs. Use when building user inte… |
+| `ui-ux-pro-max` | UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixing interfaces, including pages, components, design systems, accessibility… |
+<!-- /plugin:ui-ux-pro-max -->
+
+### video-production
+
+<!-- plugin:video-production pin:c5e5ad4af38f95182b6d043c3c3b2cb3f18737d6 -->
+Edition **standalone** · 0 skills
+
+| Skill | Use it to |
+|---|---|
+<!-- /plugin:video-production -->
+
+### video-shotcraft
+
+<!-- plugin:video-shotcraft pin:28c4648da7ad101cfdce7dd0576d646dca8dc439 -->
+Edition **upstream** · 1 skills
+
+| Skill | Use it to |
+|---|---|
+| `video-shotcraft` | Create cinematic product videos from frontend projects or webpages with Remotion, real page captures, shot cards, the Ink Press template, beat sync and sound design. Use for full product promos, repr… |
+<!-- /plugin:video-shotcraft -->
 
 ## Plug-ins
 
@@ -179,10 +447,16 @@ Add one with `python3 06_Engine/scripts/agency.py plugin add <name>`; see [PLUGI
 
 | Plug-in | Kind | In this repository | Editions | What it adds |
 |---|---|---|---|---|
-| **anthropic-skills** | skills | available | upstream | Anthropic's published example skills. The host wires only the Apache-2.0 skills the bundled engines bind (frontend design, web artifacts, web-app testing, brand guidelines, skill creation). The repos… |
-| **fde-design-toolkit** | skills | available | full, public | Forward-deployed design skills for engagement work, from discovery to ship. The public edition carries 12 skills; the full edition adds 68 skills, five reviewer agents, Claude commands and gates. |
-| **impeccable** | skills | available | upstream | Third-party design fluency for frontend work: one skill with polish, audit and critique commands and curated anti-pattern detection. Wired from the publisher's own Claude plug-in manifest. |
-| **prototype-design** | engine | available | standalone | Local, domain-agnostic graph engine that turns an authorized brief into a verified prototype: 19 nodes, eight phases, task packets, browser checks, bounded rework and named human gates. |
-| **ui-ux-pro-max** | skills | available | upstream | Third-party UI/UX design intelligence (styles, palettes, font pairings, charts, stack guidance). Wired from the publisher's own Claude plug-in manifest. |
-| **video-production** | engine | available | standalone | Deterministic, file-based governance for AI-assisted product-demo films: 25 nodes, measured media, source grounding, six reviews, surgical rework and named human approvals. |
-| **video-shotcraft** | skills | available | upstream | Third-party skill for cinematic product videos with Remotion: shot recipes, motion previews, reusable components, sound effects and a production template. The repository is one skill. |
+| **anthropic-skills** | skills | pinned (upstream) | upstream | Published Apache-2.0 skills for art, frontend work, communication and tool building. Only individually licensed skills on the allowlist are wired. Proprietary document skills stay out. |
+| **diagram-design** | skills | pinned (upstream) | upstream | A portable skill for communicating architecture and processes with diagrams. |
+| **fde-design-toolkit** | skills | pinned (public) | full, public | Forward-deployed design skills for engagement work, from discovery to ship. The public edition carries 12 skills; the full edition adds 68 skills, five reviewer agents, Claude commands and gates. |
+| **hallmark** | skills | pinned (upstream) | upstream | Optional visual design guidance for reviewing a web interface, not a default brand. |
+| **img2threejs** | skills | pinned (upstream) | upstream | A skill for building reusable Three.js geometry from a visual reference. |
+| **impeccable** | skills | pinned (upstream) | upstream | Third-party design fluency for frontend work: one skill with polish, audit and critique commands and curated anti-pattern detection. Wired from the publisher's own Claude plug-in manifest. |
+| **mapcn** | skills | pinned (upstream) | upstream | Guidance for reusable React map controls and accessible geographic interfaces. |
+| **maplibre-skills** | skills | pinned (upstream) | upstream | Mapping skills for cartography, geographic sources, tiles and map rendering. |
+| **prototype-design** | engine | pinned (standalone) | standalone | Local, domain-agnostic graph engine that turns an authorized brief into a verified prototype: 19 nodes, eight phases, task packets, browser checks, bounded rework and named human gates. |
+| **taste-skill** | skills | pinned (upstream) | upstream | Optional frontend critique and visual execution guidance; adopter tokens take precedence. |
+| **ui-ux-pro-max** | skills | pinned (upstream) | upstream | Third-party UI/UX design intelligence (styles, palettes, font pairings, charts, stack guidance). Wired from the publisher's own Claude plug-in manifest. |
+| **video-production** | engine | pinned (standalone) | standalone | Deterministic, file-based governance for AI-assisted product-demo films: 25 nodes, measured media, source grounding, six reviews, surgical rework and named human approvals. |
+| **video-shotcraft** | skills | pinned (upstream) | upstream | Third-party skill for cinematic product videos with Remotion: shot recipes, motion previews, reusable components, sound effects and a production template. The repository is one skill. |

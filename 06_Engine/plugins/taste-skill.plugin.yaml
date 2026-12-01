@@ -1,0 +1,15 @@
+schema: agency-plugin/v1
+name: taste-skill
+title: Frontend design critique
+summary: Optional frontend critique and visual execution guidance; adopter tokens take precedence.
+kind: skills
+license: MIT
+mount: 03_Agents-and-Skills/Skills/taste-kit
+editions:
+  upstream:
+    source: https://github.com/Leonxlnx/taste-skill.git
+    branch: main
+    shallow: true
+    marker: skills/taste-skill/SKILL.md
+    provides:
+      skills: [skills/taste-skill/SKILL.md]

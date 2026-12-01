@@ -52,9 +52,9 @@ loads: [evidence-tagging, traffic-light-decisions, problem-framing]
 
 **TL;DR:** Before a review, build a sourced persona of the reader who will judge your draft, have the model critique the draft in that reader's voice — loves, hates, rude questions, what they would change — and close the gaps before the room finds them.
 
-Adapted from a field demo: a team built a persona of a customer executive from the executive's public talks and
-interviews, ran its own internal review past that persona, and walked into the pitch with the hard questions
-already answered. The same move works internally — run a PRD past a skeptical security lead or your sponsor.
+Synthetic rehearsal: give a fictional reviewer one stated concern, such as what happens when a filter returns
+no results. Have the agent challenge the draft against that concern. Label the response simulated; it is not
+feedback or approval from a person.
 
 ## When to use
 

@@ -1,0 +1,22 @@
+[
+  { "query": "instrument the checkout service with structured logs, RED metrics, and traces before it ships", "should_trigger": true },
+  { "query": "we had an incident last night with zero signal — add observability to the critical path", "should_trigger": true },
+  { "query": "this alert is so noisy everyone mutes it — make alerting symptom-based and wire it to a runbook", "should_trigger": true },
+  { "query": "add OpenTelemetry tracing across the service hops so I can follow one request end to end", "should_trigger": true },
+  { "query": "the agent makes confident calls but we can't audit them — log the decision, confidence score, and overrides", "should_trigger": true },
+  { "query": "thread a correlation ID through every hop so a single user action is reconstructable from the logs", "should_trigger": true },
+  { "query": "we need RED metrics — rate, errors, duration — per endpoint before this launches", "should_trigger": true },
+  { "query": "build an audit trail for the agent's signal-to-inform-to-risk decision flow", "should_trigger": true },
+  { "query": "switch us to structured JSON logging, one event per line — this change is going to prod", "should_trigger": true },
+  { "query": "wire symptom-based alerts to runbooks for the new payments flow", "should_trigger": true },
+  { "query": "gate this change in CI with lint and tests before it can merge", "should_trigger": false, "rationale": "shares 'change/tests'; gating in CI is ci-cd-and-automation; this skill instruments runtime behavior" },
+  { "query": "harden the critical endpoint against injection and abuse", "should_trigger": false, "rationale": "shares 'critical'; defending against attack is security-and-hardening, not instrumenting" },
+  { "query": "run the staged rollout and read the production metrics to make the go/no-go", "should_trigger": false, "rationale": "shares 'production/metrics'; the rollout consuming the signals is shipping-and-launch" },
+  { "query": "write an ADR recording why we chose this structured logging format", "should_trigger": false, "rationale": "shares 'logging'; recording the why is documentation-and-adrs" },
+  { "query": "land the change as a small atomic commit on trunk", "should_trigger": false, "rationale": "git-workflow-and-versioning" },
+  { "query": "plan a focus group around the new prototype", "should_trigger": false, "rationale": "focus-group-planner (UXR)" },
+  { "query": "cluster the user feedback from the session into themes", "should_trigger": false, "rationale": "feedback-collector (UXR)" },
+  { "query": "retire the deprecated metrics endpoint and migrate its callers", "should_trigger": false, "rationale": "deprecation-and-migration" },
+  { "query": "interview five users before we build anything", "should_trigger": false, "rationale": "uxr-assist (Understand phase)" },
+  { "query": "explain what observability means as a DevOps concept", "should_trigger": false, "rationale": "shares the name word 'observability'; a definition question, not instrumenting a real change" }
+]

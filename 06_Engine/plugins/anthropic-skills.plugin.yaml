@@ -3,9 +3,8 @@ schema: agency-plugin/v1
 name: anthropic-skills
 title: Anthropic example skills
 summary: >-
-  Anthropic's published example skills. The host wires only the Apache-2.0 skills the bundled
-  engines bind (frontend design, web artifacts, web-app testing, brand guidelines, skill creation).
-  The repository's document skills carry a proprietary licence and stay unwired.
+  Published Apache-2.0 skills for art, frontend work, communication and tool building.
+  Only individually licensed skills on the allowlist are wired. Proprietary document skills stay out.
 kind: skills
 homepage: https://github.com/anthropics/skills
 license: Apache-2.0 for the wired skills (per-skill LICENSE.txt); document skills are proprietary and not wired
@@ -18,8 +17,15 @@ editions:
     marker: .claude-plugin/marketplace.json
     provides:
       skills:
+        - glob: skills/algorithmic-art/SKILL.md
         - glob: skills/brand-guidelines/SKILL.md
+        - glob: skills/canvas-design/SKILL.md
+        - glob: skills/claude-api/SKILL.md
         - glob: skills/frontend-design/SKILL.md
+        - glob: skills/internal-comms/SKILL.md
+        - glob: skills/mcp-builder/SKILL.md
         - glob: skills/skill-creator/SKILL.md
+        - glob: skills/slack-gif-creator/SKILL.md
+        - glob: skills/theme-factory/SKILL.md
         - glob: skills/web-artifacts-builder/SKILL.md
         - glob: skills/webapp-testing/SKILL.md

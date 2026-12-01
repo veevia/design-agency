@@ -1,0 +1,21 @@
+{
+  "skill": "persona-archetype-creator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "From six de-identified interviews about policy exception reviews, synthesize the primary persona for the role that owns the approve-or-escalate decision. The evidence mentions request submitters, intake coordinators, domain reviewers, governance approvers, and program sponsors using a queue dashboard, document repository, and policy tracker.",
+      "expected_output": "A good persona first maps the full archetype typology so all major roles are named before the primary role is deep-modeled. The primary persona is a role, never a real person, and includes wants, conflicts, owns_decision, current/new systems, quote, and at least three pains ranked by intensity times evidence. Every attribute carries observed/reported/assumed plus source, and the skill emits persona.md and persona.html for handoff to jtbd-creator or journey-mapping-creator."
+    },
+    {
+      "id": 2,
+      "prompt": "We have tagged findings from shadowing an internal request-intake process and need to answer who we are actually designing for before writing a POV. Build the persona archetype for the role with the riskiest decision and flag assumptions for testing.",
+      "expected_output": "A strong output names the full archetype map, selects one evidence-grounded primary role, and states the exact decision that role owns. It separates observed behaviors, reported goals, and assumed attributes with source tags, routes assumed high-impact pains to tests instead of ranking them as certain, and includes system stack and collaborator conflicts. The Markdown profile and HTML card are approved by the research lead and handed to the POV or journey workstream."
+    },
+    {
+      "id": 3,
+      "prompt": "The Intake Coordinator persona is already approved; map their end-to-end renewal journey and identify the human gate and moments of truth.",
+      "expected_output": "The skill should recognize that persona creation is already done and the requested artifact is a journey map. It should not re-synthesize or overwrite the approved persona. It should route to journey-mapping-creator with the existing persona and evidence-tagged findings as the input contract.",
+      "near_miss": true
+    }
+  ]
+}

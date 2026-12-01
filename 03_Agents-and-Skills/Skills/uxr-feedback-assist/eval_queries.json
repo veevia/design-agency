@@ -1,0 +1,22 @@
+[
+  { "query": "a prototype just went in front of users and reactions are coming in — which feedback module do I use?", "should_trigger": true },
+  { "query": "I have a feedback need but I'm not sure whether to run a session or structure existing reactions — route me", "should_trigger": true },
+  { "query": "dispatch a subagent to exactly one Learn-phase feedback capability for this prototype", "should_trigger": true },
+  { "query": "we're in the Learn phase and need to gather user reactions — pick the right module to start with", "should_trigger": true },
+  { "query": "should I plan a moderated session or just collect and structure the reactions? help me choose", "should_trigger": true },
+  { "query": "route this feedback task to the one owning module — don't bundle both", "should_trigger": true },
+  { "query": "the prototype shipped to users — what's the right feedback module to load here?", "should_trigger": true },
+  { "query": "pick between focus-group-planner and feedback-collector for this reaction-gathering need", "should_trigger": true },
+  { "query": "I need to turn user reactions into signal but don't know which feedback skill to begin with", "should_trigger": true },
+  { "query": "select the single feedback module this moment needs and pass it the input contract", "should_trigger": true },
+  { "query": "we're pre-build, researching the problem before there's any prototype — which approach?", "should_trigger": false, "rationale": "shares 'prototype'; pre-build research is uxr-assist (Understand), not the Learn-phase feedback router" },
+  { "query": "I need a full validation method and plan, not just feedback routing", "should_trigger": false, "rationale": "shares 'feedback/routing'; a validation method/plan is validation-planner" },
+  { "query": "give me a structured expert critique, not user reactions", "should_trigger": false, "rationale": "shares 'reactions/structure'; an expert critique is design-critique-simulator, not user feedback" },
+  { "query": "the reactions are already collected and the module is obvious — just structure them into themes", "should_trigger": false, "rationale": "shares 'reactions/module/structure'; the module is already chosen, so call feedback-collector directly, no routing" },
+  { "query": "I already know I need to plan a moderated session — go straight to the planner", "should_trigger": false, "rationale": "shares 'session'; the module is already chosen, so call focus-group-planner directly, not the router" },
+  { "query": "wire the CI pipeline to block merges on a failed gate", "should_trigger": false, "rationale": "ci-cd-and-automation" },
+  { "query": "write the ADR for the architecture decision", "should_trigger": false, "rationale": "documentation-and-adrs" },
+  { "query": "land the change as a small atomic commit on trunk", "should_trigger": false, "rationale": "git-workflow-and-versioning" },
+  { "query": "instrument the service with logs, metrics, and traces", "should_trigger": false, "rationale": "observability-and-instrumentation" },
+  { "query": "plan the staged production launch and rollback triggers", "should_trigger": false, "rationale": "shipping-and-launch" }
+]

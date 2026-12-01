@@ -1,0 +1,20 @@
+[
+  { "query": "design the trust model for our AI copilot before we ship it", "should_trigger": true },
+  { "query": "how do we make this agent safe enough to put in front of customers?", "should_trigger": true },
+  { "query": "set up the human-in-the-loop boundary and a critic gate for the agent", "should_trigger": true },
+  { "query": "architect provenance, confidence, HITL, and a grounding critic together", "should_trigger": true },
+  { "query": "what guardrails make this copilot trustworthy and auditable?", "should_trigger": true },
+  { "query": "compose the trust modules into one coherent model for our agentic product", "should_trigger": true },
+  { "query": "decide when the agent acts autonomously vs when it must ask a human", "should_trigger": true },
+  { "query": "build the audit + veto layer so an ungrounded action can't auto-commit", "should_trigger": true },
+  { "query": "we're shipping an AI agent — design the whole trustworthiness architecture", "should_trigger": true },
+  { "query": "set up OAuth trust between two backend services", "should_trigger": false, "rationale": "literal 'trust'; security/auth" },
+  { "query": "just calibrate the confidence bands, nothing else", "should_trigger": false, "rationale": "single sub-module (confidence-calibrator), not the full router" },
+  { "query": "write the agent's system prompts", "should_trigger": false, "rationale": "prompt-designer" },
+  { "query": "create the agent's eval harness against golden cases", "should_trigger": false, "rationale": "agentic-eval-harness" },
+  { "query": "review the agent's code for bugs", "should_trigger": false, "rationale": "code-review-and-quality" },
+  { "query": "design a trust badge UI for the marketing site", "should_trigger": false, "rationale": "literal 'trust'; visual" },
+  { "query": "what's the job-to-be-done for the agent's user?", "should_trigger": false, "rationale": "jtbd-creator" },
+  { "query": "wire the agent up to the vector database", "should_trigger": false, "rationale": "data-integration-designer" },
+  { "query": "harden the API against OWASP top 10", "should_trigger": false }
+]

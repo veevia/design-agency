@@ -1,0 +1,21 @@
+{
+  "skill": "uxr-feedback-assist",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "A prototype is in front of users and I am not sure whether to run a moderated session or just structure incoming reactions. Which feedback module should own this?",
+      "expected_output": "A good artifact is a Feedback Route that selects exactly one module based on the need: focus-group-planner for a session to be planned, or feedback-collector when reactions already exist. It passes the prototype plus questions or raw reactions as the input contract, records one Traffic-Light decision, and does not load both modules."
+    },
+    {
+      "id": 2,
+      "prompt": "Five users already tried the prototype and sent notes; should I schedule a focus group or analyze what we have?",
+      "expected_output": "A good artifact routes to feedback-collector because the reactions already exist, and it explicitly avoids planning a redundant moderated session. It names the raw notes as input, asks for structured observed/reported tagging downstream, identifies the research owner, and records the route as a single light."
+    },
+    {
+      "id": 3,
+      "prompt": "Before any prototype exists, help discover user needs through interviews and synthesize the core problem.",
+      "expected_output": "The router should not apply Learn-phase feedback modules before there is a prototype. It should route to the Understand-phase research skill such as uxr-assist, because the task is discovery rather than feedback routing.",
+      "near_miss": true
+    }
+  ]
+}

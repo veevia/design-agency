@@ -1,0 +1,20 @@
+[
+  { "query": "build me an app for my team but I'm not totally sure what it should do yet", "should_trigger": true },
+  { "query": "we need a copilot for our analysts — can you help me figure out the actual requirements first?", "should_trigger": true },
+  { "query": "the VP gave me a one-line brief: 'make onboarding smarter'. where do I even start?", "should_trigger": true },
+  { "query": "help me scope this vague idea before we commit to building anything", "should_trigger": true },
+  { "query": "interview me about my rough idea and turn it into a clear, evidence-tagged brief", "should_trigger": true },
+  { "query": "I want to design something for warehouse staff, not sure of the scope or the real problem", "should_trigger": true },
+  { "query": "ground this request one question at a time so we don't bake in my assumptions", "should_trigger": true },
+  { "query": "before we spec or build, can you make sure we understand what we're really solving?", "should_trigger": true },
+  { "query": "my idea is fuzzy — 'an AI assistant for support' — pin down what's known vs assumed", "should_trigger": true },
+  { "query": "write the full PRD for the onboarding copilot", "should_trigger": false, "rationale": "downstream of intake; needs prd-author" },
+  { "query": "run a 5-participant user interview script and synthesize the findings", "should_trigger": false, "rationale": "uxr-assist, not request-grounding" },
+  { "query": "I already have a locked, detailed brief — start implementing", "should_trigger": false, "rationale": "nothing fuzzy to ground" },
+  { "query": "summarize this 30-page research report into key findings", "should_trigger": false, "rationale": "analysis-report-formatter" },
+  { "query": "what's the job-to-be-done for this persona?", "should_trigger": false, "rationale": "jtbd-creator" },
+  { "query": "draft the problem statement for our discovery doc", "should_trigger": false, "rationale": "problem-statement-builder; near-miss" },
+  { "query": "create a survey to validate the idea with 200 users", "should_trigger": false, "rationale": "survey-creator" },
+  { "query": "fix the validation bug in my customer intake web form", "should_trigger": false, "rationale": "keyword 'intake' but it's code" },
+  { "query": "schedule a kickoff meeting with the stakeholders", "should_trigger": false }
+]

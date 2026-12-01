@@ -1,0 +1,22 @@
+[
+  { "query": "Draw our agent's human-in-the-loop boundary — which actions auto-run and which a human must commit.", "should_trigger": true },
+  { "query": "Classify every action the agent can take as reversible/auto-run or irreversible/human-commits.", "should_trigger": true },
+  { "query": "Our agent is auto-approving by confidence alone — draw the reversibility line instead.", "should_trigger": true },
+  { "query": "Classify the composed sequence: reversible steps that together can't be undone.", "should_trigger": true },
+  { "query": "Name an owner for every consequential commit the agent makes.", "should_trigger": true },
+  { "query": "The agent can spend, send, and delete — draw the HITL boundary before we ship.", "should_trigger": true },
+  { "query": "Where's the line between what the copilot does on its own and what needs a human?", "should_trigger": true },
+  { "query": "Design the boundary the confidence threshold and critic will be built on.", "should_trigger": true },
+  { "query": "List the agent's irreversible actions and route each to a human gate.", "should_trigger": true },
+  { "query": "Draw the auto-run vs human-commit boundary for our agent's tool calls.", "should_trigger": true },
+  { "query": "Calibrate the confidence threshold for the agent's decisions.", "should_trigger": false, "rationale": "Near-miss: confidence-calibrator is downstream and reads this boundary (shares 'agent','threshold','human')." },
+  { "query": "Build the critic that enforces the boundary by disabling the commit.", "should_trigger": false, "rationale": "Near-miss: grounding-critic-designer enforces the boundary; this draws it (shares 'boundary','commit','human')." },
+  { "query": "Design the human control-surface UI for when the agent pauses for approval.", "should_trigger": false, "rationale": "Near-miss: hitl-interaction-designer owns the interaction surface, not the reversibility classification (shares 'hitl','human')." },
+  { "query": "Our agent is read-only with no consequential actions.", "should_trigger": false, "rationale": "Nothing irreversible to classify — when-NOT-to-use (shares 'agent','action')." },
+  { "query": "Set the geographic boundary for our sales territories.", "should_trigger": false, "rationale": "Literal 'boundary' but territory planning, off-domain." },
+  { "query": "Write the agent's system prompt.", "should_trigger": false, "rationale": "prompt-designer — an agent-build layer." },
+  { "query": "Define the bounding box for the object-detection model.", "should_trigger": false, "rationale": "Literal 'bound/boundary' but ML vision, off-domain." },
+  { "query": "Map the user journey from trigger to goal.", "should_trigger": false, "rationale": "journey-mapping-creator (Understand), off-domain." },
+  { "query": "Build the data-integration layer for the agent.", "should_trigger": false, "rationale": "data-integration-designer — the data plumbing, not the reversibility boundary." },
+  { "query": "Draw an architecture diagram of the whole system.", "should_trigger": false, "rationale": "Near-miss: literal 'draw' but it asks for a rendered figure, not a HITL boundary (shares 'draw')." }
+]

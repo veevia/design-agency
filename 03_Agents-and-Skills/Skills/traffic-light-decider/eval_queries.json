@@ -1,0 +1,20 @@
+[
+  { "query": "should we ship this or not — make the call", "should_trigger": true },
+  { "query": "close this decision with a traffic light and a rollback trigger", "should_trigger": true },
+  { "query": "is this green, yellow, or red? give me the rationale", "should_trigger": true },
+  { "query": "I need a go/no-go with explicit conditions and an expiry", "should_trigger": true },
+  { "query": "we're stuck — force a decision and name the risks", "should_trigger": true },
+  { "query": "make a reversible call and record what would make us revisit it", "should_trigger": true },
+  { "query": "decide on the launch and capture the disagreement by name", "should_trigger": true },
+  { "query": "give me a 🟢/🟡/🔴 on this proposal with a trigger and expiry", "should_trigger": true },
+  { "query": "record this decision so it's defensible later", "should_trigger": true },
+  { "query": "build a traffic-light status indicator component in React", "should_trigger": false, "rationale": "literal traffic light; UI code" },
+  { "query": "what's the current status of the project?", "should_trigger": false, "rationale": "shares 'status'; reporting" },
+  { "query": "set up a CI status check on the PR", "should_trigger": false, "rationale": "shares 'status/check'; ci-cd" },
+  { "query": "build a decision matrix scoring five options", "should_trigger": false, "rationale": "prioritization, not closing one decision" },
+  { "query": "write an ADR documenting why we chose Postgres", "should_trigger": false, "rationale": "documentation-and-adrs; near-miss" },
+  { "query": "prioritize the backlog for next sprint", "should_trigger": false, "rationale": "prioritization-alignment-assist" },
+  { "query": "what color should the primary button be?", "should_trigger": false, "rationale": "design, not decision" },
+  { "query": "summarize the meeting notes", "should_trigger": false },
+  { "query": "estimate the effort for these tickets", "should_trigger": false }
+]

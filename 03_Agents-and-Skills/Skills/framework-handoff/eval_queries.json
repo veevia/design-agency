@@ -1,0 +1,20 @@
+[
+  { "query": "we've finished the design — hand it off to engineering to build", "should_trigger": true },
+  { "query": "compose this hash-frozen design with agent-skills and prove the receiver can start without re-asking", "should_trigger": true },
+  { "query": "stop the design phase and pass the spec to superpowers", "should_trigger": true },
+  { "query": "how do I hand the locked design to my engineering framework without re-deciding it?", "should_trigger": true },
+  { "query": "transition from design to build cleanly — who owns the build router?", "should_trigger": true },
+  { "query": "delegate implementation to the eng agent and step aside", "should_trigger": true },
+  { "query": "freeze the spec, design system, trust architecture, and implementation plan by exact hash, then route one build framework", "should_trigger": true },
+  { "query": "package the design decisions so engineering can pick them up without two routers fighting", "should_trigger": true },
+  { "query": "make the handoff from discovery to delivery", "should_trigger": true },
+  { "query": "hand this support ticket off to the on-call engineer", "should_trigger": false, "rationale": "literal 'hand off'; ops" },
+  { "query": "what's our framework for building personas?", "should_trigger": false, "rationale": "shares 'framework'; not a handoff" },
+  { "query": "explain how the React framework renders components", "should_trigger": false, "rationale": "shares 'framework'; unrelated" },
+  { "query": "just build the feature now", "should_trigger": false, "rationale": "no design to hand off" },
+  { "query": "review the code before we merge", "should_trigger": false, "rationale": "code-review-and-quality" },
+  { "query": "write the PRD", "should_trigger": false, "rationale": "prd-author (upstream)" },
+  { "query": "set up the CI/CD pipeline", "should_trigger": false, "rationale": "ci-cd-and-automation" },
+  { "query": "create the design system", "should_trigger": false },
+  { "query": "ship and launch the release in stages", "should_trigger": false, "rationale": "shipping-and-launch" }
+]

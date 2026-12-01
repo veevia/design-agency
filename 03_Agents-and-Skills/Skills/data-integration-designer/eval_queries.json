@@ -1,0 +1,22 @@
+[
+  { "query": "Wire our agent's data sources — which it reads, the access path and freshness of each.", "should_trigger": true },
+  { "query": "Design the write-back path for the agent and gate every irreversible write to a human.", "should_trigger": true },
+  { "query": "List the agent's reads with their API/table/feed, owner, and how fresh each source is.", "should_trigger": true },
+  { "query": "Our agent reads from the risk database and writes status updates — design the integration with the right gates.", "should_trigger": true },
+  { "query": "Classify every write the agent makes as recoverable or irrecoverable and gate the irreversible ones.", "should_trigger": true },
+  { "query": "Ground the agent's data plumbing in sources that actually exist, not assumed ones.", "should_trigger": true },
+  { "query": "What does the agent do when one of its data sources is stale or unavailable?", "should_trigger": true },
+  { "query": "Design the agent's data-integration layer for the copilot build.", "should_trigger": true },
+  { "query": "Each source the agent touches needs a named access path and freshness — design that read/write spec.", "should_trigger": true },
+  { "query": "Set up how the agent reads and writes its backend data sources safely.", "should_trigger": true },
+  { "query": "First prove the data reality — map whether these sources even exist and are accessible.", "should_trigger": false, "rationale": "Near-miss: data-integration-flow-mapping (Identify) proves reality first; this module assumes it (shares 'data','integration')." },
+  { "query": "Design the MCP transport and tool protocol the agent calls.", "should_trigger": false, "rationale": "Near-miss: mcp-integration-designer owns the transport/protocol, not the data read/write layer (shares 'integration')." },
+  { "query": "Build the formal ontology / domain model for the agent.", "should_trigger": false, "rationale": "ontology-graph-designer — the formal model, not data wiring." },
+  { "query": "Set up OAuth between two backend microservices.", "should_trigger": false, "rationale": "Literal 'integration'/'data' but service auth/infra, not an agent's data layer." },
+  { "query": "Engineer the agent's context retain/retrieve/forget budget.", "should_trigger": false, "rationale": "context-engineer — what the agent holds, not how it reaches data." },
+  { "query": "Migrate our Postgres database to a new schema.", "should_trigger": false, "rationale": "Generic DB migration, not agent data-source integration." },
+  { "query": "Write the agent's system prompt.", "should_trigger": false, "rationale": "prompt-designer — a different agent-build layer." },
+  { "query": "Build a Tableau dashboard from our sales data.", "should_trigger": false, "rationale": "Literal 'data' but BI reporting, off-domain." },
+  { "query": "Calibrate the agent's confidence threshold.", "should_trigger": false, "rationale": "confidence-calibrator — a trust module, not data integration." },
+  { "query": "Wire the agent to its eval harness and log every step.", "should_trigger": false, "rationale": "harness-builder — the runnable scaffold, not the data layer." }
+]

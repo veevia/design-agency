@@ -1,0 +1,21 @@
+{
+  "skill": "context-engineer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We have a routing agent for policy exceptions. It keeps appending raw database payloads and chat history until answers degrade. Design its context strategy under a 12k token budget.",
+      "expected_output": "Output should be a Context Spec with explicit Retain, Retrieve JIT, Forget, Externalize, Budget, Evict-first, and Keys sections. It must keep durable decisions in a scratchpad/store, drop raw dumps after distillation, define typed retrieval keys mapped to real sources, and hand off to harness-builder."
+    },
+    {
+      "id": 2,
+      "prompt": "For an agent that compares product changes across markets, decide what stays in memory versus what is retrieved by market_id and change_id.",
+      "expected_output": "A good artifact names the retained current change and minimal graph neighborhood, then lists just-in-time retrieval by typed keys such as market_id and change_id. It should state what is forgotten, the external state store, a numeric token budget with eviction order, owner approval for the policy, and the harness handoff."
+    },
+    {
+      "id": 3,
+      "prompt": "Create the MCP tool contract for a search_market_records function, with typed inputs and edge cases.",
+      "expected_output": "The skill should not over-apply context engineering to a tool-contract request. It should route to mcp-integration-designer, noting that typed inputs, example calls, and edge cases belong to the MCP contract layer.",
+      "near_miss": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "skill": "mcp-integration-designer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design MCP tool contracts for an exception-review agent that needs search, fetch details, and propose decision tools.",
+      "expected_output": "Output should be an MCP Tools spec where each tool has a clear description, typed inputs/enums, return shape, example call, edge cases, and sibling boundary. It must expose only propose-style action tools for irreversible decisions, validate inputs, include empty/error behavior, and hand off to harness-builder."
+    },
+    {
+      "id": 2,
+      "prompt": "Our agent keeps misusing two similar search tools; tighten contracts and sibling boundaries.",
+      "expected_output": "A good artifact states use-this-versus-that rules for each sibling tool and includes tricky example calls showing the boundary. It should replace free-form strings with enums or validated arguments, define rate-limit and empty-result handling, confirm no ungated destructive tool is exposed, and pass the contracts to the harness owner."
+    },
+    {
+      "id": 3,
+      "prompt": "Confirm which systems the tools should read, who owns them, and freshness requirements.",
+      "expected_output": "The skill should not treat source ownership and freshness as MCP contract work. It should route to data-integration-designer, which owns access paths, source owners, freshness, stale behavior, and write gates.",
+      "near_miss": true
+    }
+  ]
+}

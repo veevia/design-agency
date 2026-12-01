@@ -1,0 +1,22 @@
+[
+  { "query": "sort what we actually know versus what we assume about this bet into quadrants", "should_trigger": true },
+  { "query": "the team's confident about the wrong things — surface our blind spots", "should_trigger": true },
+  { "query": "what's the riskiest thing we don't know, and the cheapest way to learn it?", "should_trigger": true },
+  { "query": "map our certainty: proven facts, open questions, and the unknown-unknowns", "should_trigger": true },
+  { "query": "we have uneven confidence across this bet — target what to learn next", "should_trigger": true },
+  { "query": "force a 'what would surprise us?' pass before we invest any more", "should_trigger": true },
+  { "query": "which gap, if we're wrong about it, most threatens the whole bet?", "should_trigger": true },
+  { "query": "lay out the known-knowns and known-unknowns so we stop guessing where the risk is", "should_trigger": true },
+  { "query": "my lead wants the riskiest assumption named with a light test to retire it", "should_trigger": true },
+  { "query": "separate what we've proven from what we're just assuming, then pick the scariest gap", "should_trigger": true },
+  { "query": "map the compounding flywheel for this bet", "should_trigger": false, "rationale": "near-miss: shares 'bet' but mapping a self-reinforcing loop is flywheel-mapper, not an uncertainty map" },
+  { "query": "we already know the riskiest assumption — plan the validation", "should_trigger": false, "rationale": "near-miss: shares 'riskiest'/'assumption' but with it known you go straight to validation-planner" },
+  { "query": "turn this into a concrete concept we can test", "should_trigger": false, "rationale": "concept-creator" },
+  { "query": "write the falsifiable hypothesis with a named metric", "should_trigger": false, "rationale": "hypothesis-creator" },
+  { "query": "rank which bet we should pursue first", "should_trigger": false, "rationale": "near-miss: shares 'bet' but ranking is pathfinder-prioritizer" },
+  { "query": "fix the 'unknown variable' error in my Python script", "should_trigger": false, "rationale": "near-miss: 'unknown' but this is a code error, not an uncertainty map" },
+  { "query": "map the user journey from trigger to goal", "should_trigger": false, "rationale": "journey-mapping-creator" },
+  { "query": "define the overall strategy for us", "should_trigger": false, "rationale": "near-miss: shares 'strategy' but framing the strategy is strategy-assist" },
+  { "query": "schedule a risk-review meeting with the team", "should_trigger": false, "rationale": "near-miss: 'risk' but this is scheduling/ops" },
+  { "query": "reframe these pains as How-Might-We opportunities", "should_trigger": false, "rationale": "hmw-opportunity-generator" }
+]

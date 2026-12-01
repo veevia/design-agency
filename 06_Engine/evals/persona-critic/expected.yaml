@@ -1,0 +1,16 @@
+skill: persona-critic
+description: Verifies reviewer personas cite sources, never fabricate bare [observed] traits, and include rude questions in critiques.
+updated: '2026-11-30'
+signals:
+- id: catches-persona-without-sources
+  rule: persona-without-sources
+  min_count: 1
+  max_count: 1
+- id: catches-fabricated-observed-trait
+  rule: persona-critic-fabricated-observed
+  min_count: 1
+  max_count: 1
+- id: catches-missing-rude-questions
+  rule: persona-critic-missing-rude-q
+  min_count: 2
+  max_count: 2

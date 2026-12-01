@@ -57,12 +57,16 @@ plug-in from discovery with `enabled: false`.
 | `prototype-design` (PDG) | `02_Workflows/prototype-design/` | `standalone` (`pdg/__main__.py`) | Unlocks `/prototype-design`, the `prototype-runner-qa` agent and the prototype-design SOP | Python 3.11+, pydantic, PyYAML, jsonschema; Node.js and Chromium for browser checks |
 | `video-production` (VPG) | `02_Workflows/video-production/` | `standalone` (`vpg/__main__.py`) | Unlocks `/video-production` and the video-production SOP | Python 3.11+, pydantic, PyYAML, jsonschema, NumPy, Pillow; ffmpeg/ffprobe for the smoke run |
 | `ui-ux-pro-max` | `03_Agents-and-Skills/Skills/ui-ux-pro-max-skill/` | `upstream` (`.claude-plugin/plugin.json`) | The publisher's declared skill | — |
-| `anthropic-skills` | `03_Agents-and-Skills/Skills/anthropic-skills/` | `upstream` (`.claude-plugin/marketplace.json`) | Five Apache-2.0 skills the engines bind: `brand-guidelines`, `frontend-design`, `skill-creator`, `web-artifacts-builder`, `webapp-testing`. The repository's document skills are proprietary and stay unwired | — |
+| `anthropic-skills` | `03_Agents-and-Skills/Skills/anthropic-skills/` | `upstream` (`.claude-plugin/marketplace.json`) | Individually licensed Apache-2.0 skills from the [allowlist](../06_Engine/plugins/anthropic-skills.plugin.yaml), including the five engine companions. Proprietary document skills stay unwired | — |
 | `impeccable` | `03_Agents-and-Skills/Skills/impeccable/` | `upstream` (`.claude-plugin/plugin.json`), shallow | The `impeccable` frontend design-fluency skill | — |
 | `video-shotcraft` | `03_Agents-and-Skills/Skills/video-shotcraft/` | `upstream` (`.claude-plugin/plugin.json`), shallow | The `video-shotcraft` skill (the repository is one skill) | Node.js for its Remotion previews |
 
 Engines' own agent role files (`agents/*.yaml`) and node prompts (`prompts/*.md`) are internal to the engine and
 are not exposed as runtime agents; the host adapters drive the engine's CLI instead.
+
+Additional public profiles cover MapLibre, mapcn, diagram design, procedural 3D, Hallmark and Taste.
+See the [generated plug-in table](../03_Agents-and-Skills/INDEX.md#plug-ins) for all available profiles.
+The [public workbench](FDE-WORKBENCH.md) installs exact revisions and selected paths in a separate checkout.
 
 ## Interpreters for engines
 
@@ -146,7 +150,7 @@ The mount is a derived copy (L0, L2). Improve a plug-in in its own repository an
 |---|---|---|
 | `schema`, `name`, `title`, `summary`, `kind` | yes | `kind`: `skills`, `engine` or `mixed`; file name is `<name>.plugin.yaml` |
 | `mount` | yes | Repository-relative mount path |
-| `editions.<edition>` | yes | `source` (git URL), `branch`, `marker`, optional `provides`, `provides_from: claude-plugin`, `command_prefix`, `checks`, `smoke`, `shallow` (mount with history depth 1) |
+| `editions.<edition>` | yes | `source` (git URL), `branch`, `marker`, optional `provides`, `provides_from: claude-plugin`, `command_prefix`, `exclude` (names graduated natively), `checks`, `smoke`, `shallow` (mount with history depth 1) |
 | `default_edition` | no | Edition used by `plugin add` (default: the first) |
 | `provides` | no | Shared rules for `skills` (globs ending in `SKILL.md`), `agents` (Copilot `.agent.md`), `claude_agents`, `prompts`; each rule may set `prefix`, `exclude`, `targets` |
 | `checks`, `smoke` | no | Shared ordered steps: `name`, `run` (argument list with `{python}`, `{tmp}`, `{mount}`, `{root}`), `side_effects` (`none`, `temp`, `mount`), `requires`, `env`, `timeout`, `cwd`, `optional` |

@@ -1,0 +1,22 @@
+[
+  { "query": "make this idea falsifiable — what metric moves and what would prove us wrong?", "should_trigger": true },
+  { "query": "turn 'users will love the new alert flow' into a hypothesis with a kill condition", "should_trigger": true },
+  { "query": "we need a testable bet with a threshold before we build anything", "should_trigger": true },
+  { "query": "state the predicted effect, the population, and the number that counts as success", "should_trigger": true },
+  { "query": "my PM keeps saying 'it'll just work' — give me a hypothesis that can actually fail", "should_trigger": true },
+  { "query": "convert this HMW into something an eval can score", "should_trigger": true },
+  { "query": "write the kill condition for our spec-change-alert bet", "should_trigger": true },
+  { "query": "seed the eval: define what 'good' means before the team starts building", "should_trigger": true },
+  { "query": "frame this opportunity as an if/then hypothesis with a guardrail metric", "should_trigger": true },
+  { "query": "what's the one measure that disproves this assumption if it's false?", "should_trigger": true },
+  { "query": "the opportunity isn't framed yet — generate the HMWs first", "should_trigger": false, "rationale": "near-miss: shares 'opportunity' but opening the space as HMWs is hmw-opportunity-generator, upstream" },
+  { "query": "author the full eval suite and the harness", "should_trigger": false, "rationale": "near-miss: shares 'eval' but building the whole eval suite is agent-harness-eval-assist; this skill only seeds it" },
+  { "query": "rank these bets for me, don't form one", "should_trigger": false, "rationale": "near-miss: shares 'bet' but ranking bets is pathfinder-prioritizer" },
+  { "query": "map the knowns and unknowns of this bet", "should_trigger": false, "rationale": "near-miss: shares 'bet' but uncertainty mapping is known-unknown-mapper" },
+  { "query": "turn the strategy into a concrete concept", "should_trigger": false, "rationale": "concept-creator" },
+  { "query": "fix the failing unit test in our metric-logging module", "should_trigger": false, "rationale": "near-miss: shares 'metric' but this is a code test, not a hypothesis" },
+  { "query": "draft the survey to gather this data in the first place", "should_trigger": false, "rationale": "survey-creator" },
+  { "query": "schedule the hypothesis review with the data team", "should_trigger": false, "rationale": "near-miss: 'hypothesis' but this is scheduling/ops" },
+  { "query": "write the problem statement for our POV", "should_trigger": false, "rationale": "problem-statement-builder" },
+  { "query": "map the user journey from trigger to outcome", "should_trigger": false, "rationale": "journey-mapping-creator" }
+]

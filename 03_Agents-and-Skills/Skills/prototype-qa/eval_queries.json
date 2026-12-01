@@ -1,0 +1,22 @@
+[
+  { "query": "QA this generated prototype against the concept's success path before user testing", "should_trigger": true },
+  { "query": "Check the prototype's accessibility \u2014 contrast, focus order, keyboard reach, labels", "should_trigger": true },
+  { "query": "Walk the core flow end-to-end and report any blocking defect with an exact repro", "should_trigger": true },
+  { "query": "Triage the prototype's defects with repro steps and a specific fix for each", "should_trigger": true },
+  { "query": "Before we merge the prototype, give me a pass/fail with the failures listed", "should_trigger": true },
+  { "query": "Spot the broken states and dead controls on the path under test", "should_trigger": true },
+  { "query": "Verify the Action Card success path completes without a blocking bug", "should_trigger": true },
+  { "query": "Run an accessibility and core-flow check on the prototype \u2014 specific fixes, not a vibe", "should_trigger": true },
+  { "query": "Is this prototype testable? QA it against the concept and the a11y bar", "should_trigger": true },
+  { "query": "Produce a QA report: success path + accessibility basics + a defect list with fixes", "should_trigger": true },
+  { "query": "The prototype isn't built yet \u2014 generate it from the IA and concept", "should_trigger": false, "rationale": "Near-miss: shares 'prototype'/'concept' but generating it is ui-creative-technologist; QA checks an already-generated prototype." },
+  { "query": "Review this pull request's code diff before we merge", "should_trigger": false, "rationale": "Near-miss: shares 'merge' but reviewing a code change is diff-reviewer; prototype-qa checks the running prototype, not the diff." },
+  { "query": "Harden the prototype for production with full error handling", "should_trigger": false, "rationale": "Near-miss: shares 'prototype' but production hardening is deployment-readiness-assist; QA is a pre-test check, not hardening." },
+  { "query": "Plan the moderated usability tests with five users", "should_trigger": false, "rationale": "Near-miss: shares 'tests' but planning the user test is validation-planner; QA is the internal check before that test." },
+  { "query": "Pick which prototyping module I actually need for this moment", "should_trigger": false, "rationale": "Near-miss: shares 'prototyping' but routing to a module is prototyping-assist; QA is one of the modules it routes to." },
+  { "query": "Sync the design tokens from the Figma library into the prototype", "should_trigger": false, "rationale": "figma-mcp-harness \u2014 syncing tokens, not QA-ing the flow." },
+  { "query": "Write the accessibility statement for the website footer", "should_trigger": false, "rationale": "Near-miss: shares 'accessibility' but writing the a11y statement is content-designer; QA tests the accessibility of the flow, it doesn't write copy." },
+  { "query": "Design the IA so the primary action is reachable", "should_trigger": false, "rationale": "information-architecture-designer \u2014 structure design, not prototype QA." },
+  { "query": "Generate the HTML analysis report from the findings", "should_trigger": false, "rationale": "html-report-generator \u2014 a readout, not a prototype check." },
+  { "query": "Calibrate the agent's confidence bands", "should_trigger": false, "rationale": "confidence-calibrator \u2014 scoring confidence, unrelated to prototype QA." }
+]

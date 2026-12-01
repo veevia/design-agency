@@ -1,0 +1,22 @@
+[
+  { "query": "plan a moderated usability session around our new checkout prototype", "should_trigger": true },
+  { "query": "recruit the right roles for a focus group — people who actually do the task, not a convenience sample", "should_trigger": true },
+  { "query": "write non-leading, task-based prompts for the moderated session next week", "should_trigger": true },
+  { "query": "we want to run a usability test with six participants — help me structure the whole session", "should_trigger": true },
+  { "query": "design the session so the output is decision-grade signal, not just a room of opinions", "should_trigger": true },
+  { "query": "set up note capture so every reaction ties back to a participant and the task moment", "should_trigger": true },
+  { "query": "name the decision this focus group needs to inform, then recruit backward from it", "should_trigger": true },
+  { "query": "plan a moderated session and a note-taking structure before we put the prototype in front of users", "should_trigger": true },
+  { "query": "I need participants to actually do the task on the prototype so I can observe behavior — plan the session", "should_trigger": true },
+  { "query": "structure a 90-minute usability session for the right roles around this onboarding flow", "should_trigger": true },
+  { "query": "the session already ran — just structure the reactions we collected into evidence-tagged themes", "should_trigger": false, "rationale": "shares 'reactions/structure'; structuring already-collected reactions is feedback-collector, not planning the session" },
+  { "query": "I'm not sure whether to run a session or just collect reactions — pick the module for me", "should_trigger": false, "rationale": "shares 'session/reactions'; the routing decision belongs to uxr-feedback-assist" },
+  { "query": "plan the full validation method and success metrics for this experiment", "should_trigger": false, "rationale": "shares 'plan'; a full validation method/plan is validation-planner, not a session plan" },
+  { "query": "we're pre-build — plan discovery interviews to research the problem first", "should_trigger": false, "rationale": "shares 'plan'; pre-build problem research is uxr-assist (Understand), this skill is post-prototype" },
+  { "query": "wire the CI gates so a red build blocks the merge", "should_trigger": false, "rationale": "ci-cd-and-automation" },
+  { "query": "write an ADR for the architecture decision we just made", "should_trigger": false, "rationale": "documentation-and-adrs" },
+  { "query": "instrument the service with RED metrics and traces", "should_trigger": false, "rationale": "observability-and-instrumentation" },
+  { "query": "retire the deprecated reporting API and migrate its consumers", "should_trigger": false, "rationale": "deprecation-and-migration" },
+  { "query": "land the change as an atomic commit on trunk", "should_trigger": false, "rationale": "git-workflow-and-versioning" },
+  { "query": "organize the company offsite group activity for the team", "should_trigger": false, "rationale": "shares the name word 'group'; a social group activity is unrelated to a moderated research session" }
+]

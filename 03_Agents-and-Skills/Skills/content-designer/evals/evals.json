@@ -1,0 +1,21 @@
+{
+  "skill": "content-designer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our product says case, ticket, and request for the same work item, and navigation also needs structure; decide which content module goes first.",
+      "expected_output": "Output should be a Content Route that identifies vocabulary as the first need and selects exactly one module: terminology-taxonomy-designer. It should pass the domain plus user task as the input contract, record one Traffic-Light decision, and sequence information-architecture-designer only after the vocabulary is settled."
+    },
+    {
+      "id": 2,
+      "prompt": "Users cannot find the approve-exception action after the taxonomy is settled; route this content need to the right module.",
+      "expected_output": "A good route classifies the need as structure/navigation and selects only information-architecture-designer. It should pass the controlled vocabulary, user task flow, and primary action, include a \ud83d\udfe2/\ud83d\udfe1/\ud83d\udd34 route decision, and name the downstream handoff to the UI builder."
+    },
+    {
+      "id": 3,
+      "prompt": "Write the agent prompt that classifies requests using an already fixed vocabulary.",
+      "expected_output": "The router should not design a taxonomy or IA when the vocabulary is already fixed. It should route prompt authoring to prompt-designer, state that content-designer is out of scope, and avoid loading both content modules.",
+      "near_miss": true
+    }
+  ]
+}

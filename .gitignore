@@ -29,6 +29,8 @@ Archive/_inbox/
 **/build/
 **/.next/
 **/.turbo/
+**/storybook-static/
+**/test-results/
 **/__pycache__/
 **/.venv*/
 **/*.pyc

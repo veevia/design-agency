@@ -1,6 +1,6 @@
 # 01_understand/
 
-**TL;DR:** Phase 1 — the problem space: who has the problem, what job they're trying to get done, and where today's journey fails, all backed by tagged evidence.
+**TL;DR:** Phase 1 maps the problem space — who hurts, what job they need done, and where journeys fail — backed by tagged evidence.
 
 **Workflow:** [W1 — Understand](../../../02_Workflows/workflows/W1-understand.md) (`02_Workflows/workflows/W1-understand.md`)
 

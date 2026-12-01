@@ -1,0 +1,21 @@
+{
+  "skill": "observability-and-instrumentation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "A new recommendation endpoint is shipping soon and we need logs, metrics, traces, and alerts before launch. Include agent decision auditability.",
+      "expected_output": "A good artifact is an Instrumentation plan with JSON logs carrying correlation IDs, RED metrics for every critical path, OpenTelemetry spans across service hops, and symptom alerts with thresholds and runbooks. For the agent path, it logs decision, confidence, provenance, and human override, names the on-call owner, and hands live signals to shipping-and-launch."
+    },
+    {
+      "id": 2,
+      "prompt": "After an incident we could not tell why the agent recommended a risky action. Design the production audit trail and alerting changes.",
+      "expected_output": "A good artifact instruments the signal-to-inform-to-risk flow with traces, structured decision events, confidence scores, override rationale, and RED metrics per step. It replaces noisy internal alerts with user-facing symptom thresholds, requires a linked runbook for each alert, and states verification queries or dashboards."
+    },
+    {
+      "id": 3,
+      "prompt": "Our CI job is slow and flaky, and integration tests run before unit tests. Reorder the automated checks and keep gates blocking.",
+      "expected_output": "The skill should not treat CI stage design as runtime observability. It should route to ci-cd-and-automation, which owns cheap-checks-first ordering, gate quarantine, and merge-blocking verdicts.",
+      "near_miss": true
+    }
+  ]
+}

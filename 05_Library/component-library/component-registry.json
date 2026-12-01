@@ -1,0 +1,1409 @@
+{
+  "version": 2,
+  "authorityResolver": "03_Agents-and-Skills/Skills/design-system-as-infrastructure/scripts/resolve_design_authority.py",
+  "systems": [
+    {
+      "id": "foundation",
+      "title": "Foundations",
+      "kind": "reference",
+      "storyPrefix": "Foundations",
+      "designProfile": "shared-core",
+      "colorMode": "light",
+      "colorModes": [
+        "light",
+        "dark"
+      ]
+    },
+    {
+      "id": "shared-core",
+      "title": "Shared Core",
+      "kind": "brand-neutral",
+      "storyPrefix": "Shared Core",
+      "designProfile": "shared-core",
+      "colorMode": "light",
+      "colorModes": [
+        "light",
+        "dark"
+      ]
+    },
+    {
+      "id": "field-ops",
+      "title": "Field Ops",
+      "kind": "product-design-system",
+      "storyPrefix": "Design Systems/Field Ops",
+      "designProfile": "field-ops",
+      "colorMode": "light",
+      "colorModes": [
+        "light"
+      ],
+      "designAuthority": "../../01_Project-Hubs/synthetic-field-ops/03_build/DESIGN.md",
+      "brandTerms": [
+        "Field Ops"
+      ]
+    }
+  ],
+  "categories": [
+    "foundation",
+    "layout",
+    "feedback",
+    "status",
+    "filters",
+    "data-display",
+    "navigation",
+    "agent",
+    "dialog",
+    "case-pattern",
+    "content-pattern",
+    "data-access-pattern",
+    "operational-pattern",
+    "overlay-pattern",
+    "people-pattern",
+    "review-pattern",
+    "workflow-pattern",
+    "form",
+    "evidence",
+    "metrics",
+    "analysis",
+    "chart",
+    "connection",
+    "risk",
+    "risk-pattern",
+    "lineage"
+  ],
+  "maturity": [
+    "experimental",
+    "validated",
+    "stable",
+    "deprecated"
+  ],
+  "components": [
+    {
+      "id": "workspace-provider",
+      "name": "WorkspaceProvider",
+      "maturity": "stable",
+      "category": "foundation",
+      "source": "src/foundations/WorkspaceProvider.tsx",
+      "story": "src/catalog/shared-core/ProviderAndTheme.stories.tsx",
+      "export": "WorkspaceProvider",
+      "uses": [
+        "fluent-theme",
+        "master-present",
+        "system-light-dark",
+        "storybook-color-mode"
+      ],
+      "adoptedBy": [],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "Core contracts",
+      "purpose": "Wraps screens in FluentProvider with the active brand profile, color mode and style hooks.",
+      "fluentBase": "Fluent FluentProvider + customStyleHooks",
+      "stableDecision": "Shared Core baseline \u2014 white-label agency foundation"
+    },
+    {
+      "id": "state-notice",
+      "name": "StateNotice",
+      "maturity": "stable",
+      "category": "feedback",
+      "source": "src/components/feedback/StateNotice.tsx",
+      "story": "src/components/feedback/StateNotice.stories.tsx",
+      "export": "StateNotice",
+      "uses": [
+        "success",
+        "warning",
+        "error",
+        "informational"
+      ],
+      "adoptedBy": [],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "Notifications and status",
+      "purpose": "Inline banner for informational, warning, positive or error messages with an optional action.",
+      "fluentBase": "Fluent MessageBar and MessageBarBody",
+      "stableDecision": "Shared Core baseline \u2014 white-label agency foundation"
+    },
+    {
+      "id": "html-prototype-frame",
+      "name": "HtmlPrototypeFrame",
+      "maturity": "experimental",
+      "category": "layout",
+      "source": "src/components/layout/HtmlPrototypeFrame.tsx",
+      "story": "src/components/layout/HtmlPrototypeFrame.stories.tsx",
+      "export": "HtmlPrototypeFrame",
+      "uses": [
+        "html-only-prototype",
+        "prototype-catalog"
+      ],
+      "systemId": "shared-core",
+      "uiCategory": "Cards and containers",
+      "purpose": "Sandboxed iframe container for previewing standalone HTML prototypes inside Storybook.",
+      "fluentBase": "Fluent Card and sandboxed iframe",
+      "adoptedBy": [],
+      "observedConsumers": []
+    },
+    {
+      "id": "status-badge",
+      "name": "StatusBadge",
+      "maturity": "stable",
+      "category": "status",
+      "source": "src/components/status/StatusBadge.tsx",
+      "story": "src/components/status/StatusBadge.stories.tsx",
+      "export": "StatusBadge",
+      "uses": [
+        "semantic-status",
+        "live-state",
+        "ai-state",
+        "human-state"
+      ],
+      "adoptedBy": [],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "Notifications and status",
+      "purpose": "22 px semantic status pill for Clear, Needs review, Needs action, Neutral and AI states.",
+      "fluentBase": "Fluent Badge + ClientSystem tint pill hook",
+      "stableDecision": "Shared Core baseline \u2014 white-label agency foundation"
+    },
+    {
+      "maturity": "experimental",
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "id": "evidence-tag",
+      "name": "EvidenceTag",
+      "category": "status",
+      "source": "src/components/status/EvidenceTag.tsx",
+      "story": "src/components/status/EvidenceTag.stories.tsx",
+      "export": "EvidenceTag",
+      "uses": [
+        "observed",
+        "reported",
+        "assumed",
+        "simulated-data",
+        "ai-draft"
+      ],
+      "uiCategory": "Notifications and status",
+      "purpose": "Tags a claim with its workspace evidence grade: Observed, Reported, Assumed, Simulated or AI draft.",
+      "fluentBase": "Fluent Badge + statusVocabulary",
+      "adoptedBy": []
+    },
+    {
+      "id": "empty-state",
+      "name": "EmptyState",
+      "maturity": "stable",
+      "category": "feedback",
+      "source": "src/components/feedback/EmptyState.tsx",
+      "story": "src/components/feedback/EmptyState.stories.tsx",
+      "export": "EmptyState",
+      "uses": [
+        "no-results",
+        "first-run",
+        "empty-filter"
+      ],
+      "adoptedBy": [],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "Notifications and status",
+      "purpose": "Explains why a view or filter has no items and provides the next useful action.",
+      "fluentBase": "Fluent Card, Title3 and Button",
+      "stableDecision": "Shared Core baseline \u2014 white-label agency foundation"
+    },
+    {
+      "id": "data-state-view",
+      "name": "DataStateView",
+      "maturity": "experimental",
+      "category": "feedback",
+      "source": "src/components/feedback/DataStateView.tsx",
+      "story": "src/components/feedback/DataStateView.stories.tsx",
+      "export": "DataStateView",
+      "uses": [
+        "loading-skeleton",
+        "error-retry",
+        "empty-next-action",
+        "aria-busy"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "Notifications and status",
+      "purpose": "Standardizes loading, error (with Try again) and empty states around any data table or chart.",
+      "fluentBase": "Fluent Spinner, MessageBar and Button",
+      "adoptedBy": []
+    },
+    {
+      "maturity": "experimental",
+      "systemId": "shared-core",
+      "id": "action-toaster",
+      "name": "ActionToaster",
+      "category": "feedback",
+      "source": "src/components/feedback/ActionToaster.tsx",
+      "story": "src/components/feedback/ActionToaster.stories.tsx",
+      "export": "ActionToaster",
+      "uses": [
+        "toast",
+        "undo",
+        "retry",
+        "live-region"
+      ],
+      "observedConsumers": [],
+      "uiCategory": "Notifications and status",
+      "purpose": "Transient toast notification reporting a finished action with an Undo or Try again button.",
+      "fluentBase": "Fluent Toaster and Toast",
+      "adoptedBy": []
+    },
+    {
+      "id": "page-header",
+      "name": "PageHeader",
+      "maturity": "stable",
+      "category": "layout",
+      "source": "src/components/layout/PageHeader.tsx",
+      "story": "src/components/layout/PageHeader.stories.tsx",
+      "export": "PageHeader",
+      "uses": [
+        "workspace-header",
+        "page-actions",
+        "secondary-controls"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "Titles and headers",
+      "purpose": "Standard screen top header with breadcrumb/eyebrow, H1 title, subtitle and primary/secondary actions.",
+      "fluentBase": "Fluent Title1/Title2, Breadcrumb and Button",
+      "adoptedBy": [],
+      "stableDecision": "Shared Core baseline \u2014 white-label agency foundation"
+    },
+    {
+      "id": "filter-chip-group",
+      "name": "FilterChipGroup",
+      "maturity": "stable",
+      "category": "filters",
+      "source": "src/components/filters/FilterChipGroup.tsx",
+      "story": "src/components/filters/FilterChipGroup.stories.tsx",
+      "export": "FilterChipGroup",
+      "uses": [
+        "single-select-filter",
+        "multi-select-filter",
+        "removable-filter"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "Buttons and actions",
+      "purpose": "Single-select, multi-select or removable pill chips for filtering tables and feeds.",
+      "fluentBase": "Fluent TagGroup and InteractionTag",
+      "adoptedBy": [],
+      "stableDecision": "Shared Core baseline \u2014 white-label agency foundation"
+    },
+    {
+      "maturity": "experimental",
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "id": "segmented-control",
+      "name": "SegmentedControl",
+      "category": "filters",
+      "source": "src/components/filters/SegmentedControl.tsx",
+      "story": "src/components/filters/SegmentedControl.stories.tsx",
+      "export": "SegmentedControl",
+      "uses": [
+        "radiogroup",
+        "roving-focus",
+        "segment-group-recipe"
+      ],
+      "uiCategory": "Buttons and actions",
+      "purpose": "Mutually exclusive 2-to-4 option view or period switch (e.g., Day / Month, Table / Cards).",
+      "fluentBase": "Fluent radiogroup pattern + profile segment recipe",
+      "adoptedBy": []
+    },
+    {
+      "maturity": "experimental",
+      "systemId": "shared-core",
+      "id": "what-if-planner",
+      "name": "WhatIfPlanner",
+      "category": "filters",
+      "source": "src/components/filters/WhatIfPlanner.tsx",
+      "story": "src/components/filters/WhatIfPlanner.stories.tsx",
+      "export": "WhatIfPlanner",
+      "uses": [
+        "scenario",
+        "numeric-fields",
+        "validation",
+        "preview",
+        "reset"
+      ],
+      "observedConsumers": [],
+      "uiCategory": "Buttons and actions",
+      "purpose": "Interactive parameter bar for testing numeric scenario changes with live preview and reset.",
+      "fluentBase": "Fluent Input, SpinButton and Button",
+      "adoptedBy": []
+    },
+    {
+      "id": "metric-card",
+      "name": "MetricCard",
+      "maturity": "stable",
+      "category": "data-display",
+      "source": "src/components/data-display/MetricCard.tsx",
+      "story": "src/components/data-display/MetricCard.stories.tsx",
+      "export": "MetricCard",
+      "uses": [
+        "kpi",
+        "trend",
+        "delta",
+        "unit",
+        "note",
+        "open-records"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "dataView": true,
+      "states": {
+        "loading": "Loading",
+        "error": "ErrorState",
+        "empty": "Empty"
+      },
+      "uiCategory": "Cards and containers",
+      "purpose": "Brand-neutral KPI card displaying a headline figure, unit, delta badge, sparkline slot and drill-down action.",
+      "fluentBase": "Fluent Card, Badge and Title2",
+      "adoptedBy": [],
+      "stableDecision": "Shared Core baseline \u2014 white-label agency foundation"
+    },
+    {
+      "id": "source-card",
+      "name": "SourceCard",
+      "maturity": "stable",
+      "category": "data-display",
+      "source": "src/components/data-display/SourceCard.tsx",
+      "story": "src/components/data-display/SourceCard.stories.tsx",
+      "export": "SourceCard",
+      "uses": [
+        "evidence-source",
+        "reference-list",
+        "selected-source"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "dataView": true,
+      "states": {
+        "loading": "Loading",
+        "error": "ErrorState",
+        "empty": "Empty"
+      },
+      "uiCategory": "Cards and containers",
+      "purpose": "Selectable reference card summarizing an evidence document or data source with freshness metadata.",
+      "fluentBase": "Fluent Card and Badge",
+      "adoptedBy": [],
+      "stableDecision": "Shared Core baseline \u2014 white-label agency foundation"
+    },
+    {
+      "id": "confirmation-dialog",
+      "name": "ConfirmationDialog",
+      "maturity": "stable",
+      "category": "dialog",
+      "source": "src/components/dialogs/ConfirmationDialog.tsx",
+      "story": "src/components/dialogs/ConfirmationDialog.stories.tsx",
+      "export": "ConfirmationDialog",
+      "uses": [
+        "confirmation",
+        "destructive-confirmation",
+        "busy-state",
+        "form-dialog-sizes"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "Cards and containers",
+      "purpose": "Modal confirmation dialog that echoes the action verb and states whether the change can be undone.",
+      "fluentBase": "Fluent Dialog, DialogSurface and Button",
+      "adoptedBy": [],
+      "stableDecision": "Shared Core baseline \u2014 white-label agency foundation"
+    },
+    {
+      "id": "human-review-gate",
+      "name": "HumanReviewGate",
+      "maturity": "experimental",
+      "category": "review-pattern",
+      "source": "src/patterns/review/HumanReviewGate.tsx",
+      "story": "src/patterns/review/HumanReviewGate.stories.tsx",
+      "export": "HumanReviewGate",
+      "uses": [
+        "pending-review",
+        "approval",
+        "changes-requested",
+        "blocked"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "dataView": true,
+      "states": {
+        "loading": "Loading",
+        "error": "ErrorState",
+        "empty": "Empty"
+      },
+      "uiCategory": "Workflow patterns",
+      "purpose": "End-to-end human approval banner and form gating irreversible or low-confidence AI actions.",
+      "fluentBase": "Fluent Card, RadioGroup, Textarea and Button",
+      "adoptedBy": []
+    },
+    {
+      "id": "agent-id-chip",
+      "name": "AgentIdChip",
+      "maturity": "stable",
+      "category": "agent",
+      "source": "src/components/agent/AgentIdentity.tsx",
+      "story": "src/components/agent/AgentIdentity.stories.tsx",
+      "export": "AgentIdChip",
+      "uses": [
+        "agent-lineage",
+        "provenance"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "AI and provenance",
+      "purpose": "Two-letter monogram chip identifying which specialized AI agent produced an output.",
+      "fluentBase": "Fluent Tag/Avatar + monospace id",
+      "adoptedBy": [],
+      "stableDecision": "Shared Core baseline \u2014 white-label agency foundation"
+    },
+    {
+      "id": "assistant-header",
+      "name": "AssistantHeader",
+      "formerNames": [
+        "CopilotHeader"
+      ],
+      "maturity": "experimental",
+      "category": "agent",
+      "source": "src/components/agent/AgentIdentity.tsx",
+      "story": "src/components/agent/AgentIdentity.stories.tsx",
+      "export": "AssistantHeader",
+      "uses": [
+        "agent-response-header",
+        "sensitivity"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "AI and provenance",
+      "purpose": "Top bar of an assistant rail showing assistant identity, sensitivity level and close/reset actions.",
+      "fluentBase": "Fluent Button, Badge and Title3",
+      "adoptedBy": []
+    },
+    {
+      "id": "agent-thinking-indicator",
+      "name": "AgentThinkingIndicator",
+      "maturity": "experimental",
+      "category": "agent",
+      "source": "src/components/agent/AgentIdentity.tsx",
+      "story": "src/components/agent/AgentIdentity.stories.tsx",
+      "export": "AgentThinkingIndicator",
+      "uses": [
+        "generation",
+        "loading"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "AI and provenance",
+      "purpose": "Accessible live-region status showing which step an agent is actively running.",
+      "fluentBase": "Fluent Spinner + aria-live",
+      "adoptedBy": []
+    },
+    {
+      "id": "sensitivity-indicator",
+      "name": "SensitivityIndicator",
+      "maturity": "experimental",
+      "category": "agent",
+      "source": "src/components/agent/AgentIdentity.tsx",
+      "story": "src/components/agent/AgentIdentity.stories.tsx",
+      "export": "SensitivityIndicator",
+      "uses": [
+        "sensitive-data",
+        "response-provenance"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "AI and provenance",
+      "purpose": "Badge indicating the data sensitivity tier governing the current assistant thread.",
+      "fluentBase": "Fluent Badge + Tooltip",
+      "adoptedBy": []
+    },
+    {
+      "id": "agent-product-mark",
+      "name": "AgentProductMark",
+      "maturity": "experimental",
+      "category": "agent",
+      "source": "src/components/agent/AgentIdentity.tsx",
+      "story": "src/components/agent/AgentIdentity.stories.tsx",
+      "export": "AgentProductMark",
+      "uses": [
+        "product-mark",
+        "brand-slot"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "AI and provenance",
+      "purpose": "Brandable mark slot pairing the product identity with assistant surfaces.",
+      "fluentBase": "Fluent icon slot",
+      "adoptedBy": []
+    },
+    {
+      "id": "assistant-composer",
+      "name": "AssistantComposer",
+      "formerNames": [
+        "CopilotComposer"
+      ],
+      "maturity": "experimental",
+      "category": "agent",
+      "source": "src/components/agent/AssistantComposer.tsx",
+      "story": "src/components/agent/AssistantComposer.stories.tsx",
+      "export": "AssistantComposer",
+      "uses": [
+        "prompt-entry",
+        "agent-tools",
+        "compact-rail"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "Inputs and forms",
+      "purpose": "Multi-line prompt input with tool attachments, send button and keyboard submit for an AI assistant.",
+      "fluentBase": "Fluent Textarea, Button and Toolbar",
+      "adoptedBy": []
+    },
+    {
+      "id": "assistant-actions",
+      "name": "AssistantActions",
+      "formerNames": [
+        "CopilotActions"
+      ],
+      "maturity": "experimental",
+      "category": "agent",
+      "source": "src/components/agent/AgentResponse.tsx",
+      "story": "src/components/agent/AgentResponse.stories.tsx",
+      "export": "AssistantActions",
+      "uses": [
+        "copy",
+        "share",
+        "feedback"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "AI and provenance",
+      "purpose": "Action row under an assistant message for Copy, Share and usefulness feedback.",
+      "fluentBase": "Fluent Button and Tooltip",
+      "adoptedBy": []
+    },
+    {
+      "id": "assistant-user-bubble",
+      "name": "AssistantUserBubble",
+      "formerNames": [
+        "CopilotUserBubble"
+      ],
+      "maturity": "experimental",
+      "category": "agent",
+      "source": "src/components/agent/AgentResponse.tsx",
+      "story": "src/components/agent/AgentResponse.stories.tsx",
+      "export": "AssistantUserBubble",
+      "uses": [
+        "user-message",
+        "chat-thread"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "AI and provenance",
+      "purpose": "Chat bubble formatting a person's prompt inside an assistant conversation.",
+      "fluentBase": "Fluent surface tokens",
+      "adoptedBy": []
+    },
+    {
+      "id": "suggestion-list",
+      "name": "SuggestionList",
+      "maturity": "experimental",
+      "category": "agent",
+      "source": "src/components/agent/AgentResponse.tsx",
+      "story": "src/components/agent/AgentResponse.stories.tsx",
+      "export": "SuggestionList",
+      "uses": [
+        "follow-up",
+        "prompt-seeding"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "dataView": true,
+      "states": {
+        "loading": "SuggestionListLoading",
+        "error": "SuggestionListError",
+        "empty": "SuggestionListEmpty"
+      },
+      "uiCategory": "AI and provenance",
+      "purpose": "Clickable starter or follow-up prompt chips that seed the assistant composer.",
+      "fluentBase": "Fluent Button / InteractionTag",
+      "adoptedBy": []
+    },
+    {
+      "id": "agent-response-chain",
+      "name": "AgentResponseChain",
+      "maturity": "stable",
+      "category": "agent",
+      "source": "src/components/agent/AgentResponse.tsx",
+      "story": "src/components/agent/AgentResponse.stories.tsx",
+      "export": "AgentResponseChain",
+      "uses": [
+        "agent-trace",
+        "human-response-chain"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "dataView": true,
+      "states": {
+        "loading": "AgentResponseChainLoading",
+        "error": "AgentResponseChainError",
+        "empty": "AgentResponseChainEmpty"
+      },
+      "uiCategory": "AI and provenance",
+      "purpose": "Expandable reasoning and tool-call trace leading to an assistant's response.",
+      "fluentBase": "Fluent Accordion + EvidenceTag",
+      "adoptedBy": [],
+      "stableDecision": "Shared Core baseline \u2014 white-label agency foundation"
+    },
+    {
+      "id": "assistant-rail",
+      "name": "AssistantRail",
+      "formerNames": [
+        "CopilotRail"
+      ],
+      "maturity": "experimental",
+      "category": "agent",
+      "source": "src/components/agent/AssistantRail.tsx",
+      "story": "src/components/agent/AssistantRail.stories.tsx",
+      "export": "AssistantRail",
+      "uses": [
+        "agent-thread",
+        "dock",
+        "overlay-rail"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "dataView": true,
+      "states": {
+        "loading": "Loading",
+        "error": "ErrorState",
+        "empty": "Empty"
+      },
+      "uiCategory": "AI and provenance",
+      "purpose": "Collapsible right-hand conversational assistant panel with thread history, citations and composer.",
+      "fluentBase": "Fluent Drawer/aside + AssistantComposer",
+      "adoptedBy": []
+    },
+    {
+      "id": "feedback-trio",
+      "name": "FeedbackTrio",
+      "maturity": "stable",
+      "category": "feedback",
+      "source": "src/components/feedback/TrustControls.tsx",
+      "story": "src/components/feedback/TrustControls.stories.tsx",
+      "export": "FeedbackTrio",
+      "uses": [
+        "usefulness",
+        "inline-feedback"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "Notifications and status",
+      "purpose": "Inline Agree / Disagree / Flag action bar for rating an AI output.",
+      "fluentBase": "Fluent ToggleButton and Button",
+      "adoptedBy": [],
+      "stableDecision": "Shared Core baseline \u2014 white-label agency foundation"
+    },
+    {
+      "id": "confirm-override-flag",
+      "name": "ConfirmOverrideFlag",
+      "maturity": "stable",
+      "category": "feedback",
+      "source": "src/components/feedback/TrustControls.tsx",
+      "story": "src/components/feedback/TrustControls.stories.tsx",
+      "export": "ConfirmOverrideFlag",
+      "uses": [
+        "confirm",
+        "override",
+        "flag"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "Notifications and status",
+      "purpose": "Human-in-the-loop control bar to Accept, Override with reason or Flag an AI recommendation.",
+      "fluentBase": "Fluent Button and Menu",
+      "adoptedBy": [],
+      "stableDecision": "Shared Core baseline \u2014 white-label agency foundation"
+    },
+    {
+      "id": "why-explain",
+      "name": "WhyExplain",
+      "maturity": "stable",
+      "category": "feedback",
+      "source": "src/components/feedback/TrustControls.tsx",
+      "story": "src/components/feedback/TrustControls.stories.tsx",
+      "export": "WhyExplain",
+      "uses": [
+        "provenance",
+        "score-explanation",
+        "citations"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "dataView": true,
+      "states": {
+        "loading": "WhyExplainLoading",
+        "error": "WhyExplainError",
+        "empty": "WhyExplainEmpty"
+      },
+      "uiCategory": "Notifications and status",
+      "purpose": "Expandable provenance disclosure explaining why a score or recommendation was produced, with citations.",
+      "fluentBase": "Fluent Accordion/Popover + EvidenceTag",
+      "adoptedBy": [],
+      "stableDecision": "Shared Core baseline \u2014 white-label agency foundation"
+    },
+    {
+      "id": "responsive-table",
+      "name": "ResponsiveTable",
+      "maturity": "experimental",
+      "category": "data-display",
+      "source": "src/components/data-display/ResponsiveTable.tsx",
+      "story": "src/components/data-display/ResponsiveTable.stories.tsx",
+      "export": "ResponsiveTable",
+      "uses": [
+        "dense-table",
+        "scroll-region",
+        "sticky-header",
+        "sortable-columns",
+        "row-selection",
+        "card-layout",
+        "density"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "dataView": true,
+      "states": {
+        "loading": "Loading",
+        "error": "ErrorState",
+        "empty": "Empty"
+      },
+      "uiCategory": "Tables and lists",
+      "purpose": "Brand-neutral data table with sortable columns, row selection, sticky headers and optional mobile card layout.",
+      "fluentBase": "Fluent Table, DataGrid semantics and Checkbox",
+      "adoptedBy": []
+    },
+    {
+      "id": "source-icon-stack",
+      "name": "SourceIconStack",
+      "maturity": "experimental",
+      "category": "data-display",
+      "source": "src/components/data-display/SourceIconStack.tsx",
+      "story": "src/components/data-display/SourceIconStack.stories.tsx",
+      "export": "SourceIconStack",
+      "uses": [
+        "connected-sources",
+        "product-icons"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "dataView": true,
+      "states": {
+        "loading": "Loading",
+        "error": "ErrorState",
+        "empty": "Empty"
+      },
+      "uiCategory": "Tables and lists",
+      "purpose": "Overlapping stack of connected source icons with overflow count and tooltip.",
+      "fluentBase": "Fluent AvatarGroup/Tooltip + System Icons",
+      "adoptedBy": []
+    },
+    {
+      "id": "workspace-shell",
+      "name": "WorkspaceShell",
+      "maturity": "experimental",
+      "category": "layout",
+      "source": "src/components/layout/WorkspaceShell.tsx",
+      "story": "src/components/layout/WorkspaceShell.stories.tsx",
+      "export": "WorkspaceShell",
+      "uses": [
+        "app-shell",
+        "topbar",
+        "rail",
+        "responsive-layout"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "Navigation",
+      "purpose": "Responsive application frame with a top bar, persistent desktop rail and off-canvas mobile drawer.",
+      "fluentBase": "Fluent Button, Drawer-style focus trap and landmarks",
+      "adoptedBy": []
+    },
+    {
+      "id": "page-hero",
+      "name": "PageHero",
+      "maturity": "stable",
+      "category": "layout",
+      "source": "src/components/layout/PageHero.tsx",
+      "story": "src/components/layout/WorkspaceShell.stories.tsx",
+      "export": "PageHero",
+      "uses": [
+        "eyebrow",
+        "title",
+        "status"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "Titles and headers",
+      "purpose": "Prominent overview header with scope eyebrow, H1 title, status pill and lead description.",
+      "fluentBase": "Fluent Title1, Body1 and StatusBadge",
+      "adoptedBy": [],
+      "stableDecision": "Shared Core baseline \u2014 white-label agency foundation"
+    },
+    {
+      "id": "navigation-rail",
+      "name": "NavigationRail",
+      "maturity": "experimental",
+      "category": "navigation",
+      "source": "src/components/navigation/NavigationRail.tsx",
+      "story": "src/components/navigation/NavigationRail.stories.tsx",
+      "export": "NavigationRail",
+      "uses": [
+        "primary-nav",
+        "nested-nav",
+        "counts",
+        "nested-items",
+        "disabled-items"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "Navigation",
+      "purpose": "Vertical sidebar navigation supporting grouped sections, item counts, nested items and disabled destinations.",
+      "fluentBase": "Fluent Button, Badge and semantic nav list",
+      "adoptedBy": []
+    },
+    {
+      "id": "horizontal-scroller",
+      "name": "HorizontalScroller",
+      "maturity": "experimental",
+      "category": "navigation",
+      "source": "src/components/navigation/HorizontalScroller.tsx",
+      "story": "src/components/navigation/HorizontalScroller.stories.tsx",
+      "export": "HorizontalScroller",
+      "uses": [
+        "persona-row",
+        "journey-track",
+        "hitl-matrix"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "Navigation",
+      "purpose": "Overflow strip with accessible scroll affordances for wide card rows or stage tracks.",
+      "fluentBase": "Fluent Button and scrollable region",
+      "adoptedBy": []
+    },
+    {
+      "id": "case-stepper",
+      "name": "CaseStepper",
+      "maturity": "experimental",
+      "category": "workflow-pattern",
+      "source": "src/patterns/workflow/CaseStepper.tsx",
+      "story": "src/patterns/workflow/CaseStepper.stories.tsx",
+      "export": "CaseStepper",
+      "uses": [
+        "case-workflow",
+        "phase",
+        "follow-through",
+        "compact-horizontal-review"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "dataView": true,
+      "states": {
+        "loading": "Loading",
+        "error": "ErrorState",
+        "empty": "Empty"
+      },
+      "uiCategory": "Workflow patterns",
+      "purpose": "Brand-neutral vertical or horizontal multi-step workflow container for case resolution.",
+      "fluentBase": "Semantic step list + Card",
+      "adoptedBy": []
+    },
+    {
+      "id": "review-decision-form",
+      "name": "ReviewDecisionForm",
+      "maturity": "experimental",
+      "category": "review-pattern",
+      "source": "src/patterns/review/ReviewDecisionForm.tsx",
+      "story": "src/patterns/review/ReviewDecisionForm.stories.tsx",
+      "export": "ReviewDecisionForm",
+      "uses": [
+        "release-hold-reject",
+        "rationale",
+        "human-commit"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "Workflow patterns",
+      "purpose": "Form for recording Approve, Request changes, Hold or Reject with a required human rationale.",
+      "fluentBase": "Fluent Field, RadioGroup, Textarea and Button",
+      "adoptedBy": []
+    },
+    {
+      "id": "hub-switcher",
+      "name": "HubSwitcher",
+      "maturity": "experimental",
+      "category": "navigation",
+      "source": "src/components/navigation/HubSwitcher.tsx",
+      "story": "src/components/navigation/HubSwitcher.stories.tsx",
+      "export": "HubSwitcher",
+      "uses": [
+        "hub-switch",
+        "workspace-switch",
+        "last-used",
+        "context-switcher"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "Navigation",
+      "purpose": "Preset ContextSwitcher for jumping between product hubs while remembering recent context.",
+      "fluentBase": "Fluent Menu and MenuButton",
+      "adoptedBy": []
+    },
+    {
+      "maturity": "experimental",
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "id": "context-switcher",
+      "name": "ContextSwitcher",
+      "category": "navigation",
+      "source": "src/components/navigation/ContextSwitcher.tsx",
+      "story": "src/components/navigation/ContextSwitcher.stories.tsx",
+      "export": "ContextSwitcher",
+      "uses": [
+        "menu",
+        "current-context",
+        "icon-or-avatar-media",
+        "disabled-option"
+      ],
+      "uiCategory": "Navigation",
+      "purpose": "Dropdown menu button for switching active workspace, plant, hub or role context.",
+      "fluentBase": "Fluent Menu, MenuButton and Avatar",
+      "adoptedBy": []
+    },
+    {
+      "maturity": "experimental",
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "id": "count-tabs",
+      "name": "CountTabs",
+      "category": "navigation",
+      "source": "src/components/navigation/CountTabs.tsx",
+      "story": "src/components/navigation/CountTabs.stories.tsx",
+      "export": "CountTabs",
+      "uses": [
+        "tab-list",
+        "item-counts",
+        "overflow-scroll"
+      ],
+      "uiCategory": "Navigation",
+      "purpose": "Horizontal tab strip with item-count pills that scrolls cleanly on narrow screens.",
+      "fluentBase": "Fluent TabList, Tab and Badge",
+      "adoptedBy": []
+    },
+    {
+      "maturity": "experimental",
+      "systemId": "shared-core",
+      "id": "global-search",
+      "name": "GlobalSearch",
+      "category": "navigation",
+      "source": "src/components/navigation/GlobalSearch.tsx",
+      "story": "src/components/navigation/GlobalSearch.stories.tsx",
+      "export": "GlobalSearch",
+      "uses": [
+        "combobox",
+        "grouped-results",
+        "keyboard-shortcut",
+        "no-results"
+      ],
+      "observedConsumers": [],
+      "uiCategory": "Navigation",
+      "purpose": "Command-K search box with grouped results, keyboard navigation and empty-result guidance.",
+      "fluentBase": "Fluent Combobox and Input",
+      "adoptedBy": []
+    },
+    {
+      "id": "record-header",
+      "name": "RecordHeader",
+      "maturity": "experimental",
+      "category": "layout",
+      "source": "src/components/layout/RecordHeader.tsx",
+      "story": "src/components/layout/RecordHeader.stories.tsx",
+      "export": "RecordHeader",
+      "uses": [
+        "breadcrumb",
+        "record-pager",
+        "record-actions"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "dataView": true,
+      "states": {
+        "loading": "Loading",
+        "error": "ErrorState",
+        "empty": "Empty"
+      },
+      "uiCategory": "Titles and headers",
+      "purpose": "Detail page header with back-breadcrumb, H1 title, status badge and Previous/Next record pager.",
+      "fluentBase": "Fluent Breadcrumb, Button and StatusBadge",
+      "adoptedBy": []
+    },
+    {
+      "id": "queue-toolbar",
+      "name": "QueueToolbar",
+      "maturity": "experimental",
+      "category": "filters",
+      "source": "src/components/filters/QueueToolbar.tsx",
+      "story": "src/components/filters/QueueToolbar.stories.tsx",
+      "export": "QueueToolbar",
+      "uses": [
+        "queue-search",
+        "faceted-filter",
+        "clear",
+        "record-action",
+        "state-tabs"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "Buttons and actions",
+      "purpose": "Combined search input, filter chips, count tabs and clear-filters bar above a queue or table.",
+      "fluentBase": "Fluent Input, Button and InteractionTag",
+      "adoptedBy": []
+    },
+    {
+      "id": "source-freshness",
+      "name": "SourceFreshness",
+      "maturity": "experimental",
+      "category": "data-display",
+      "source": "src/components/data-display/SourceFreshness.tsx",
+      "story": "src/components/data-display/SourceFreshness.stories.tsx",
+      "export": "SourceFreshness",
+      "uses": [
+        "data-provenance",
+        "freshness",
+        "demo-data",
+        "snapshot"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "dataView": true,
+      "states": {
+        "loading": "Loading",
+        "error": "ErrorState",
+        "empty": "Empty"
+      },
+      "uiCategory": "Notifications and status",
+      "purpose": "Displays when a data source was last updated and flags stale snapshots or demo data.",
+      "fluentBase": "Fluent Badge and Caption1",
+      "adoptedBy": []
+    },
+    {
+      "maturity": "experimental",
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "id": "fact-list",
+      "name": "FactList",
+      "category": "data-display",
+      "source": "src/components/data-display/FactList.tsx",
+      "story": "src/components/data-display/FactList.stories.tsx",
+      "export": "FactList",
+      "uses": [
+        "description-list",
+        "record-metadata",
+        "responsive-reflow"
+      ],
+      "uiCategory": "Tables and lists",
+      "purpose": "Responsive key-value description list (grid, inline or stacked) for record metadata.",
+      "fluentBase": "Semantic dl/dt/dd + Fluent typography",
+      "adoptedBy": []
+    },
+    {
+      "maturity": "experimental",
+      "systemId": "shared-core",
+      "id": "category-heatmap",
+      "name": "CategoryHeatmap",
+      "category": "data-display",
+      "source": "src/components/data-display/CategoryHeatmap.tsx",
+      "story": "src/components/data-display/CategoryHeatmap.stories.tsx",
+      "export": "CategoryHeatmap",
+      "uses": [
+        "heatmap",
+        "two-axis-matrix",
+        "severity-levels",
+        "selectable-cells",
+        "legend"
+      ],
+      "observedConsumers": [],
+      "dataView": true,
+      "states": {
+        "loading": "Loading",
+        "error": "ErrorState",
+        "empty": "Empty"
+      },
+      "uiCategory": "Data visualization",
+      "purpose": "Brand-neutral two-axis severity heatmap with selectable cells and keyboard navigation.",
+      "fluentBase": "Accessible interactive grid + StatusBadge",
+      "adoptedBy": []
+    },
+    {
+      "maturity": "experimental",
+      "systemId": "shared-core",
+      "id": "scored-tree",
+      "name": "ScoredTree",
+      "category": "data-display",
+      "source": "src/components/data-display/ScoredTree.tsx",
+      "story": "src/components/data-display/ScoredTree.stories.tsx",
+      "export": "ScoredTree",
+      "uses": [
+        "tree",
+        "hierarchy",
+        "period-scores",
+        "change-indicator"
+      ],
+      "observedConsumers": [],
+      "dataView": true,
+      "states": {
+        "loading": "Loading",
+        "error": "ErrorState",
+        "empty": "Empty"
+      },
+      "uiCategory": "Data visualization",
+      "purpose": "Expandable hierarchical tree rolling up child risk or quality scores with period deltas.",
+      "fluentBase": "Fluent Tree semantics + score badges",
+      "adoptedBy": []
+    },
+    {
+      "id": "decision-timeline",
+      "name": "DecisionTimeline",
+      "maturity": "experimental",
+      "category": "data-display",
+      "source": "src/components/data-display/DecisionTimeline.tsx",
+      "story": "src/components/data-display/DecisionTimeline.stories.tsx",
+      "export": "DecisionTimeline",
+      "uses": [
+        "audit-history",
+        "append-only-decision",
+        "review-history"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "dataView": true,
+      "states": {
+        "loading": "Loading",
+        "error": "ErrorState",
+        "empty": "Empty"
+      },
+      "uiCategory": "Tables and lists",
+      "purpose": "Chronological audit log of human reviews, status changes and rationales.",
+      "fluentBase": "Semantic ordered list + StatusBadge",
+      "adoptedBy": []
+    },
+    {
+      "id": "connection-gate",
+      "name": "ConnectionGate",
+      "maturity": "experimental",
+      "category": "data-access-pattern",
+      "source": "src/patterns/data-access/ConnectionGate.tsx",
+      "story": "src/patterns/data-access/ConnectionGate.stories.tsx",
+      "export": "ConnectionGate",
+      "uses": [
+        "workspace-onboarding",
+        "connection-progress",
+        "workspace-recovery",
+        "bottler-picker"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "Workflow patterns",
+      "purpose": "Onboarding and recovery screen for selecting a workspace folder or reconnecting a dropped data feed.",
+      "fluentBase": "Fluent Card, Button, Select and ProgressBar",
+      "adoptedBy": []
+    },
+    {
+      "id": "role-switcher",
+      "name": "RoleSwitcher",
+      "maturity": "experimental",
+      "category": "navigation",
+      "source": "src/components/navigation/RoleSwitcher.tsx",
+      "story": "src/components/navigation/RoleSwitcher.stories.tsx",
+      "export": "RoleSwitcher",
+      "uses": [
+        "role-view",
+        "persona-switching",
+        "permission-context",
+        "context-switcher"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "Navigation",
+      "purpose": "Preset ContextSwitcher for previewing or switching operator, reviewer and corporate roles.",
+      "fluentBase": "Fluent Menu and MenuButton",
+      "adoptedBy": []
+    },
+    {
+      "id": "monitor-toolbar",
+      "name": "MonitorToolbar",
+      "maturity": "experimental",
+      "category": "filters",
+      "source": "src/components/filters/MonitorToolbar.tsx",
+      "story": "src/components/filters/MonitorToolbar.stories.tsx",
+      "export": "MonitorToolbar",
+      "uses": [
+        "period-control",
+        "date-navigation",
+        "monitor-download",
+        "operational-range"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "Buttons and actions",
+      "purpose": "Period switch, date stepper and CSV download bar for daily or monthly operational monitors.",
+      "fluentBase": "Fluent Button, Select and SegmentedControl",
+      "adoptedBy": []
+    },
+    {
+      "id": "process-stage-flow",
+      "name": "ProcessStageFlow",
+      "maturity": "experimental",
+      "category": "workflow-pattern",
+      "source": "src/patterns/workflow/ProcessStageFlow.tsx",
+      "story": "src/patterns/workflow/OperationalFlows.stories.tsx",
+      "export": "ProcessStageFlow",
+      "uses": [
+        "process-stage",
+        "source-coverage",
+        "stage-drilldown",
+        "missing-evidence"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "dataView": true,
+      "states": {
+        "loading": "ProcessStagesLoading",
+        "error": "ProcessStagesError",
+        "empty": "ProcessStagesEmpty"
+      },
+      "uiCategory": "Workflow patterns",
+      "purpose": "Multi-stage operational process diagram showing source coverage and stage drill-down.",
+      "fluentBase": "Connected stage cards + StatusBadge",
+      "adoptedBy": []
+    },
+    {
+      "id": "data-lineage-flow",
+      "name": "DataLineageFlow",
+      "maturity": "experimental",
+      "category": "workflow-pattern",
+      "source": "src/patterns/workflow/DataLineageFlow.tsx",
+      "story": "src/patterns/workflow/OperationalFlows.stories.tsx",
+      "export": "DataLineageFlow",
+      "uses": [
+        "input-compute-ai-human",
+        "data-lineage",
+        "source-file-flow",
+        "provenance"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "dataView": true,
+      "states": {
+        "loading": "DataLineageLoading",
+        "error": "DataLineageError",
+        "empty": "DataLineageEmpty"
+      },
+      "uiCategory": "Workflow patterns",
+      "purpose": "Brand-neutral 3-column flow connecting raw inputs, compute/AI rules and human decisions.",
+      "fluentBase": "Columnar flow grid + LineageMark",
+      "adoptedBy": []
+    },
+    {
+      "id": "table-explorer-dialog",
+      "name": "TableExplorerDialog",
+      "maturity": "experimental",
+      "category": "data-access-pattern",
+      "source": "src/patterns/data-access/TableExplorerDialog.tsx",
+      "story": "src/patterns/data-access/TableExplorerDialog.stories.tsx",
+      "export": "TableExplorerDialog",
+      "uses": [
+        "table-tabs",
+        "row-search",
+        "row-inspector",
+        "csv-export",
+        "quick-slices"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "dataView": true,
+      "states": {
+        "loading": "Loading",
+        "error": "ErrorState",
+        "empty": "Empty"
+      },
+      "uiCategory": "Workflow patterns",
+      "purpose": "Full-featured modal for searching, filtering, inspecting and downloading raw CSV/table rows.",
+      "fluentBase": "Fluent Dialog, TabList, Input and Table",
+      "adoptedBy": []
+    },
+    {
+      "id": "lineage-mark",
+      "name": "LineageMark",
+      "maturity": "experimental",
+      "category": "status",
+      "source": "src/components/status/LineageMark.tsx",
+      "story": "src/components/status/LineageMark.stories.tsx",
+      "export": "LineageMark",
+      "uses": [
+        "data-lineage",
+        "source-data",
+        "ai-output",
+        "human-decision",
+        "provenance-dot"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "Notifications and status",
+      "purpose": "8 px semantic provenance dot (D-12) distinguishing raw input data, AI/computed output and human decisions.",
+      "fluentBase": "Semantic CSS dot + label",
+      "adoptedBy": []
+    },
+    {
+      "id": "lineage-legend",
+      "name": "LineageLegend",
+      "maturity": "experimental",
+      "category": "status",
+      "source": "src/components/status/LineageMark.tsx",
+      "story": "src/components/status/LineageMark.stories.tsx",
+      "export": "LineageLegend",
+      "uses": [
+        "data-lineage",
+        "legend"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "Notifications and status",
+      "purpose": "Key explaining the Input, AI/Rule and Human provenance dots on a screen.",
+      "fluentBase": "LineageMark list",
+      "adoptedBy": []
+    },
+    {
+      "id": "choice-card-group",
+      "name": "ChoiceCardGroup",
+      "maturity": "experimental",
+      "category": "form",
+      "source": "src/components/forms/ChoiceCardGroup.tsx",
+      "story": "src/components/forms/ChoiceCardGroup.stories.tsx",
+      "export": "ChoiceCardGroup",
+      "uses": [
+        "radio-cards",
+        "decision-choice",
+        "consequence",
+        "none-preselected",
+        "case-destination"
+      ],
+      "observedConsumers": [],
+      "systemId": "shared-core",
+      "uiCategory": "Inputs and forms",
+      "purpose": "Radio or checkbox cards pairing each choice with its plain-language consequence and validation state.",
+      "fluentBase": "Fluent RadioGroup / Checkbox semantics + Card",
+      "adoptedBy": []
+    }
+  ]
+}

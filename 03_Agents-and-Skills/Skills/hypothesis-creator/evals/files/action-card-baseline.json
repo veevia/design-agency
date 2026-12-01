@@ -1,0 +1,1 @@
+{"schema":"fde.deidentified-baseline/v1","population":"Support analysts","metric":"Review rework within 7 days","baseline":0.42,"source":"workflow-audit:n100","guardrail":"Incorrect action selection","guardrail_baseline":0.08}

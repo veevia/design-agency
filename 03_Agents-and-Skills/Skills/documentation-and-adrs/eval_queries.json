@@ -1,0 +1,22 @@
+[
+  { "query": "we made a big architectural call on the event bus — capture it as an ADR with the options we weighed", "should_trigger": true },
+  { "query": "write an ADR documenting why we picked Postgres over DynamoDB and what we traded away", "should_trigger": true },
+  { "query": "the team keeps relitigating the same caching decision — let's write it down so it stays settled", "should_trigger": true },
+  { "query": "this public API is shipping with no docs at all — document it before it goes out", "should_trigger": true },
+  { "query": "record the trade-offs and a traffic-light status for our move to the new auth provider", "should_trigger": true },
+  { "query": "mark the old ADR as superseded — that decision was reversed last sprint", "should_trigger": true },
+  { "query": "the decision is only provisional, so capture it as a yellow-status ADR with a trigger and an expiry", "should_trigger": true },
+  { "query": "document the WHY behind this design choice so the next engineer doesn't redo the analysis", "should_trigger": true },
+  { "query": "we wrote down only the winning option — add the rejected alternatives to the decision record", "should_trigger": true },
+  { "query": "capture the architecture decision and its consequences before we forget the context that forced it", "should_trigger": true },
+  { "query": "help me articulate the design decision to stakeholders in the review meeting", "should_trigger": false, "rationale": "shares 'decision'; persuading an audience is design-decision-articulator; an ADR records the engineering why" },
+  { "query": "I just need to make the call with a traffic-light — green, yellow, or red — not write a whole record", "should_trigger": false, "rationale": "shares 'traffic/light/record'; a standalone call is traffic-light-decider, the ADR is the durable record around it" },
+  { "query": "deprecate the legacy system and migrate its consumers off it", "should_trigger": false, "rationale": "shares 'system'; retiring a system is deprecation-and-migration (the ADR only records its why)" },
+  { "query": "this is a trivial, reversible change — just write a clear commit message", "should_trigger": false, "rationale": "shares 'trivial/change'; a commit message suffices, so git-workflow-and-versioning, not an ADR" },
+  { "query": "run the staged production launch with a rollback plan", "should_trigger": false, "rationale": "shipping-and-launch" },
+  { "query": "set up the CI pipeline gates so red builds block the merge", "should_trigger": false, "rationale": "ci-cd-and-automation" },
+  { "query": "plan a focus group around the new prototype", "should_trigger": false, "rationale": "focus-group-planner (UXR)" },
+  { "query": "cluster the user reactions into evidence-tagged themes", "should_trigger": false, "rationale": "feedback-collector (UXR)" },
+  { "query": "instrument the service with structured logs and distributed traces", "should_trigger": false, "rationale": "observability-and-instrumentation" },
+  { "query": "write a step-by-step end-user tutorial for the mobile app", "should_trigger": false, "rationale": "unrelated; end-user how-to content, not an architecture decision record" }
+]

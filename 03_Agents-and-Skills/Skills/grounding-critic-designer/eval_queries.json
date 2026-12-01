@@ -1,0 +1,22 @@
+[
+  { "query": "Design the critic that vetoes an ungrounded action and disables the commit until a human resolves it.", "should_trigger": true },
+  { "query": "Our agent shows a dismissible warning — make it a real gate that blocks the commit instead.", "should_trigger": true },
+  { "query": "Build the second-pass critic that checks each claim against its source before commit.", "should_trigger": true },
+  { "query": "The critic must check confidence against the autonomy threshold and block if it's below.", "should_trigger": true },
+  { "query": "Design injection-resistance into the critic so retrieved content can't steer it.", "should_trigger": true },
+  { "query": "Add a critic that checks the composed-irreversibility chain, not just each step.", "should_trigger": true },
+  { "query": "Make the trust model enforceable — the UI can currently click past our critic.", "should_trigger": true },
+  { "query": "Design the veto layer with a named, logged human override path.", "should_trigger": true },
+  { "query": "On any flag, the agent's commit control should be disabled — design that grounding critic.", "should_trigger": true },
+  { "query": "We need a gate that stops an ungrounded commit from auto-executing in our copilot.", "should_trigger": true },
+  { "query": "Draw the reversibility boundary between auto-run and human-commit actions.", "should_trigger": false, "rationale": "Near-miss: hitl-boundary-designer draws the boundary upstream; the critic enforces it (shares 'commit','human')." },
+  { "query": "Calibrate the confidence threshold the critic checks against.", "should_trigger": false, "rationale": "Near-miss: confidence-calibrator sets the threshold; this module reads it (shares 'confidence','threshold')." },
+  { "query": "Build the provenance ledger of every claim's source.", "should_trigger": false, "rationale": "provenance-ledger-designer — the ledger the critic reads, not the gate itself." },
+  { "query": "Assemble the whole agentic trust model into one architecture.", "should_trigger": false, "rationale": "Near-miss: agentic-trust-architecture is the router that composes modules; this is one module (shares 'trust','grounding')." },
+  { "query": "Run a design critique of the team's solution sketches.", "should_trigger": false, "rationale": "Near-miss: literal 'critique' but design-review/speed-critique, not the agent's grounding critic (shares 'critic')." },
+  { "query": "Give me critical feedback on my conference presentation.", "should_trigger": false, "rationale": "Literal 'critic' but human feedback, off-domain." },
+  { "query": "Harden the API against prompt injection at the network layer.", "should_trigger": false, "rationale": "Security infra, not designing the agent's commit-gating critic." },
+  { "query": "Write the agent's system prompt.", "should_trigger": false, "rationale": "prompt-designer — an agent-build layer." },
+  { "query": "QA the prototype against the concept's success path.", "should_trigger": false, "rationale": "prototype-qa — the success path, not a trust gate." },
+  { "query": "Map the user journey from trigger to goal.", "should_trigger": false, "rationale": "journey-mapping-creator (Understand), off-domain." }
+]

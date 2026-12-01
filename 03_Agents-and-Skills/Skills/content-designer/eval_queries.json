@@ -1,0 +1,22 @@
+[
+  { "query": "The agent's language and its information structure both need designing — which content module first?", "should_trigger": true },
+  { "query": "Route this content need: do we settle vocabulary or navigation structure first?", "should_trigger": true },
+  { "query": "Dispatch a subagent to exactly one content capability for the risk hub.", "should_trigger": true },
+  { "query": "We need humans and the agent to share one vocabulary and a navigable shape — where do I start?", "should_trigger": true },
+  { "query": "Pick the right atomic content module for our copilot — terms or structure?", "should_trigger": true },
+  { "query": "Our product uses 'spec', 'specification', and 'material standard' interchangeably and the nav is a mess — sequence the content work.", "should_trigger": true },
+  { "query": "Choose between designing the taxonomy and designing the IA for this agent.", "should_trigger": true },
+  { "query": "Give me the routing decision for the content track on this build.", "should_trigger": true },
+  { "query": "An agent's content needs designing but I'm not sure if it's a terminology job or an information-architecture job.", "should_trigger": true },
+  { "query": "Help me decide: shared glossary first, or page structure first, for the copilot?", "should_trigger": true },
+  { "query": "Write realistic placeholder copy for every prototype screen.", "should_trigger": false, "rationale": "Near-miss: that's content-writing/prototyping copy, not the module router (shares 'content')." },
+  { "query": "Design the information architecture for the hub — I already know that's what I need.", "should_trigger": false, "rationale": "Near-miss: module is known — load information-architecture-designer directly, no routing needed." },
+  { "query": "Settle the canonical term for 'specification' across the whole product.", "should_trigger": false, "rationale": "Module is known — terminology-taxonomy-designer directly, not the router." },
+  { "query": "Design the human control surface for when the agent pauses.", "should_trigger": false, "rationale": "hitl-interaction-designer — interaction control, not content." },
+  { "query": "Write the agent's prompt and context discipline.", "should_trigger": false, "rationale": "agent-skills-creator cluster — the agent's prompt/context, not its content." },
+  { "query": "Create a content calendar for our marketing posts this quarter.", "should_trigger": false, "rationale": "Literal 'content' but marketing scheduling, off-domain." },
+  { "query": "Edit this blog post for tone and clarity.", "should_trigger": false, "rationale": "Copy editing, not an agent's vocabulary/structure design." },
+  { "query": "Build the data integration layer for the agent's sources.", "should_trigger": false, "rationale": "data-integration-designer — a build layer, not content." },
+  { "query": "Map the user journey from trigger to goal.", "should_trigger": false, "rationale": "journey-mapping-creator (Understand), not Execute content routing." },
+  { "query": "Author the design.md token system for the prototype.", "should_trigger": false, "rationale": "design-system-author — visual tokens, not language/structure content." }
+]

@@ -1,0 +1,22 @@
+{
+  "skill": "pathfinder-prioritizer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Rank HMW-1 action-ready exceptions, HMW-2 impact visibility, and HMW-3 duplicate handoff reduction. Use value, confidence, and effort; we only have budget for one first bet.",
+      "expected_output": "A good ranking lists every candidate with value, confidence, effort, the scoring formula such as value \u00d7 confidence \u00f7 effort, and the computed order. It names exactly one next bet with rationale, routes any high-value low-confidence item to a test, closes with a traffic-light, and hands the winner to design-pov-author."
+    },
+    {
+      "id": 2,
+      "prompt": "Our roadmap is a feature dump of six opportunities for field coordinators. Make the sequence defensible and explain why the top item outranks the others.",
+      "expected_output": "The artifact should convert the dump into a scored opportunity table with explicit criteria, evidence-backed confidence, and effort that reflects data/tool reality. It should break ties, pick one highest-value next bet, identify test-first items, and name the product owner who approves the sequence.",
+      "files": ["evals/files/roadmap-opportunities.json"]
+    },
+    {
+      "id": 3,
+      "prompt": "We have one selected option and need to record whether to proceed, pause, or block it.",
+      "expected_output": "The skill should not run a prioritization matrix for a single go/no-go call. It should route to traffic-light-decider, which records one \ud83d\udfe2/\ud83d\udfe1/\ud83d\udd34 decision with owner and required fields.",
+      "near_miss": true
+    }
+  ]
+}

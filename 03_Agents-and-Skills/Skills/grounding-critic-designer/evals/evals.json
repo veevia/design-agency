@@ -1,0 +1,21 @@
+{
+  "skill": "grounding-critic-designer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Before our agent shows an answer, we want a second pass that catches ungrounded claims and blocks the action. Design it.",
+      "expected_output": "Designs a second-pass critic that checks each claim against its source, confidence against the threshold, the composed sequence, and injection-resistance \u2014 and on ANY flag DISABLES the commit until a named human resolves it, rather than showing a dismissible warning. States the UI must honor the disable. Evidence-tagged; references trust_class + threshold."
+    },
+    {
+      "id": 2,
+      "prompt": "our agent shows a warning banner when it's unsure but users just click through it \u2014 what should we do instead?",
+      "expected_output": "Replaces the dismissible warning with a hard disable of the commit on any critic flag until a named human resolves it \u2014 the gate that makes the trust model enforceable. Concrete; names the boundary/threshold it references."
+    },
+    {
+      "id": 3,
+      "prompt": "write the job-to-be-done for our analyst persona",
+      "expected_output": "Recognizes this is unrelated to trust enforcement (it is jtbd-creator's job) and routes there \u2014 does not over-apply.",
+      "near_miss": true
+    }
+  ]
+}

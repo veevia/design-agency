@@ -35,6 +35,7 @@ Artifacts land in the numbered phase folders of a project hub (create one with `
 | W3 | [`workflows/W3-build.md`](workflows/W3-build.md) | Build | Prototype or thin slice + test plan |
 | W4 | [`workflows/W4-learn.md`](workflows/W4-learn.md) | Learn | Evidence brief + retro + updated artifacts + forward path |
 | W5 | [`workflows/W5-decide.md`](workflows/W5-decide.md) | Cross-cutting | Reused evidence, or one typed record (ADR, PDR, ops note, release) |
+| W6 | [`workflows/W6-cloud-and-mobile-agent.md`](workflows/W6-cloud-and-mobile-agent.md) | Cross-cutting | Bounded cloud/GitHub Mobile agent task packets and PR verification |
 
 Phase closure alone needs no new decision file; gate evidence stays in the phase artifacts.
 
@@ -70,6 +71,7 @@ Phase closure alone needs no new decision file; gate evidence stays in the phase
 | [`/wiki-lint`](prompts/wiki-lint.prompt.md) | Severity-ranked wiki health triage |
 | [`/context-pull`](prompts/context-pull.prompt.md) | Score the wiki index before loading pages |
 | [`/session-snapshot`](prompts/session-snapshot.prompt.md) | End-of-session handoff |
+| [`/fde-handoff`](prompts/fde-handoff.prompt.md) | Bounded work packet or measured outcome receipt, with human authorization kept separate |
 
 **Capability and OS improvement**
 

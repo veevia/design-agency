@@ -1,0 +1,21 @@
+{
+  "skill": "shipping-and-launch",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The feature has cleared review, security, tests, and observability. Plan the production launch behind a flag with a safe ramp and rollback.",
+      "expected_output": "A good artifact includes a Launch section with a composed go/no-go, feature flag default off, staged ramp from canary to 25% to 100%, and metric holds at each stage. It defines measurable rollback triggers mapped to flag-off or revert, names the launch owner, and includes agent shadow/recommend autonomy stages when relevant."
+    },
+    {
+      "id": 2,
+      "prompt": "Our current rollout plan says \u201cwatch it and roll back if things go bad.\u201d Rewrite it into a decision-grade launch plan.",
+      "expected_output": "A good artifact replaces vague rollback language with specific thresholds such as error rate, p99 latency, or override rate over a time window, each mapped to a rollback action. It also confirms upstream gates are green, monitoring is live, the rollback drill is rehearsed, and the human owner authorizes each ramp step."
+    },
+    {
+      "id": 3,
+      "prompt": "Before release, add correlation IDs, RED metrics, and runbook-linked alerts to the service because production has no signal yet.",
+      "expected_output": "The skill should not run a launch while observability is missing. It should route to observability-and-instrumentation and treat instrumentation as a prerequisite gate for any later go/no-go.",
+      "near_miss": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "skill": "feedback-collector",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Here are raw notes from five prototype sessions: some users acted immediately, some asked for source details, and one abandoned the task. Turn this into decision-grade feedback signal.",
+      "expected_output": "A good artifact uses structured reaction capture: observed versus reported reactions are separated, tagged with participant source, and tied to the exact prototype moment. It clusters themes, counts supporting participants, rates severity as blocking, annoying, or cosmetic, and hands change candidates to iteration-designer."
+    },
+    {
+      "id": 2,
+      "prompt": "Users said they trusted the recommendation card, but several still opened another tool before acting. Synthesize the feedback without losing the conflict.",
+      "expected_output": "A good artifact weights what users did over what they said, while preserving the reported trust quotes as separate evidence. It names the conflicting theme, severity, affected prototype step, participant sources, and a concrete next-change candidate for the iteration owner."
+    },
+    {
+      "id": 3,
+      "prompt": "We have not run any user session yet; choose participants and write non-leading questions for testing the prototype next week.",
+      "expected_output": "The skill should not synthesize reactions that do not exist. It should route to focus-group-planner, because the task is session recruiting, prompt design, and traceable note-capture planning.",
+      "near_miss": true
+    }
+  ]
+}

@@ -180,8 +180,8 @@ def render(root: Path) -> str:
     sections = plugin_skill_sections(root, catalog)
     out += ["", "## Plug-in skills", ""]
     if sections:
-        out += ["Skills from the plug-ins pinned in this repository. Runtimes load them through `.github/skills/` and "
-                "`.claude/skills/`; engines that bind skills by name check them against this list.", ""] + sections[:-1]
+        out += ["Skills from pinned plug-ins. Configured runtimes load them through generated discovery links; "
+                "engines that bind skills by name check them against this list.", ""] + sections[:-1]
     else:
         out.append("None: no plug-in is pinned in this repository.")
     # Checkout-independent on purpose: a clone without submodules must render the same catalog.

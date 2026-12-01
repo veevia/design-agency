@@ -1,6 +1,6 @@
 # 02_design/
 
-**TL;DR:** Phase 2 — the solution space: commit to a point of view, align on a brief, and specify what to build, with non-goals and guardrails as explicit as goals.
+**TL;DR:** Phase 2 commits to a point of view, aligns a brief, and specifies the build with explicit non-goals, metrics, and rollback triggers.
 
 **Workflow:** [W2 — Design](../../../02_Workflows/workflows/W2-design.md) (`02_Workflows/workflows/W2-design.md`)
 

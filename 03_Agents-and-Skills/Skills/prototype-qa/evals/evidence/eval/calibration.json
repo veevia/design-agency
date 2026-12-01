@@ -1,0 +1,13 @@
+{
+  "schema": "fde.verification-evidence/v1",
+  "modality": "calibration",
+  "record_id": "eval_summary.calibration",
+  "spec_id": "SPEC-approved-change-request",
+  "spec_hash": "sha256:3d4b33277cecd39cacb79ace51292d830d21abc86a4529fbf991aaa91cd5663f",
+  "result": "pass",
+  "command": "python evals/check_calibration.py --threshold 0.05",
+  "observed": "Measured calibration error 0.02 did not exceed threshold 0.05.",
+  "measured": 0.02,
+  "threshold": 0.05,
+  "passed": true
+}

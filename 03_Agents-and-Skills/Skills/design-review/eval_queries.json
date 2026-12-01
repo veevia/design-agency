@@ -1,0 +1,20 @@
+[
+  { "query": "review this UI for production quality before we launch", "should_trigger": true },
+  { "query": "does this look like generic AI slop? critique the visual design", "should_trigger": true },
+  { "query": "do a design review of these screens", "should_trigger": true },
+  { "query": "is this visually production-grade or does it look templated?", "should_trigger": true },
+  { "query": "check the design fidelity — spacing, type, hierarchy, contrast", "should_trigger": true },
+  { "query": "gate this prototype on design quality before it goes to the customer", "should_trigger": true },
+  { "query": "critique the visual polish of this landing page", "should_trigger": true },
+  { "query": "tell me what's making this mockup feel cheap and how to fix it", "should_trigger": true },
+  { "query": "review the look and feel against our design-fidelity bar", "should_trigger": true },
+  { "query": "review my Python code for bugs and style", "should_trigger": false, "rationale": "code-review-and-quality; shares 'review'" },
+  { "query": "do a security review of the auth flow", "should_trigger": false, "rationale": "security-and-hardening; shares 'review'" },
+  { "query": "review the PRD for completeness", "should_trigger": false, "rationale": "shares 'review'; not visual" },
+  { "query": "run an accessibility audit for WCAG AA", "should_trigger": false, "rationale": "accessibility-verification; near-miss" },
+  { "query": "profile and improve the page's performance", "should_trigger": false, "rationale": "performance-optimization" },
+  { "query": "build the design system tokens and CSS", "should_trigger": false, "rationale": "design-system-author" },
+  { "query": "what's our design POV?", "should_trigger": false, "rationale": "design-pov-author" },
+  { "query": "summarize the design feedback from the focus group", "should_trigger": false, "rationale": "feedback-collector" },
+  { "query": "write the copy for the hero section", "should_trigger": false }
+]

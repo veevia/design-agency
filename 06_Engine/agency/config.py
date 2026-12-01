@@ -23,7 +23,7 @@ REPO_ROOT = ENGINE_DIR.parent
 CONFIG_FILE = "agency.yaml"
 SCHEMA = "agency/v1"
 MODES = ("template", "workspace")
-TARGETS = ("copilot", "claude")
+TARGETS = ("copilot", "claude", "codex")
 
 HUBS_DIR = PurePosixPath("01_Project-Hubs")
 TEMPLATE_HUB = "_template-project"

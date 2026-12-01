@@ -1,0 +1,22 @@
+[
+  { "query": "we're about to launch — take this change to production behind a feature flag with a staged ramp", "should_trigger": true },
+  { "query": "our rollback plan just says 'watch it and see' — give me specific, pre-agreed triggers", "should_trigger": true },
+  { "query": "run the pre-launch go/no-go that composes the review, security, and test gates", "should_trigger": true },
+  { "query": "stage the rollout: canary at 1%, then 25%, then 100%, holding at each step until metrics hold", "should_trigger": true },
+  { "query": "start the agent in shadow mode and only widen its autonomy once the metrics hold", "should_trigger": true },
+  { "query": "ship the feature dark behind a flag and wire the kill switch to live monitoring", "should_trigger": true },
+  { "query": "we need a staged, reversible production launch for the new pricing engine", "should_trigger": true },
+  { "query": "make the go/no-go call — are all the upstream gates green or not?", "should_trigger": true },
+  { "query": "the launch needs a rollback plan with triggers decided before release, not during the incident", "should_trigger": true },
+  { "query": "ramp the feature flag from off to 100% with monitoring at each blast-radius step", "should_trigger": true },
+  { "query": "the change hasn't cleared its gates yet — wire the CI pipeline first", "should_trigger": false, "rationale": "shares 'change/gates'; finishing the CI gates is ci-cd-and-automation before a launch" },
+  { "query": "it's not instrumented yet — add the logs and metrics the rollout will read", "should_trigger": false, "rationale": "shares 'metrics/rollout'; instrumentation is observability-and-instrumentation; the launch only consumes its signals" },
+  { "query": "we're retiring this system, not shipping a new one — plan the sunset", "should_trigger": false, "rationale": "shares the name word 'shipping'; retiring a system is deprecation-and-migration" },
+  { "query": "before we go live, run the security scan for critical vulnerabilities", "should_trigger": false, "rationale": "shares 'security/live'; the security gate itself is security-and-hardening; launch only composes its result" },
+  { "query": "land the change as an atomic commit on trunk", "should_trigger": false, "rationale": "git-workflow-and-versioning" },
+  { "query": "write the ADR for the rollout-strategy decision", "should_trigger": false, "rationale": "documentation-and-adrs" },
+  { "query": "plan a moderated focus group around the prototype", "should_trigger": false, "rationale": "focus-group-planner (UXR)" },
+  { "query": "cluster the user reactions into evidence-tagged themes", "should_trigger": false, "rationale": "feedback-collector (UXR)" },
+  { "query": "interview users to understand the problem before we build", "should_trigger": false, "rationale": "uxr-assist (Understand phase)" },
+  { "query": "plan the logistics for the company product launch party", "should_trigger": false, "rationale": "shares the name word 'launch'; an event party is unrelated to a staged production release" }
+]

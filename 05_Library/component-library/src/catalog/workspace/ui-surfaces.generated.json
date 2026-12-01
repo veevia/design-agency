@@ -1,0 +1,766 @@
+{
+  "version": 1,
+  "excludedRoots": [
+    "01_Project-Hubs/veevia-portfolio",
+    "02_Workflows/music-generation/vendor",
+    "03_Agents-and-Skills/Skills/fde-design-toolkit",
+    "05_Library/component-library/tokens",
+    "05_Library/diagram-design",
+    "05_Library/fabric-icons",
+    "05_Library/fluentui",
+    "05_Library/fluentui-system-icons",
+    "05_Library/g6",
+    "05_Library/img2threejs",
+    "05_Library/mapcn",
+    "05_Library/maplibre-agent-skills",
+    "03_Agents-and-Skills/Skills",
+    "02_Workflows/prototype-design",
+    "02_Workflows/video-production"
+  ],
+  "excludedDirectoryNames": [
+    ".git",
+    ".next",
+    ".next-dev",
+    ".turbo",
+    ".venv",
+    ".venv-neural",
+    ".vite",
+    "__pycache__",
+    "coverage",
+    "dist",
+    "node_modules",
+    "out",
+    "storybook-static",
+    "test-results"
+  ],
+  "excludedDirectoryRules": [
+    "hidden directories (names starting with .)",
+    "VPG work/ and sources/ directories beside vpg.project.yaml"
+  ],
+  "summary": {
+    "reactAppCount": 4,
+    "reactSourceFileCount": 70,
+    "componentExportCount": 72,
+    "htmlSurfaceCount": 3,
+    "htmlByClassification": {
+      "prototype": 1,
+      "standalone-entry": 2
+    },
+    "looseComponentFileCount": 2,
+    "fieldOpsSourceCount": 0,
+    "fieldOpsPromotedSourceCount": 0,
+    "fieldOpsHtmlCoverageCount": 0,
+    "fluentPrimitiveCount": 0,
+    "fieldOpsBuildPrototypeCount": 0,
+    "fieldOpsBuildCanonicalCount": 0,
+    "fieldOpsBuildPatternCount": 0
+  },
+  "reactApps": [
+    {
+      "id": "05_Library-_starters-fde-map-vite",
+      "name": "fde-map-vite",
+      "root": "05_Library/_starters/fde-map-vite",
+      "role": "starter",
+      "framework": "vite",
+      "react": "^19.2.0",
+      "sourceFileCount": 13,
+      "componentExports": [
+        {
+          "name": "App",
+          "files": [
+            "05_Library/_starters/fde-map-vite/src/App.tsx"
+          ]
+        },
+        {
+          "name": "BasemapSwitcher",
+          "files": [
+            "05_Library/_starters/fde-map-vite/src/components/map/BasemapSwitcher.tsx"
+          ]
+        },
+        {
+          "name": "FeatureInspector",
+          "files": [
+            "05_Library/_starters/fde-map-vite/src/components/map/FeatureInspector.tsx"
+          ]
+        },
+        {
+          "name": "LayerVisibilityPanel",
+          "files": [
+            "05_Library/_starters/fde-map-vite/src/components/map/LayerVisibilityPanel.tsx"
+          ]
+        },
+        {
+          "name": "MapWorkspace",
+          "files": [
+            "05_Library/_starters/fde-map-vite/src/components/map/MapWorkspace.tsx"
+          ]
+        }
+      ],
+      "styleFiles": [
+        {
+          "path": "05_Library/_starters/fde-map-vite/src/index.css",
+          "tokenCount": 68,
+          "tokenNames": [
+            "accent",
+            "accent-foreground",
+            "background",
+            "border",
+            "card",
+            "card-foreground",
+            "color-accent",
+            "color-accent-foreground",
+            "color-background",
+            "color-border",
+            "color-brand-accent",
+            "color-brand-accent-soft",
+            "color-canvas",
+            "color-card",
+            "color-card-foreground",
+            "color-destructive",
+            "color-destructive-foreground",
+            "color-error",
+            "color-error-soft",
+            "color-foreground",
+            "color-ink",
+            "color-ink-secondary",
+            "color-ink-tertiary",
+            "color-input",
+            "color-line",
+            "color-line-control",
+            "color-muted",
+            "color-muted-foreground",
+            "color-popover",
+            "color-popover-foreground",
+            "color-primary",
+            "color-primary-foreground",
+            "color-ring",
+            "color-secondary",
+            "color-secondary-foreground",
+            "color-status-error",
+            "color-status-error-soft",
+            "color-status-success",
+            "color-status-success-soft",
+            "color-status-warning",
+            "color-status-warning-soft",
+            "color-success",
+            "color-success-soft",
+            "color-surface",
+            "color-surface-muted",
+            "color-surface-sunken",
+            "color-warning",
+            "color-warning-soft",
+            "destructive",
+            "destructive-foreground",
+            "font-mono",
+            "font-sans",
+            "foreground",
+            "input",
+            "muted",
+            "muted-foreground",
+            "popover",
+            "popover-foreground",
+            "primary",
+            "primary-foreground",
+            "radius",
+            "radius-lg",
+            "radius-md",
+            "radius-sm",
+            "radius-xl",
+            "ring",
+            "secondary",
+            "secondary-foreground"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "05_Library-_starters-next-tailwind",
+      "name": "next-tailwind",
+      "root": "05_Library/_starters/next-tailwind",
+      "role": "starter",
+      "framework": "next",
+      "react": "19.3.1",
+      "sourceFileCount": 2,
+      "componentExports": [
+        {
+          "name": "Home",
+          "files": [
+            "05_Library/_starters/next-tailwind/src/app/page.tsx"
+          ]
+        },
+        {
+          "name": "RootLayout",
+          "files": [
+            "05_Library/_starters/next-tailwind/src/app/layout.tsx"
+          ]
+        }
+      ],
+      "styleFiles": [
+        {
+          "path": "05_Library/_starters/next-tailwind/src/app/globals.css",
+          "tokenCount": 62,
+          "tokenNames": [
+            "color-accent",
+            "color-accent-soft",
+            "color-background",
+            "color-canvas",
+            "color-chart-1",
+            "color-chart-2",
+            "color-chart-3",
+            "color-chart-4",
+            "color-chart-5",
+            "color-chart-6",
+            "color-entity-blue",
+            "color-entity-blue-soft",
+            "color-entity-pink",
+            "color-entity-pink-soft",
+            "color-entity-violet",
+            "color-entity-violet-soft",
+            "color-error",
+            "color-error-soft",
+            "color-focus-ring",
+            "color-focus-ring-inverse",
+            "color-foreground",
+            "color-ink",
+            "color-ink-secondary",
+            "color-ink-tertiary",
+            "color-line",
+            "color-line-control",
+            "color-line-inverse",
+            "color-line-inverse-control",
+            "color-link",
+            "color-link-on-inverse",
+            "color-on-inverse",
+            "color-on-inverse-secondary",
+            "color-on-inverse-tertiary",
+            "color-on-primary",
+            "color-primary",
+            "color-primary-active",
+            "color-primary-hover",
+            "color-success",
+            "color-success-soft",
+            "color-surface",
+            "color-surface-inverse",
+            "color-surface-inverse-raised",
+            "color-surface-muted",
+            "color-surface-sunken",
+            "color-warning",
+            "color-warning-soft",
+            "elevation-0",
+            "elevation-1",
+            "elevation-2",
+            "elevation-3",
+            "elevation-4",
+            "elevation-inverse",
+            "font-mono",
+            "font-sans",
+            "radius-full",
+            "radius-lg",
+            "radius-md",
+            "radius-none",
+            "radius-sm",
+            "radius-xl",
+            "radius-xs",
+            "scrim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "05_Library-component-library",
+      "name": "@design-agency/component-library",
+      "root": "05_Library/component-library",
+      "role": "component-library",
+      "framework": "vite",
+      "react": "^19.0.0",
+      "sourceFileCount": 55,
+      "componentExports": [
+        {
+          "name": "AccessibilityAndResponsive",
+          "files": [
+            "05_Library/component-library/src/catalog/shared-core/AccessibilityAndResponsive.tsx"
+          ]
+        },
+        {
+          "name": "ActionToaster",
+          "files": [
+            "05_Library/component-library/src/components/feedback/ActionToaster.tsx"
+          ]
+        },
+        {
+          "name": "AgentIdChip",
+          "files": [
+            "05_Library/component-library/src/components/agent/AgentIdentity.tsx"
+          ]
+        },
+        {
+          "name": "AgentProductMark",
+          "files": [
+            "05_Library/component-library/src/components/agent/AgentIdentity.tsx"
+          ]
+        },
+        {
+          "name": "AgentResponseChain",
+          "files": [
+            "05_Library/component-library/src/components/agent/AgentResponse.tsx"
+          ]
+        },
+        {
+          "name": "AgentThinkingIndicator",
+          "files": [
+            "05_Library/component-library/src/components/agent/AgentIdentity.tsx"
+          ]
+        },
+        {
+          "name": "AssistantActions",
+          "files": [
+            "05_Library/component-library/src/components/agent/AgentResponse.tsx"
+          ]
+        },
+        {
+          "name": "AssistantComposer",
+          "files": [
+            "05_Library/component-library/src/components/agent/AssistantComposer.tsx"
+          ]
+        },
+        {
+          "name": "AssistantHeader",
+          "files": [
+            "05_Library/component-library/src/components/agent/AgentIdentity.tsx"
+          ]
+        },
+        {
+          "name": "AssistantRail",
+          "files": [
+            "05_Library/component-library/src/components/agent/AssistantRail.tsx"
+          ]
+        },
+        {
+          "name": "AssistantUserBubble",
+          "files": [
+            "05_Library/component-library/src/components/agent/AgentResponse.tsx"
+          ]
+        },
+        {
+          "name": "CaseStepper",
+          "files": [
+            "05_Library/component-library/src/patterns/workflow/CaseStepper.tsx"
+          ]
+        },
+        {
+          "name": "CategoryHeatmap",
+          "files": [
+            "05_Library/component-library/src/components/data-display/CategoryHeatmap.tsx"
+          ]
+        },
+        {
+          "name": "ChoiceCardGroup",
+          "files": [
+            "05_Library/component-library/src/components/forms/ChoiceCardGroup.tsx"
+          ]
+        },
+        {
+          "name": "ColorRoles",
+          "files": [
+            "05_Library/component-library/src/catalog/shared-core/ColorRoles.tsx"
+          ]
+        },
+        {
+          "name": "ConfirmationDialog",
+          "files": [
+            "05_Library/component-library/src/components/dialogs/ConfirmationDialog.tsx"
+          ]
+        },
+        {
+          "name": "ConfirmOverrideFlag",
+          "files": [
+            "05_Library/component-library/src/components/feedback/TrustControls.tsx"
+          ]
+        },
+        {
+          "name": "ConnectionGate",
+          "files": [
+            "05_Library/component-library/src/patterns/data-access/ConnectionGate.tsx"
+          ]
+        },
+        {
+          "name": "ContextBadge",
+          "files": [
+            "05_Library/component-library/src/components/navigation/ContextSwitcher.tsx"
+          ]
+        },
+        {
+          "name": "ContextSwitcher",
+          "files": [
+            "05_Library/component-library/src/components/navigation/ContextSwitcher.tsx"
+          ]
+        },
+        {
+          "name": "CountTabs",
+          "files": [
+            "05_Library/component-library/src/components/navigation/CountTabs.tsx"
+          ]
+        },
+        {
+          "name": "DataLineageFlow",
+          "files": [
+            "05_Library/component-library/src/patterns/workflow/DataLineageFlow.tsx"
+          ]
+        },
+        {
+          "name": "DataStateView",
+          "files": [
+            "05_Library/component-library/src/components/feedback/DataStateView.tsx"
+          ]
+        },
+        {
+          "name": "DecisionTimeline",
+          "files": [
+            "05_Library/component-library/src/components/data-display/DecisionTimeline.tsx"
+          ]
+        },
+        {
+          "name": "EmptyState",
+          "files": [
+            "05_Library/component-library/src/components/feedback/EmptyState.tsx"
+          ]
+        },
+        {
+          "name": "EvidenceTag",
+          "files": [
+            "05_Library/component-library/src/components/status/EvidenceTag.tsx"
+          ]
+        },
+        {
+          "name": "FactList",
+          "files": [
+            "05_Library/component-library/src/components/data-display/FactList.tsx"
+          ]
+        },
+        {
+          "name": "FeedbackTrio",
+          "files": [
+            "05_Library/component-library/src/components/feedback/TrustControls.tsx"
+          ]
+        },
+        {
+          "name": "FilterChipGroup",
+          "files": [
+            "05_Library/component-library/src/components/filters/FilterChipGroup.tsx"
+          ]
+        },
+        {
+          "name": "GlobalSearch",
+          "files": [
+            "05_Library/component-library/src/components/navigation/GlobalSearch.tsx"
+          ]
+        },
+        {
+          "name": "HorizontalScroller",
+          "files": [
+            "05_Library/component-library/src/components/navigation/HorizontalScroller.tsx"
+          ]
+        },
+        {
+          "name": "HtmlPrototypeFrame",
+          "files": [
+            "05_Library/component-library/src/components/layout/HtmlPrototypeFrame.tsx"
+          ]
+        },
+        {
+          "name": "HubSwitcher",
+          "files": [
+            "05_Library/component-library/src/components/navigation/HubSwitcher.tsx"
+          ]
+        },
+        {
+          "name": "HumanReviewGate",
+          "files": [
+            "05_Library/component-library/src/patterns/review/HumanReviewGate.tsx"
+          ]
+        },
+        {
+          "name": "LineageLegend",
+          "files": [
+            "05_Library/component-library/src/components/status/LineageMark.tsx"
+          ]
+        },
+        {
+          "name": "LineageMark",
+          "files": [
+            "05_Library/component-library/src/components/status/LineageMark.tsx"
+          ]
+        },
+        {
+          "name": "MetricCard",
+          "files": [
+            "05_Library/component-library/src/components/data-display/MetricCard.tsx"
+          ]
+        },
+        {
+          "name": "MonitorToolbar",
+          "files": [
+            "05_Library/component-library/src/components/filters/MonitorToolbar.tsx"
+          ]
+        },
+        {
+          "name": "NavigationRail",
+          "files": [
+            "05_Library/component-library/src/components/navigation/NavigationRail.tsx"
+          ]
+        },
+        {
+          "name": "PageHeader",
+          "files": [
+            "05_Library/component-library/src/components/layout/PageHeader.tsx"
+          ]
+        },
+        {
+          "name": "PageHero",
+          "files": [
+            "05_Library/component-library/src/components/layout/PageHero.tsx"
+          ]
+        },
+        {
+          "name": "ProcessStageFlow",
+          "files": [
+            "05_Library/component-library/src/patterns/workflow/ProcessStageFlow.tsx"
+          ]
+        },
+        {
+          "name": "QueueToolbar",
+          "files": [
+            "05_Library/component-library/src/components/filters/QueueToolbar.tsx"
+          ]
+        },
+        {
+          "name": "RecordHeader",
+          "files": [
+            "05_Library/component-library/src/components/layout/RecordHeader.tsx"
+          ]
+        },
+        {
+          "name": "RepositoryInventory",
+          "files": [
+            "05_Library/component-library/src/catalog/workspace/RepositoryInventory.tsx"
+          ]
+        },
+        {
+          "name": "ResponsiveTable",
+          "files": [
+            "05_Library/component-library/src/components/data-display/ResponsiveTable.tsx"
+          ]
+        },
+        {
+          "name": "ReviewDecisionForm",
+          "files": [
+            "05_Library/component-library/src/patterns/review/ReviewDecisionForm.tsx"
+          ]
+        },
+        {
+          "name": "RoleSwitcher",
+          "files": [
+            "05_Library/component-library/src/components/navigation/RoleSwitcher.tsx"
+          ]
+        },
+        {
+          "name": "ScoredTree",
+          "files": [
+            "05_Library/component-library/src/components/data-display/ScoredTree.tsx"
+          ]
+        },
+        {
+          "name": "SegmentedControl",
+          "files": [
+            "05_Library/component-library/src/components/filters/SegmentedControl.tsx"
+          ]
+        },
+        {
+          "name": "SensitivityIndicator",
+          "files": [
+            "05_Library/component-library/src/components/agent/AgentIdentity.tsx"
+          ]
+        },
+        {
+          "name": "SourceCard",
+          "files": [
+            "05_Library/component-library/src/components/data-display/SourceCard.tsx"
+          ]
+        },
+        {
+          "name": "SourceFreshness",
+          "files": [
+            "05_Library/component-library/src/components/data-display/SourceFreshness.tsx"
+          ]
+        },
+        {
+          "name": "SourceIconStack",
+          "files": [
+            "05_Library/component-library/src/components/data-display/SourceIconStack.tsx"
+          ]
+        },
+        {
+          "name": "StateAndDataModels",
+          "files": [
+            "05_Library/component-library/src/catalog/shared-core/StateAndDataModels.tsx"
+          ]
+        },
+        {
+          "name": "StateNotice",
+          "files": [
+            "05_Library/component-library/src/components/feedback/StateNotice.tsx"
+          ]
+        },
+        {
+          "name": "StatusBadge",
+          "files": [
+            "05_Library/component-library/src/components/status/StatusBadge.tsx"
+          ]
+        },
+        {
+          "name": "SuggestionList",
+          "files": [
+            "05_Library/component-library/src/components/agent/AgentResponse.tsx"
+          ]
+        },
+        {
+          "name": "SystemRegistry",
+          "files": [
+            "05_Library/component-library/src/catalog/workspace/SystemRegistry.tsx"
+          ]
+        },
+        {
+          "name": "TableExplorerDialog",
+          "files": [
+            "05_Library/component-library/src/patterns/data-access/TableExplorerDialog.tsx"
+          ]
+        },
+        {
+          "name": "WhatIfPlanner",
+          "files": [
+            "05_Library/component-library/src/components/filters/WhatIfPlanner.tsx"
+          ]
+        },
+        {
+          "name": "WhyExplain",
+          "files": [
+            "05_Library/component-library/src/components/feedback/TrustControls.tsx"
+          ]
+        },
+        {
+          "name": "WordingGuide",
+          "files": [
+            "05_Library/component-library/src/catalog/shared-core/WordingGuide.tsx"
+          ]
+        },
+        {
+          "name": "WorkspaceProvider",
+          "files": [
+            "05_Library/component-library/src/foundations/WorkspaceProvider.tsx"
+          ]
+        },
+        {
+          "name": "WorkspaceShell",
+          "files": [
+            "05_Library/component-library/src/components/layout/WorkspaceShell.tsx"
+          ]
+        }
+      ],
+      "styleFiles": [
+        {
+          "path": "05_Library/component-library/src/fonts.css",
+          "tokenCount": 0,
+          "tokenNames": []
+        },
+        {
+          "path": "05_Library/component-library/src/styles.css",
+          "tokenCount": 9,
+          "tokenNames": [
+            "color-error-ink",
+            "color-line-soft",
+            "color-line-strong",
+            "color-on-accent",
+            "color-success-ink",
+            "color-warning-ink",
+            "font-geist-mono",
+            "font-geist-sans",
+            "font-size-body-sm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "05_Library-fde-resources",
+      "name": "agency-fde-resources",
+      "root": "05_Library/fde-resources",
+      "role": "project-app",
+      "framework": "react",
+      "react": "19.3.1",
+      "sourceFileCount": 0,
+      "componentExports": [],
+      "styleFiles": []
+    }
+  ],
+  "htmlSurfaces": [
+    {
+      "id": "05_Library-_starters-fde-map-vite-index-html",
+      "path": "05_Library/_starters/fde-map-vite/index.html",
+      "title": "FDE Spatial Operations Map — MapLibre + PMTiles",
+      "classification": "standalone-entry",
+      "sizeBytes": 487,
+      "tokenCount": 0,
+      "hasInlineStyles": false,
+      "hasInlineScripts": true,
+      "patterns": []
+    },
+    {
+      "id": "05_Library-_starters-local-map-index-html",
+      "path": "05_Library/_starters/local-map/index.html",
+      "title": "Sample grid",
+      "classification": "standalone-entry",
+      "sizeBytes": 745,
+      "tokenCount": 0,
+      "hasInlineStyles": false,
+      "hasInlineScripts": true,
+      "patterns": []
+    },
+    {
+      "id": "05_Library-component-library-static-prototypes-sample-html",
+      "path": "05_Library/component-library/static/prototypes/sample.html",
+      "title": "Standalone HTML prototype sample",
+      "classification": "prototype",
+      "sizeBytes": 2763,
+      "tokenCount": 9,
+      "hasInlineStyles": true,
+      "hasInlineScripts": false,
+      "patterns": []
+    }
+  ],
+  "componentCandidates": [],
+  "fieldOpsSourceCoverage": [],
+  "fieldOpsHtmlCoverage": [],
+  "fluentUsage": [],
+  "looseComponentFiles": [
+    "06_Engine/evals/design-system-as-infrastructure/input/01_Project-Hubs/eval-hub/web/src/BrokenCard.tsx",
+    "06_Engine/evals/design-system-as-infrastructure/input/01_Project-Hubs/eval-hub/web/src/CleanCard.tsx"
+  ],
+  "fieldOpsBuildSummary": {
+    "prototypeCount": 0,
+    "canonicalCount": 0,
+    "workstreamCount": 0,
+    "duplicateCopyCount": 0,
+    "duplicateGroupCount": 0,
+    "patternCount": 0,
+    "byClassification": {},
+    "byWorkstream": {}
+  },
+  "fieldOpsDesignAudit": {
+    "sourcePath": "01_Project-Hubs/synthetic-field-ops/04_learn/4-1-evidence-brief.md",
+    "authorityPath": "01_Project-Hubs/synthetic-field-ops/03_build/DESIGN.md",
+    "sourceSha256": "4b688c98a489c050b6a0ecf15f2cfc3fb1ed861c15fbec2233eef1ba2b977a42"
+  },
+  "fieldOpsDesignGuidance": {
+    "sourcePath": "01_Project-Hubs/synthetic-field-ops/03_build/DESIGN.md",
+    "sourceSha256": "4b688c98a489c050b6a0ecf15f2cfc3fb1ed861c15fbec2233eef1ba2b977a42"
+  }
+}

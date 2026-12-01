@@ -29,7 +29,8 @@ lints:
     severity: info
     where: "01_Project-Hubs/[!_]*/01_understand/**/*-problem-frame.md"
     pattern: "(?i)^##+\\s*problem statement"
-    message: "Problem Frame detected — confirm the Problem statement names a people-problem, not a solution; run scripts/check_frame.py for the negation-aware check."
+    forbid: "(?im)^##+\\s*problem statement[^\\n]*\\n(?:(?!^##).*\\n)*?.*\\b(agent|dashboard|ontology|platform|copilot|chatbot|portal|webapp)\\b"
+    message: "Problem statement appears to name a solution noun — confirm it describes a people-problem and run scripts/check_frame.py for the negation-aware check."
   - id: frame-missing-decisions-to-enable
     severity: error
     where: "01_Project-Hubs/[!_]*/01_understand/**/*-problem-frame.md"

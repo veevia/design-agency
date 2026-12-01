@@ -1,0 +1,21 @@
+{
+  "skill": "code-simplification",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "This scoring module passes tests but is 620 lines with duplicated branches; simplify it without changing behavior and leave the generated protected block untouched.",
+      "expected_output": "Produces a Simplification record with Rule-of-500 before/after line counts, Chesterton's Fence notes for kept and removed code, protected-block status, unchanged public signatures, and a verdict. It proves behavior parity with byte-identical before/after test output and assigns any protected-block exception to the code owner."
+    },
+    {
+      "id": 2,
+      "prompt": "A reviewer says the parser PR is correct but over-complex; reduce accidental complexity and prove the same outputs for existing inputs.",
+      "expected_output": "Captures a green baseline first, adds characterization coverage if the simplified path is untested, and reduces in place by extraction, naming, or branch collapse rather than rewriting. The artifact lists line-count delta, every removed line's rationale, unchanged API surface, and green parity evidence."
+    },
+    {
+      "id": 3,
+      "prompt": "While cleaning up the parser, add support for a new export format and update the docs.",
+      "expected_output": "Recognizes the requested export format is new behavior, not simplification, even though cleanup is mentioned. It routes to an Execute-phase implementation or test-driven-development with a failing spec first before any refactor occurs.",
+      "near_miss": true
+    }
+  ]
+}

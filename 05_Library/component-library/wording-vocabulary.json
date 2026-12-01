@@ -1,0 +1,913 @@
+{
+  "version": 1,
+  "owner": "OS steward",
+  "revisit": "2027-02-23",
+  "scope": "User-facing copy in Foundation and Shared Core components and stories. Product systems add their own rules from their DESIGN.md.",
+  "sources": [
+    {
+      "id": "mp-voice",
+      "title": "Master Present \u00b7 Voice",
+      "path": "05_Library/design-system/master-present-DESIGN.md",
+      "anchor": "voice"
+    },
+    {
+      "id": "mp-component-content",
+      "title": "Master Present \u00b7 Component content",
+      "path": "05_Library/design-system/master-present-DESIGN.md",
+      "anchor": "component-content"
+    },
+    {
+      "id": "mp-ai",
+      "title": "Master Present \u00b7 AI state model, confidence and human control",
+      "path": "05_Library/design-system/master-present-DESIGN.md",
+      "anchor": "ai-state-model"
+    },
+    {
+      "id": "mp-type",
+      "title": "Master Present \u00b7 Do's and Don'ts (sentence-case headings)",
+      "path": "05_Library/design-system/master-present-DESIGN.md",
+      "anchor": "dos-and-donts"
+    },
+    {
+      "id": "wcag",
+      "title": "WCAG 2.2 \u00b7 2.4.6 Headings and labels, 2.5.3 Label in name, 3.3.2 Labels or instructions",
+      "path": "https://www.w3.org/TR/WCAG22/",
+      "anchor": ""
+    },
+    {
+      "id": "library-audit",
+      "title": "Component library wording audit, 2026-11-23",
+      "path": "05_Library/component-library/README.md",
+      "anchor": "wording"
+    }
+  ],
+  "rules": [
+    {
+      "id": "plain-active",
+      "area": "Voice",
+      "rule": "Plain, specific and active. Lead with the finding or the decision, and cut any sentence that adds no fact.",
+      "do": "2 plants are outside target",
+      "dont": "New insights are available for your review",
+      "sources": [
+        "mp-voice"
+      ],
+      "enforced": "review"
+    },
+    {
+      "id": "no-hype",
+      "area": "Voice",
+      "rule": "No hype or filler words: insights, AI-powered, seamless, smart, leverage, powerful, unlock, effortless, cutting-edge.",
+      "do": "AI matched 11 of 12 fields",
+      "dont": "Smart, AI-powered matching",
+      "sources": [
+        "mp-voice"
+      ],
+      "enforced": "verify:wording"
+    },
+    {
+      "id": "no-apology",
+      "area": "Voice",
+      "rule": "No please, sorry, oops or \"successfully\". Say what happened and what to do next.",
+      "do": "View saved",
+      "dont": "Your view was saved successfully",
+      "sources": [
+        "mp-voice"
+      ],
+      "enforced": "verify:wording"
+    },
+    {
+      "id": "sentence-case",
+      "area": "Case and punctuation",
+      "rule": "Sentence case for every title, heading, label, button, tab, column head and status: capitalize the first word and proper nouns only. Never set labels in uppercase with letter spacing.",
+      "do": "Save view \u00b7 Decision history",
+      "dont": "Save View \u00b7 DECISION HISTORY",
+      "sources": [
+        "mp-type"
+      ],
+      "enforced": "verify:wording and verify:styles"
+    },
+    {
+      "id": "punctuation",
+      "area": "Case and punctuation",
+      "rule": "Join scope parts with a middle dot \u00b7. End an in-progress label with the single ellipsis character \u2026. Use an en dash for ranges, the minus sign \u2212 for negatives and \u00d7 for multiples. No exclamation marks.",
+      "do": "Plant \u00b7 Western operating unit \u00b7 Saving\u2026 \u00b7 Jul 22\u201331, 2026 \u00b7 4.2\u00d7 usual",
+      "dont": "Plant | Western OU \u00b7 Saving... \u00b7 Done!",
+      "sources": [],
+      "enforced": "verify:wording (ellipsis, exclamation)"
+    },
+    {
+      "id": "verb-object",
+      "area": "Actions",
+      "rule": "Buttons and menu items start with a verb and name the object or the outcome. Never OK, Submit, Confirm, Yes or No on their own.",
+      "do": "Delete draft \u00b7 Download CSV \u00b7 Record decision",
+      "dont": "OK \u00b7 Submit \u00b7 Confirm",
+      "sources": [
+        "mp-component-content"
+      ],
+      "enforced": "verify:wording"
+    },
+    {
+      "id": "confirm-echo",
+      "area": "Actions",
+      "rule": "A confirmation asks its question with the object, its confirm button repeats the verb, and its body says what will happen and whether it can be undone. ConfirmationDialog requires confirmLabel for this reason.",
+      "do": "Delete this draft? \u00b7 Delete draft",
+      "dont": "Are you sure? \u00b7 Confirm",
+      "sources": [
+        "mp-ai",
+        "mp-component-content"
+      ],
+      "enforced": "type: confirmLabel is required"
+    },
+    {
+      "id": "unique-names",
+      "area": "Actions",
+      "rule": "Repeated actions take their object into the accessible name. Icon-only buttons name the action, not the icon. The accessible name starts with the visible text.",
+      "do": "Open stage Production \u00b7 Close details",
+      "dont": "Open stage (\u00d75) \u00b7 X",
+      "sources": [
+        "wcag",
+        "library-audit"
+      ],
+      "enforced": "interaction tests"
+    },
+    {
+      "id": "loading",
+      "area": "States",
+      "rule": "Loading text says what is loading, as a verb and an object. Show a percentage only when it is measured.",
+      "do": "Loading decision history",
+      "dont": "Loading\u2026 42%",
+      "sources": [
+        "mp-ai"
+      ],
+      "enforced": "review"
+    },
+    {
+      "id": "empty",
+      "area": "States",
+      "rule": "An empty state says why the area is empty and offers the next useful step.",
+      "do": "No open cases. New cases appear here when a signal needs a decision.",
+      "dont": "No data",
+      "sources": [
+        "mp-component-content"
+      ],
+      "enforced": "verify:wording (No data)"
+    },
+    {
+      "id": "error",
+      "area": "States",
+      "rule": "An error says what failed, what was kept and how to fix it, beside the field or in the view. Its action is \"Try again\".",
+      "do": "The supplier directory did not respond. Your edits are kept.",
+      "dont": "Error: request failed",
+      "sources": [
+        "mp-component-content",
+        "mp-ai"
+      ],
+      "enforced": "verify:wording (Error: prefix)"
+    },
+    {
+      "id": "toast",
+      "area": "States",
+      "rule": "A toast reports a finished action in the past tense with at most one action, such as Undo or Try again. Offer Undo only when the reversal is real.",
+      "do": "3 findings archived \u00b7 Undo",
+      "dont": "Archiving was completed successfully!",
+      "sources": [
+        "mp-ai"
+      ],
+      "enforced": "review"
+    },
+    {
+      "id": "status-condition",
+      "area": "Status",
+      "rule": "A status names a condition, not a verdict, and comes from statusVocabulary.ts. Pair its color with the word and, in grids, a glyph from evidenceGlyph.",
+      "do": "Needs review \u00b7 Outside target \u00b7 Within limits",
+      "dont": "Bad \u00b7 Good \u00b7 Risk",
+      "sources": [],
+      "enforced": "statusVocabulary.ts"
+    },
+    {
+      "id": "numbers",
+      "area": "Numbers and dates",
+      "rule": "Numerals with the unit beside them, counts with their denominator, deltas with their reference. Show a missing value as \u2014 with its reason and zero as 0.",
+      "do": "1 of 8 \u00b7 1.64 L/L \u00b7 +3.6% vs 1.58 target",
+      "dont": "1 \u00b7 1.64 \u00b7 +3.6%",
+      "sources": [
+        "mp-voice"
+      ],
+      "enforced": "review"
+    },
+    {
+      "id": "dates",
+      "area": "Numbers and dates",
+      "rule": "Write dates as \"Jul 31, 2026\" in text. Use 2026-07-31 and 24-hour times only in raw-data tables and exports.",
+      "do": "Data through Jul 31, 2026",
+      "dont": "Data through 7/31/26",
+      "sources": [],
+      "enforced": "verify:wording (slash dates)"
+    },
+    {
+      "id": "ai-attribution",
+      "area": "AI",
+      "rule": "Say what AI did and who decides. Label generated content as an AI draft. AI never approves.",
+      "do": "AI matched 11 of 12 fields \u00b7 A person decides; nothing is sent",
+      "dont": "Approved by AI",
+      "sources": [
+        "mp-ai"
+      ],
+      "enforced": "review"
+    },
+    {
+      "id": "ai-confidence",
+      "area": "AI",
+      "rule": "Give confidence in words with a reason. A percentage appears only beside its word.",
+      "do": "Low confidence: two of five sources disagree \u00b7 AI 91% \u00b7 High",
+      "dont": "91%",
+      "sources": [
+        "mp-ai"
+      ],
+      "enforced": "review"
+    },
+    {
+      "id": "field-labels",
+      "area": "Inclusion",
+      "rule": "Every field has a label. A placeholder gives an example, never the label.",
+      "do": "Response reason \u00b7 placeholder: Explain why the case should remain private.",
+      "dont": "Placeholder only: Enter reason",
+      "sources": [
+        "wcag"
+      ],
+      "enforced": "axe"
+    },
+    {
+      "id": "brand-neutral",
+      "area": "Inclusion",
+      "rule": "Foundation and Shared Core copy names no product, customer or person. Product terms stay in their system.",
+      "do": "Water operations \u00b7 North Valley production plant",
+      "dont": "Relay Dispatch \u00b7 Sample Hub",
+      "sources": [
+        "library-audit"
+      ],
+      "enforced": "verify:catalog (brandTerms)"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "open",
+      "group": "Actions",
+      "canonical": "Open",
+      "meaning": "Go to an object, or bring it up in a dialog or drawer.",
+      "example": "Open case",
+      "synonyms": [
+        "View",
+        "Go to",
+        "Show",
+        "Launch",
+        "See"
+      ],
+      "notThis": "Inspect stays for a detail panel beside the object; Open leaves the current view.",
+      "status": "settled",
+      "evidence": "observed: 17 Open labels vs 3 View labels in the library",
+      "retired": [
+        {
+          "term": "View",
+          "match": "label-start"
+        },
+        {
+          "term": "Go to",
+          "match": "label-start"
+        },
+        {
+          "term": "Click here",
+          "match": "phrase"
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "group": "Actions",
+      "canonical": "Close",
+      "meaning": "Hide a surface the person can reopen: dialog, drawer, panel or tour.",
+      "example": "Close details",
+      "synonyms": [
+        "Exit",
+        "Hide"
+      ],
+      "notThis": "Dismiss removes a notification for good.",
+      "status": "settled",
+      "evidence": "observed: Close on every dialog, drawer and tour",
+      "retired": [
+        {
+          "term": "Exit",
+          "match": "label-exact"
+        }
+      ]
+    },
+    {
+      "id": "dismiss",
+      "group": "Actions",
+      "canonical": "Dismiss",
+      "meaning": "Remove a notification or suggestion; it does not come back.",
+      "example": "Dismiss notification",
+      "synonyms": [
+        "Ignore"
+      ],
+      "notThis": "Close hides a surface that can reopen.",
+      "status": "settled",
+      "evidence": "observed: ActionToaster, SignalCard",
+      "retired": []
+    },
+    {
+      "id": "cancel",
+      "group": "Actions",
+      "canonical": "Cancel",
+      "meaning": "Leave a dialog or form without applying anything.",
+      "example": "Cancel",
+      "synonyms": [
+        "Abort"
+      ],
+      "notThis": "Name it \"Discard changes\" when unsaved edits are thrown away.",
+      "status": "settled",
+      "evidence": "observed: ConfirmationDialog, InvitationResponseDialog",
+      "retired": [
+        {
+          "term": "Abort",
+          "match": "label-exact"
+        }
+      ]
+    },
+    {
+      "id": "save",
+      "group": "Actions",
+      "canonical": "Save",
+      "meaning": "Keep work in progress without publishing it, such as a draft or a view.",
+      "example": "Save view",
+      "synonyms": [
+        "Store",
+        "Keep"
+      ],
+      "notThis": "Apply puts a choice into effect.",
+      "status": "settled",
+      "evidence": "observed: Save, Save view, Save assessment",
+      "retired": []
+    },
+    {
+      "id": "apply",
+      "group": "Actions",
+      "canonical": "Apply",
+      "meaning": "Put a choice into effect on the current view or object.",
+      "example": "Apply to case",
+      "synonyms": [
+        "Use",
+        "Set"
+      ],
+      "notThis": "Save keeps work for later.",
+      "status": "settled",
+      "evidence": "observed: Apply to case",
+      "retired": []
+    },
+    {
+      "id": "record-decision",
+      "group": "Actions",
+      "canonical": "Record decision",
+      "meaning": "Commit a person's decision and its rationale; the decision itself is Approve, Request changes, Hold or Reject.",
+      "example": "Record decision",
+      "synonyms": [
+        "Submit",
+        "Confirm",
+        "OK",
+        "Yes",
+        "No"
+      ],
+      "notThis": "AI never records an approval.",
+      "status": "settled",
+      "evidence": "observed: ReviewDecisionForm; ConfirmationDialog defaulted to Confirm until this audit",
+      "retired": [
+        {
+          "term": "OK",
+          "match": "label-exact"
+        },
+        {
+          "term": "Okay",
+          "match": "label-exact"
+        },
+        {
+          "term": "Submit",
+          "match": "label-exact"
+        },
+        {
+          "term": "Confirm",
+          "match": "label-exact"
+        },
+        {
+          "term": "Yes",
+          "match": "label-exact"
+        },
+        {
+          "term": "No",
+          "match": "label-exact"
+        }
+      ]
+    },
+    {
+      "id": "remove",
+      "group": "Actions",
+      "canonical": "Remove",
+      "meaning": "Take an item out of a set; the item still exists elsewhere.",
+      "example": "Remove Regulatory",
+      "synonyms": [
+        "Unselect",
+        "Take out"
+      ],
+      "notThis": "Delete destroys the item.",
+      "status": "settled",
+      "evidence": "observed: FilterChipGroup",
+      "retired": []
+    },
+    {
+      "id": "delete",
+      "group": "Actions",
+      "canonical": "Delete",
+      "meaning": "Destroy an item permanently. Name the item and say that it cannot be undone.",
+      "example": "Delete draft",
+      "synonyms": [
+        "Erase",
+        "Trash",
+        "Destroy"
+      ],
+      "notThis": "Remove keeps the item; Clear empties a field.",
+      "status": "settled",
+      "evidence": "observed: ConfirmationDialog Destructive story",
+      "retired": [
+        {
+          "term": "Trash",
+          "match": "label-start"
+        }
+      ]
+    },
+    {
+      "id": "clear",
+      "group": "Actions",
+      "canonical": "Clear",
+      "meaning": "Empty a field, or set a selection back to none.",
+      "example": "Clear filters",
+      "synonyms": [
+        "Empty",
+        "Wipe"
+      ],
+      "notThis": "Reset restores starting values that are not empty.",
+      "status": "settled",
+      "evidence": "observed: Clear, Clear filters",
+      "retired": []
+    },
+    {
+      "id": "reset",
+      "group": "Actions",
+      "canonical": "Reset",
+      "meaning": "Restore the starting values.",
+      "example": "Reset to baseline",
+      "synonyms": [
+        "Revert",
+        "Restore defaults"
+      ],
+      "notThis": "Undo reverses only the last action.",
+      "status": "settled",
+      "evidence": "observed: WhatIfPlanner",
+      "retired": []
+    },
+    {
+      "id": "undo",
+      "group": "Actions",
+      "canonical": "Undo",
+      "meaning": "Reverse the last action. Offer it only when the reversal is real.",
+      "example": "Undo",
+      "synonyms": [
+        "Roll back"
+      ],
+      "notThis": "Reset restores every starting value.",
+      "status": "settled",
+      "evidence": "observed: ActionToaster",
+      "retired": []
+    },
+    {
+      "id": "try-again",
+      "group": "Actions",
+      "canonical": "Try again",
+      "meaning": "Repeat a load or an action that failed.",
+      "example": "Try again",
+      "synonyms": [
+        "Retry",
+        "Reload"
+      ],
+      "notThis": "Refresh is a different action: fetch newer data when nothing failed.",
+      "status": "settled",
+      "evidence": "observed: DataStateView default across 45 data views; one story used Retry. Master Present's AI state table names the control Retry; this is its label.",
+      "retired": [
+        {
+          "term": "Retry",
+          "match": "label-exact"
+        },
+        {
+          "term": "Reload",
+          "match": "label-exact"
+        }
+      ]
+    },
+    {
+      "id": "ask-ai",
+      "group": "Actions",
+      "canonical": "Ask AI",
+      "meaning": "Invoke the assistant on the current object. Use \"Ask <assistant name>\" when the product names it.",
+      "example": "Ask AI",
+      "synonyms": [
+        "AI assist",
+        "Generate",
+        "Copilot"
+      ],
+      "notThis": "A specific outcome beats both: \"Draft rebuttal\".",
+      "status": "settled",
+      "evidence": "observed: EvidenceDocument used \"AI assist\", a noun phrase, until this audit",
+      "retired": [
+        {
+          "term": "AI assist",
+          "match": "phrase"
+        }
+      ]
+    },
+    {
+      "id": "accept",
+      "group": "Actions",
+      "canonical": "Accept",
+      "meaning": "Take an AI suggestion as it stands. The person can also edit it, override it or flag it.",
+      "example": "Accept suggestion",
+      "synonyms": [
+        "Take suggestion",
+        "Use suggestion"
+      ],
+      "notThis": "Confirm on its own is retired; Agree and Disagree rate a response instead.",
+      "status": "settled",
+      "evidence": "reported: Master Present AI state model lists Accept, edit, regenerate and dismiss; ConfirmOverrideFlag said Confirm until this audit",
+      "retired": []
+    },
+    {
+      "id": "download",
+      "group": "Actions",
+      "canonical": "Download",
+      "meaning": "Get a file onto the device; name what and the format.",
+      "example": "Download CSV",
+      "synonyms": [
+        "Export"
+      ],
+      "notThis": "",
+      "status": "proposed",
+      "evidence": "reported: ClientSystem uses \"Download day (CSV)\"; Master Present's example is \"Export PDF\"; the library has 3 Export and 1 Download labels. Needs the owner's call before enforcement.",
+      "retired": [],
+      "decision": {
+        "owner": "OS steward",
+        "trigger": "The next product build adds a file action, or Master Present revises its Export PDF example.",
+        "expiry": "2027-02-23",
+        "recommendation": "Download, because it names what the person gets; keep Export only for sending to another system."
+      }
+    },
+    {
+      "id": "assistant",
+      "group": "People and AI",
+      "canonical": "assistant",
+      "meaning": "The conversational AI in a rail or composer. The product supplies its name; the library default is \"Assistant\".",
+      "example": "Message the assistant",
+      "synonyms": [
+        "workspace agent",
+        "bot",
+        "chatbot"
+      ],
+      "notThis": "Write Copilot only for Microsoft Copilot.",
+      "status": "settled",
+      "evidence": "observed: CopilotHeader said Assistant while CopilotComposer said workspace agent; both are now named Assistant* in code",
+      "retired": [
+        {
+          "term": "workspace agent",
+          "match": "phrase"
+        },
+        {
+          "term": "chatbot",
+          "match": "phrase"
+        }
+      ]
+    },
+    {
+      "id": "agent",
+      "group": "People and AI",
+      "canonical": "agent",
+      "meaning": "An AI that carries out a task with tools on someone's behalf, shown with a two-letter monogram.",
+      "example": "Agent response",
+      "synonyms": [
+        "worker"
+      ],
+      "notThis": "The assistant is the one people talk to.",
+      "status": "settled",
+      "evidence": "observed: AgentIdentity, AgentResponse",
+      "retired": []
+    },
+    {
+      "id": "ai",
+      "group": "People and AI",
+      "canonical": "AI",
+      "meaning": "The actor in a sentence about generated or matched content, and the label on drafts.",
+      "example": "AI matched 11 of 12 fields \u00b7 AI draft",
+      "synonyms": [
+        "the model",
+        "the algorithm",
+        "the system"
+      ],
+      "notThis": "",
+      "status": "settled",
+      "evidence": "reported: ClientSystem Content and microcopy",
+      "retired": [
+        {
+          "term": "AI-powered",
+          "match": "phrase"
+        }
+      ]
+    },
+    {
+      "id": "person",
+      "group": "People and AI",
+      "canonical": "you / a person",
+      "meaning": "The human who reads, decides or approves.",
+      "example": "Waiting for your review \u00b7 A person decides",
+      "synonyms": [
+        "user",
+        "the human",
+        "end user"
+      ],
+      "notThis": "Name the role when it matters: Quality lead.",
+      "status": "settled",
+      "evidence": "reported: ClientSystem \"A person decides; nothing is sent\"",
+      "retired": [
+        {
+          "term": "the user",
+          "match": "phrase"
+        },
+        {
+          "term": "end user",
+          "match": "phrase"
+        }
+      ]
+    },
+    {
+      "id": "needs-review",
+      "group": "Status",
+      "canonical": "Needs review",
+      "meaning": "Work waits for a person to check it.",
+      "example": "Needs review",
+      "synonyms": [
+        "Review (as a status)",
+        "Pending review",
+        "To review"
+      ],
+      "notThis": "\"Review\" on its own is the action.",
+      "status": "settled",
+      "evidence": "observed: \"Review\" was both a status label and a button label",
+      "retired": [
+        {
+          "term": "Pending review",
+          "match": "phrase"
+        }
+      ]
+    },
+    {
+      "id": "needs-action",
+      "group": "Status",
+      "canonical": "Needs action",
+      "meaning": "A limit is broken or a step is blocked until someone acts.",
+      "example": "Needs action",
+      "synonyms": [
+        "Action needed",
+        "Action",
+        "Urgent"
+      ],
+      "notThis": "",
+      "status": "settled",
+      "evidence": "reported: ClientSystem status matrix \"Needs action\"; the library said \"Action needed\"",
+      "retired": [
+        {
+          "term": "Action needed",
+          "match": "phrase"
+        }
+      ]
+    },
+    {
+      "id": "waiting",
+      "group": "Status",
+      "canonical": "Waiting for <who>",
+      "meaning": "Work is pending on a named party.",
+      "example": "Waiting for your review \u00b7 Waiting for answer",
+      "synonyms": [
+        "Pending",
+        "Awaiting"
+      ],
+      "notThis": "",
+      "status": "settled",
+      "evidence": "reported: ClientSystem \"Waiting for your decision\"",
+      "retired": [
+        {
+          "term": "Awaiting",
+          "match": "label-start"
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "group": "Status",
+      "canonical": "Done",
+      "meaning": "A step or decision is complete.",
+      "example": "Done",
+      "synonyms": [
+        "Complete",
+        "Completed",
+        "Finished"
+      ],
+      "notThis": "",
+      "status": "settled",
+      "evidence": "observed: caseStepStatus, decisionEntryStatus",
+      "retired": []
+    },
+    {
+      "id": "missing",
+      "group": "Status",
+      "canonical": "Missing",
+      "meaning": "No value or reading exists. Show \u2014 with the reason.",
+      "example": "\u2014 Missing \u00b7 No CoA",
+      "synonyms": [
+        "N/A",
+        "Null",
+        "No data"
+      ],
+      "notThis": "Unknown means a value exists but cannot be classified.",
+      "status": "settled",
+      "evidence": "observed: evidenceStatus, sourceReadinessStatus, comparisonStatus",
+      "retired": [
+        {
+          "term": "N/A",
+          "match": "phrase"
+        },
+        {
+          "term": "No data",
+          "match": "label-exact"
+        }
+      ]
+    },
+    {
+      "id": "unknown",
+      "group": "Status",
+      "canonical": "Unknown",
+      "meaning": "A value exists but cannot be classified.",
+      "example": "? Unknown",
+      "synonyms": [
+        "Unclear",
+        "Indeterminate"
+      ],
+      "notThis": "Missing means there is no value.",
+      "status": "settled",
+      "evidence": "observed: evidenceStatus",
+      "retired": []
+    },
+    {
+      "id": "finding",
+      "group": "Content",
+      "canonical": "finding",
+      "meaning": "A checked result that needs a decision.",
+      "example": "3 findings archived",
+      "synonyms": [
+        "insight",
+        "observation",
+        "alert"
+      ],
+      "notThis": "",
+      "status": "settled",
+      "evidence": "observed: 4 uses of insight or insights in stories and HumanAgentFlow",
+      "retired": [
+        {
+          "term": "insight",
+          "match": "phrase"
+        }
+      ]
+    },
+    {
+      "id": "evidence",
+      "group": "Content",
+      "canonical": "evidence",
+      "meaning": "The sources a claim rests on, tagged Observed, Reported or Assumed.",
+      "example": "Evidence coverage",
+      "synonyms": [
+        "proof",
+        "backup"
+      ],
+      "notThis": "",
+      "status": "settled",
+      "evidence": "observed: evidenceProvenanceStatus",
+      "retired": []
+    },
+    {
+      "id": "source",
+      "group": "Content",
+      "canonical": "source",
+      "meaning": "Where data comes from, named with its cadence.",
+      "example": "Meter, hourly",
+      "synonyms": [
+        "feed",
+        "connector",
+        "integration"
+      ],
+      "notThis": "",
+      "status": "settled",
+      "evidence": "reported: ClientSystem Figures, units and dates",
+      "retired": []
+    },
+    {
+      "id": "plant",
+      "group": "ClientSystem domain",
+      "canonical": "plant",
+      "meaning": "A production or distribution location in ClientSystem copy. Raw data keys such as facility_id stay as they are.",
+      "example": "North Valley production plant",
+      "synonyms": [
+        "site",
+        "facility"
+      ],
+      "notThis": "Shared Core may say site when the domain is not ClientSystem.",
+      "status": "proposed",
+      "evidence": "reported: ClientSystem DESIGN.md says plant throughout; stories mix plant, site and facility",
+      "retired": [],
+      "decision": {
+        "owner": "OS steward",
+        "trigger": "The next ClientSystem component or story names a location.",
+        "expiry": "2027-02-23",
+        "recommendation": "Plant in ClientSystem copy; site stays available to Shared Core."
+      }
+    }
+  ],
+  "bannedPhrases": [
+    {
+      "term": "please",
+      "rule": "no-apology"
+    },
+    {
+      "term": "sorry",
+      "rule": "no-apology"
+    },
+    {
+      "term": "oops",
+      "rule": "no-apology"
+    },
+    {
+      "term": "successfully",
+      "rule": "no-apology"
+    },
+    {
+      "term": "insights",
+      "rule": "no-hype"
+    },
+    {
+      "term": "seamless",
+      "rule": "no-hype"
+    },
+    {
+      "term": "seamlessly",
+      "rule": "no-hype"
+    },
+    {
+      "term": "smart",
+      "rule": "no-hype"
+    },
+    {
+      "term": "leverage",
+      "rule": "no-hype"
+    },
+    {
+      "term": "powerful",
+      "rule": "no-hype"
+    },
+    {
+      "term": "unlock",
+      "rule": "no-hype"
+    },
+    {
+      "term": "effortless",
+      "rule": "no-hype"
+    },
+    {
+      "term": "effortlessly",
+      "rule": "no-hype"
+    },
+    {
+      "term": "cutting-edge",
+      "rule": "no-hype"
+    }
+  ],
+  "exceptions": [
+    {
+      "file": "src/systems/fieldOps/patterns/cases/CaseNotes.tsx",
+      "rule": "sentence-case",
+      "text": "Add Waterplan signal",
+      "reason": "Waterplan is a product name; ClientSystem DESIGN.md names its marks."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "skill": "test-driven-development",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Implement a cap so recommendations with unverified citations keep confidence at or below 60; use TDD and show red-green-refactor.",
+      "expected_output": "Produces a TDD record with Red, Green, Refactor, Prove-It, pyramid, and golden-case sections. It shows the failing test first for the confidence cap, the smallest code change to pass, green run output after refactor, and at least one agent-output golden case before handoff to the eval harness."
+    },
+    {
+      "id": 2,
+      "prompt": "Fix the bug where empty input returns approved=true; write the reproduction test first and make it pass before changing production code.",
+      "expected_output": "Starts with a failing reproduction test that fails on the old code for the right assertion, then applies the smallest fix and shows the same test passing. The artifact explicitly follows Red-Green-Refactor, records the red and green logs, and rejects the change if the test never failed first."
+    },
+    {
+      "id": 3,
+      "prompt": "Run the full browser flow for the local app and capture console and network errors from DevTools.",
+      "expected_output": "Recognizes this is live runtime verification, not test-first implementation, even though it uses the word test. It routes to browser-testing-with-devtools and does not over-apply Red-Green-Refactor or create unit tests unnecessarily.",
+      "near_miss": true
+    }
+  ]
+}

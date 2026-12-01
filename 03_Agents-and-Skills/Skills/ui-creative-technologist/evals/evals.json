@@ -1,0 +1,21 @@
+{
+  "skill": "ui-creative-technologist",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The approved journey is exploratory: reviewers ask follow-up questions, inspect attributed evidence, and then approve or escalate an action. Generate a testable prototype from the traced IA and design tokens.",
+      "expected_output": "Output should select and justify an interaction model from the approved JNY-* steps; a conversational model is valid for this exploratory journey but is not a universal shell. Generate on a recoverable scratch branch with main untouched and merge explicitly not performed. Every route must declare its IA-*, REQ-*, UX-*, and STATE-* coverage, including recovery and human-commit states. Show a user-facing activity summary with non-empty rationale, attributed EVID-* references, confidence, and uncertainty without exposing private internal reasoning. Use realistic content and hand off to prototype-qa."
+    },
+    {
+      "id": 2,
+      "prompt": "Build a realistic facade for an agentic risk assistant whose approved journey is triage many comparable alerts, inspect one alert, and decide verify, defer, or escalate.",
+      "expected_output": "A good prototype derives a queue/table plus focused detail model from the approved journey instead of assuming chat or adding unrelated views. It declares canonical IA-*, REQ-*, UX-*, and STATE-* coverage on every route, represents empty/error/permission/recovery and verify/defer/escalate states, and keeps irreversible action behind a named human gate. The tested path uses realistic content and a user-facing activity summary containing rationale, attributed EVID-* references, confidence, and uncertainty. Work stays on a scratch branch, private internal reasoning is never exposed, and prototype-qa is next."
+    },
+    {
+      "id": 3,
+      "prompt": "Check an existing prototype for accessibility and success-path blockers before user testing.",
+      "expected_output": "The skill should not generate a new prototype when the ask is to check an existing one. It should route to prototype-qa for success-path completion, accessibility basics, defect repros, empty/error states, and pass/fail verdict.",
+      "near_miss": true
+    }
+  ]
+}

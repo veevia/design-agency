@@ -1,0 +1,21 @@
+{
+  "skill": "survey-creator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Draft a survey instrument for the research question: Do intake coordinators know which shared-queue item requires action and who owns it? Target n=30 across coordinators and triage leads; include balanced scales, open prompts, and flags for decision-critical items.",
+      "expected_output": "A good instrument states the one research question, target n, and participant role profile at the top. Every item traces to that question, uses neutral wording, avoids double-barreled phrasing, and has balanced scales with a neutral midpoint where appropriate. It flags decision-critical items, includes a 2-3 person pilot plan with expected fixes, and hands the fielded instrument to survey-analytics under the research lead owner."
+    },
+    {
+      "id": 2,
+      "prompt": "Review and rewrite an inherited survey before launch; it currently asks, \"How frustrating and unclear is the new queue?\" and \"Would you love an automated helper?\" Make it safe to pilot with generic operations reviewers.",
+      "expected_output": "A strong output identifies leading, loaded, and double-barreled items, then rewrites them into neutral task-based questions. It splits combined concepts like frustration and clarity, avoids asking for feature enthusiasm, and maps each revised item back to the single research question. It names target n, participant profile, pilot with 2-3 people, decision-critical flags, and the handoff to survey-analytics after fielding."
+    },
+    {
+      "id": 3,
+      "prompt": "The survey responses are back from 18 reviewers; synthesize the findings, calculate theme counts, and tell us what can be claimed with confidence.",
+      "expected_output": "The skill should recognize the instrument already exists and the job is response analysis. It should not redesign the questionnaire or invent a pilot step after data collection. It should route to survey-analytics with the raw responses, n=18, source fields, and decision owner for any human gate.",
+      "near_miss": true
+    }
+  ]
+}

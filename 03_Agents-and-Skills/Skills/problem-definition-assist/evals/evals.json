@@ -1,0 +1,21 @@
+{
+  "skill": "problem-definition-assist",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We have findings F1-F6 and JTBD notes, but the team is unsure whether to write the problem statement, map pains, generate HMWs, or form a hypothesis. Route the next framing step.",
+      "expected_output": "A good router output selects exactly one framing module based on current readiness, with the input contract it will pass and one traffic-light route. If no committed problem statement exists, it should route to problem-statement-builder, cite upstream evidence presence, name the framing owner, and avoid loading all four modules."
+    },
+    {
+      "id": 2,
+      "prompt": "The problem statement is committed, but stakeholders are arguing about which role's pain matters most. Which framing module should we dispatch?",
+      "expected_output": "The artifact should classify the step as pain mapping and route to pain-point-mapper only, passing the statement, personas/roles, and finding ids. It should record the route with \ud83d\udfe2/\ud83d\udfe1/\ud83d\udd34, name the design owner, and preserve the sequence statement \u2192 pains \u2192 HMW \u2192 hypothesis."
+    },
+    {
+      "id": 3,
+      "prompt": "We already have HMWs and need to rank them by value, confidence, and effort for the roadmap.",
+      "expected_output": "The skill should not keep routing within the framing cluster because the ask is prioritization. It should route to prioritization-alignment-assist or directly to pathfinder-prioritizer, not to problem-statement-builder, pain-point-mapper, HMW generation, or hypothesis creation.",
+      "near_miss": true
+    }
+  ]
+}

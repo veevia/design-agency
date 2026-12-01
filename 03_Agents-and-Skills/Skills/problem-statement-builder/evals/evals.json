@@ -1,0 +1,21 @@
+{
+  "skill": "problem-statement-builder",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Use findings F1-F4 to write one problem statement for the intake workflow. Candidate framings are slow assignment, unclear next action, and fragmented systems.",
+      "expected_output": "A good artifact commits to one crisp, solution-free sentence traced to finding ids and passing a 10-second restate test. It lists at least two competing framings set aside with reasons, avoids solution nouns like dashboard or integration, closes with a traffic-light and owner, and hands off to pain-point-mapper."
+    },
+    {
+      "id": 2,
+      "prompt": "Research shows coordinators understand why a case is flagged but not what decision to make next. Turn that evidence into a restatable problem statement and note rejected alternatives.",
+      "expected_output": "The output should be a single-sentence gap statement, not a feature request, with [reported] or [observed] evidence references and the cost of the status quo. It should include set-aside framings, restate-test status, and the accountable framing owner for downstream pain mapping."
+    },
+    {
+      "id": 3,
+      "prompt": "The problem statement is approved; now map each role's pain and rank the cross-role patterns.",
+      "expected_output": "The skill should not rebuild the problem statement when the user explicitly says it is approved. It should route to pain-point-mapper, whose job is to attach pains to roles, sources, rankings, and problem classes.",
+      "near_miss": true
+    }
+  ]
+}

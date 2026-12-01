@@ -1,0 +1,22 @@
+[
+  { "query": "I've got a pile of research findings — shape them into a report my execs will actually read in ten seconds", "should_trigger": true },
+  { "query": "structure this synthesis with a TL;DR, the gap in numbers, and every finding paired with an opportunity", "should_trigger": true },
+  { "query": "my VP wants a one-pager: who feels the pain, what the data says, what we do — every claim sourced", "should_trigger": true },
+  { "query": "lay out our interview findings as a persona x pain matrix and a ranked leaderboard so we know what to fix first", "should_trigger": true },
+  { "query": "turn this messy analysis doc into a skimmable finding-to-opportunity report before we build the deck", "should_trigger": true },
+  { "query": "format the discovery readout — i keep getting 'too long, whats the point?' back from leadership", "should_trigger": true },
+  { "query": "we have evidence tags on everything but no spine — give the report a who/what/how arc", "should_trigger": true },
+  { "query": "outline a single-source-of-truth cockpit from these findings: KPIs, a heatmap, and what's at risk", "should_trigger": true },
+  { "query": "each finding in my synthesis is just floating — pair them with How-Might-We opportunities and rank them", "should_trigger": true },
+  { "query": "draft the report structure for our Q3 research synthesis, evidence-tagged, exec summary on top", "should_trigger": true },
+  { "query": "build the actual HTML page from this report outline", "should_trigger": false, "rationale": "rendering the report is html-report-generator; this skill only shapes the structure (near-miss: shares 'report')" },
+  { "query": "I just need the one-line decision recorded with a traffic light", "should_trigger": false, "rationale": "a single decision record is design-decision-articulator, not a full report" },
+  { "query": "run the analysis on the raw survey responses into findings first", "should_trigger": false, "rationale": "near-miss: shares 'analysis'/'findings' but producing findings from raw responses is survey-analytics; this skill formats findings that already exist" },
+  { "query": "build me a persona from these findings", "should_trigger": false, "rationale": "near-miss: shares 'persona'/'findings' but modeling a persona is persona-archetype-creator" },
+  { "query": "rank our build opportunities into a prioritized backlog", "should_trigger": false, "rationale": "ranking opportunities for build is pathfinder-prioritizer" },
+  { "query": "extract the tables from this PDF report", "should_trigger": false, "rationale": "near-miss: shares 'report' but this is PDF extraction (pdf skill), not synthesis formatting" },
+  { "query": "write the PRD for the feature we already picked", "should_trigger": false, "rationale": "downstream spec authoring is prd-author" },
+  { "query": "fix the broken chart rendering in our report web component", "should_trigger": false, "rationale": "near-miss: 'report' but this is a code bug, not report structuring" },
+  { "query": "create a survey to gather the findings in the first place", "should_trigger": false, "rationale": "no findings yet — building the instrument is survey-creator" },
+  { "query": "schedule the readout meeting with stakeholders", "should_trigger": false, "rationale": "scheduling/ops, unrelated to report structuring" }
+]

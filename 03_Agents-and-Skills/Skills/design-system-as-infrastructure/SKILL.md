@@ -45,11 +45,15 @@ budget:
 
 ## Steps
 
-1. **Read the instructions**: [`05_Library/DESIGN-SYSTEM-AI-INSTRUCTIONS.md`](../../../05_Library/DESIGN-SYSTEM-AI-INSTRUCTIONS.md) names your team's source hierarchy.
-2. **Reach in order**: (1) your component library and its tokens, (2) your icon set (`figma-icon-sync` for custom icons), (3) the starter theme tokens in `05_Library/_starters/next-tailwind/src/app/globals.css`, (4) only then something new — and propose it back to the system.
+1. **Resolve the governing visual authority** before writing UI, diagrams, or decks:
+   ```sh
+   python3 03_Agents-and-Skills/Skills/design-system-as-infrastructure/scripts/resolve_design_authority.py <target>
+   ```
+   A hub's own `DESIGN.md` (`_assets/DESIGN.md` or `02_design/DESIGN.md`) wins first, then a registered system in `05_Library/component-library/`, and otherwise the white-label fallback `05_Library/design-system/master-present-DESIGN.md` ([`05_Library/DESIGN-SYSTEM-AI-INSTRUCTIONS.md`](../../../05_Library/DESIGN-SYSTEM-AI-INSTRUCTIONS.md)).
+2. **Reach in order**: (1) `05_Library/component-library/` (`npm --prefix 05_Library/component-library run find -- <query>`) and your `DESIGN.md` tokens, (2) your icon set (`@fluentui/react-icons`, `@fabric-msft/svg-icons`, or `figma-icon-sync` for custom icons), (3) the starter theme tokens in `05_Library/_starters/next-tailwind/src/app/globals.css`, (4) only then something new — and propose it back to the system.
 3. **Generate states together**: happy path plus empty, loading, error, and no-results.
-4. **Check accessibility** against the system's specs: focus order, contrast, labels.
-5. **Lint**: `python3 06_Engine/harness/lint-skill.py design-system-as-infrastructure`.
+4. **Check accessibility** against the system's specs: focus order, contrast, labels, and `ui-design-laws`.
+5. **Lint & audit**: `python3 06_Engine/harness/lint-skill.py design-system-as-infrastructure`, `node 05_Library/tools/verify-design-tokens.mjs --check`, and `node 05_Library/tools/audit-ui-libraries.mjs --project <target>`.
 6. **Render and look**: judge the screenshot, not the source (`rubric-authoring` explains render-and-score).
 
 Plug-ins extend this skill when mounted: the FDE Design Toolkit (`03_Agents-and-Skills/Skills/fde-design-toolkit/`) and the UI/UX reference kit (`03_Agents-and-Skills/Skills/ui-ux-pro-max-skill/`) are discovered automatically after `python3 06_Engine/scripts/agency.py plugin add <name>`.

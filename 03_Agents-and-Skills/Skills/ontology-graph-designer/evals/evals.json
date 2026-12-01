@@ -1,0 +1,21 @@
+{
+  "skill": "ontology-graph-designer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Model the entities and relationships a risk agent needs to compute blast radius for policy changes.",
+      "expected_output": "Output should be an Ontology spec with typed, vocabulary-aligned entities, relationship types, cardinality where useful, source map, and reasoning paths. It must map 100% of nodes and edges to real sources, confirm zero dead-end query paths, bound the model to blast-radius reasoning, and hand off to context-engineer and data-integration-designer."
+    },
+    {
+      "id": 2,
+      "prompt": "Design the graph for support escalation: customer account, contract, ticket, SLA, owner, and decision; map each to real sources.",
+      "expected_output": "A good artifact lists entities and edges such as account has contract and ticket governed_by SLA, then maps every entity/edge to an accessible source. It should show required traversals, flag or cut unsupported nodes, align names to the controlled vocabulary, identify SME approval, and report Dead ends: 0."
+    },
+    {
+      "id": 3,
+      "prompt": "Create a flat glossary mapping synonyms to canonical terms before we build navigation.",
+      "expected_output": "The skill should not create a graph when the ask is a flat controlled vocabulary. It should route to terminology-taxonomy-designer for canonical terms, synonyms, retired terms, and taxonomy alignment.",
+      "near_miss": true
+    }
+  ]
+}

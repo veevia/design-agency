@@ -1,0 +1,22 @@
+[
+  { "query": "write the PRD with goals, non-goals, success metrics, and rollback triggers", "should_trigger": true },
+  { "query": "turn our committed POV and ranked scope into a buildable spec", "should_trigger": true },
+  { "query": "engineering needs a handoff doc — give them requirements with non-goals", "should_trigger": true },
+  { "query": "draft the product requirements document for this feature", "should_trigger": true },
+  { "query": "what are the rollback triggers if this launch goes wrong? put them in the spec", "should_trigger": true },
+  { "query": "make sure every requirement traces back to the POV or a finding", "should_trigger": true },
+  { "query": "the non-goals list is empty — write the PRD properly so we don't scope-creep on day one", "should_trigger": true },
+  { "query": "author a handoff-ready PRD an engineer can build from alone", "should_trigger": true },
+  { "query": "spec the success metrics and an owner for each goal", "should_trigger": true },
+  { "query": "my eng lead asked for goals, non-goals, metrics, and rollback in writing", "should_trigger": true },
+  { "query": "write the design POV first — it isn't committed yet", "should_trigger": false, "rationale": "design-pov-author; near-miss shares 'committed' but the PRD inherits a POV that doesn't exist yet" },
+  { "query": "rank the opportunities to decide what's in scope", "should_trigger": false, "rationale": "pathfinder-prioritizer; near-miss shares 'scope' but it's ranking, not authoring a PRD" },
+  { "query": "frame the end-to-end product spec and stage gates before any code", "should_trigger": false, "rationale": "spec-driven-development; near-miss shares 'spec' but frames the E2E contract the PRD sits in, not the release PRD" },
+  { "query": "give us a lightweight time-boxed appetite, not a full spec", "should_trigger": false, "rationale": "appetite-cycle; near-miss shares 'spec' but explicitly NOT a full PRD" },
+  { "query": "build the persona archetypes", "should_trigger": false, "rationale": "persona-archetype-creator; upstream, not a PRD" },
+  { "query": "design the agent's internal skills and guardrails", "should_trigger": false, "rationale": "agent-skills-creator; designing internals, not a product PRD" },
+  { "query": "synthesize the customer interview findings", "should_trigger": false, "rationale": "Understand-phase research, not a spec" },
+  { "query": "make a single traffic-light go/no-go call", "should_trigger": false, "rationale": "traffic-light-decider; one decision, not a PRD" },
+  { "query": "author the git release notes for this version bump", "should_trigger": false, "rationale": "code/docs; literal 'author' collision, not a product PRD" },
+  { "query": "map the user journey across touchpoints", "should_trigger": false, "rationale": "journey-mapping-creator; not a requirements doc" }
+]

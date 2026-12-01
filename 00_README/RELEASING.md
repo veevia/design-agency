@@ -10,7 +10,7 @@
 | Checkout | The working tree is a clean checkout of the ref, so the tree checks test what you publish | `git status` |
 | Tree | No emails outside example and no-reply domains, tenant or conversation IDs, meeting and document links, credentials (tokens, JWTs, webhooks, signed URLs, credentials in URLs, secret assignments), file metadata (image text/EXIF/XMP/C2PA, office and PDF authors, SVG editor data) or denylisted terms — also inside archives, office files, UTF-16 text, binaries' readable strings, data URIs, notebook outputs and symlink targets; files it cannot read are reported, never skipped | `06_Engine/harness/check-privacy.py` |
 | History | The same for every blob reachable from the ref, every file path that ever existed, commit and annotated tag messages, the names of local branches and tags that point into it, and commit and tag identities: no-reply emails, and names that match no denylisted term (your own `git config user.name` excepted) | `06_Engine/harness/check-privacy.py --history <ref>` |
-| Hygiene | Template-mode rules: no hubs beyond the template, no mounted plug-ins, no `_TENANT` files, no personal paths | `06_Engine/harness/check-template.py` |
+| Hygiene | Template-mode rules: no hubs beyond the template, no raw files in its intake, no mounted plug-ins, no distributable `_TENANT` files and no personal paths | `06_Engine/harness/check-template.py` |
 | Remote | Every ref the remote advertises (branches, tags, pull-request refs) is the ref or part of its history, and no ref name holds a denylisted term | `git ls-remote` |
 
 Terms the gate cannot guess — customer names, people, codenames, project IDs, file keys — go in the local denylist
@@ -18,6 +18,9 @@ Terms the gate cannot guess — customer names, people, codenames, project IDs, 
 and a space in a term also matches hyphens, underscores and line breaks, so `Client Corp` finds `client-corp` slugs.
 Keep the list current while you work, not only at release time. A line that must keep a flagged value says why
 with `privacy: allow`.
+
+The tree scan includes non-ignored untracked files, so a new example is checked before staging. Ignored local
+installs and private working files are not proof of release content and are never packaged by this check.
 
 ## Publish
 

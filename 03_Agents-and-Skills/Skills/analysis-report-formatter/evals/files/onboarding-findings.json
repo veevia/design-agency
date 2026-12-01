@@ -1,0 +1,19 @@
+{
+  "schema": "fde.deidentified-findings/v1",
+  "findings": [
+    {"id": "F1", "role": "Coordinator", "pain": "Owner is unclear at handoff", "value": "9 of 14", "tag": "reported", "source": "interview-summary:r1-r14"},
+    {"id": "F2", "role": "Coordinator", "pain": "Three systems must be checked", "value": "3 systems", "tag": "observed", "source": "workflow-log:w1-w8"},
+    {"id": "F3", "role": "Reviewer", "pain": "Queue priority is inferred", "value": "7 of 14", "tag": "reported", "source": "interview-summary:r1-r14"},
+    {"id": "F4", "role": "Reviewer", "pain": "Evidence links arrive late", "value": "5 of 14", "tag": "reported", "source": "interview-summary:r1-r14"},
+    {"id": "F5", "role": "Triage lead", "pain": "Escalation reasons are not structured", "value": "6 of 14", "tag": "reported", "source": "interview-summary:r1-r14"},
+    {"id": "F6", "role": "Triage lead", "pain": "Assignment takes two manual messages", "value": "2 messages", "tag": "observed", "source": "workflow-log:w1-w8"},
+    {"id": "F7", "role": "Coordinator", "pain": "Status is duplicated across tools", "value": "4 tools", "tag": "observed", "source": "workflow-log:w1-w8"},
+    {"id": "F8", "role": "Reviewer", "pain": "Next action lacks a deadline", "value": "8 of 14", "tag": "reported", "source": "interview-summary:r1-r14"},
+    {"id": "F9", "role": "Triage lead", "pain": "Exceptions have no shared taxonomy", "value": "5 labels", "tag": "observed", "source": "artifact-audit:a1"},
+    {"id": "F10", "role": "Coordinator", "pain": "Handoff confirmation is manual", "value": "6 of 8 flows", "tag": "observed", "source": "workflow-log:w1-w8"},
+    {"id": "F11", "role": "Reviewer", "pain": "Decision history is fragmented", "value": "10 of 14", "tag": "reported", "source": "interview-summary:r1-r14"},
+    {"id": "F12", "role": "Triage lead", "pain": "Reassignment reason is optional", "value": "4 of 8 flows", "tag": "observed", "source": "workflow-log:w1-w8"},
+    {"id": "F13", "role": "Coordinator", "pain": "Regional terminology differs", "value": "3 regions", "tag": "reported", "source": "interview-summary:r1-r14"},
+    {"id": "F14", "role": "Reviewer", "pain": "A shared action card may reduce switching", "value": "hypothesis", "tag": "assumed", "source": "synthesis:F1-F13"}
+  ]
+}

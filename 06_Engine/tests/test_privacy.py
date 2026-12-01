@@ -140,6 +140,11 @@ class DetectorTests(unittest.TestCase):
         self.assertEqual(PRIVACY.scan_blob("clean.png", png(), terms), [])
         tagged = PRIVACY.scan_blob("shot.png", png({"Author": "Jane Doe"}), terms)
         self.assertEqual([f.kind for f in tagged], ["metadata"])
+        tagged_denied = PRIVACY.scan_blob("shot.png", png({"Comment": "Clientco"}), terms)
+        self.assertEqual(sorted(f.kind for f in tagged_denied), ["denylist", "metadata"])
+        # Compressed pixel IDAT entropy containing 4-char ASCII runs must not false-positive as denylist text.
+        idat_collision = png().replace(zlib.compress(b"\0\0\0\0"), b"x\x9cClientco\x00\x00\x00\x01")
+        self.assertEqual(PRIVACY.scan_blob("pixel.png", idat_collision, terms), [])
         office = PRIVACY.scan_blob("brief.docx", docx("Jane Doe", "Clientco launch plan"), terms)
         self.assertEqual(sorted(f.kind for f in office), ["denylist", "metadata"])
         pdf = PRIVACY.scan_blob("brief.pdf", b"%PDF-1.7\n1 0 obj << /Author (Jane Doe) >> endobj\n", [])
@@ -218,10 +223,17 @@ class TreeAndHistoryTests(unittest.TestCase):
                          "the first commit's author (the test helper pins a placeholder committer)")
 
     def test_symlinks_are_not_content(self):
-        write(self.root / "real.md", "clean\n")
-        os.symlink("real.md", self.root / "link.md")
+        outside = write(self.root.parent / "notes.md", "Clientco\n")
+        os.symlink(outside, self.root / "link.md")
         self.commit("init")
-        self.assertEqual(PRIVACY.tracked_files(self.root), ["real.md"])
+        self.assertEqual(PRIVACY.scan_tree(self.root, self.denylist), [])
+
+    def test_new_documents_scanned_before_staging_but_local_installs_ignored(self):
+        write(self.root / ".gitignore", ".agency/\n")
+        write(self.root / ".agency/workbench/notes.md", "Clientco\n")
+        write(self.root / "draft.md", "Clientco\n")
+        findings = PRIVACY.scan_tree(self.root, self.denylist)
+        self.assertEqual([(f.kind, f.where) for f in findings], [("denylist", "draft.md:1")])
 
     def test_symlink_targets_are_scanned_in_the_tree(self):
         write(self.root / "real.md", "clean\n")
@@ -292,6 +304,9 @@ class PublishCheckTests(unittest.TestCase):
         self.assertIn("local refs with history outside main", out)
 
     def test_the_checked_out_tree_must_be_the_ref(self):
+        extra = write(self.root / "new-example.md", "A synthetic example, not in this ref.\n")
+        self.assertIn("not a clean checkout of HEAD", self.cli("publish-check", expect=1))
+        extra.unlink()
         skill_file = self.root / "03_Agents-and-Skills" / "Skills" / "demo-skill" / "SKILL.md"
         skill_file.write_text(skill_file.read_text() + "\nedited\n")
         self.assertIn("not a clean checkout of HEAD", self.cli("publish-check", expect=1))

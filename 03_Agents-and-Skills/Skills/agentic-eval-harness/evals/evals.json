@@ -1,0 +1,21 @@
+{
+  "skill": "agentic-eval-harness",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Gate our document-triage agent before pilot using 150 golden cases, confidence buckets, citation resolving, no-auto-execute checks, and hallucination probes.",
+      "expected_output": "Produces an Agent gate report with golden-case pass rate versus threshold, calibration bucket accuracy, provenance/dead-citation counts, critic-gate enforcement, no-auto-execute status, and hallucination rate. The verdict is decisive ship, ship-with-fixes, or hold, with hard rejection for critic bypass, auto-execute, or fabricated citations at or above the threshold."
+    },
+    {
+      "id": 2,
+      "prompt": "The recommendation agent now scores supplier alerts; build and run an eval harness with adversarial no-answer cases and prove flagged outputs cannot be approved.",
+      "expected_output": "Runs the full output stream through agreed golden cases and falsifying probes, reporting per-case failures and guardrail numbers. It specifically verifies confidence calibration, 100% resolvable citations, FLAG disabling Approve, no irreversible action without human commit, and names the product owner for threshold exceptions."
+    },
+    {
+      "id": 3,
+      "prompt": "A single pytest is failing in the scoring function; reproduce it and fix the root cause so it cannot return.",
+      "expected_output": "Recognizes this is one failure needing triage and a guarded fix, not a whole agent-output gate. It routes to debugging-and-error-recovery or test-driven-development for a reproduction/regression test instead of building a golden-case harness.",
+      "near_miss": true
+    }
+  ]
+}

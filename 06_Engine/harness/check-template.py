@@ -8,6 +8,7 @@ Always:
   * `.gitmodules` sources are URLs, never local filesystem paths.
 Template mode (the blank harness) additionally requires:
   * 01_Project-Hubs holds only README.md and _template-project/;
+  * the template hub's raw intake is empty except for its instructions;
   * no plug-in is mounted or registered, and no *_TENANT.md customer file exists.
 
     python3 06_Engine/harness/check-template.py [--json]
@@ -81,6 +82,11 @@ def check(root: Path) -> list[str]:
                     f"template mode allows only {TEMPLATE_HUB} in {HUBS_DIR}; found {', '.join(extra)} "
                     "(set `mode: workspace` in agency.yaml if this repository now holds project work)"
                 )
+        intake = hubs / TEMPLATE_HUB / "00_context_intake"
+        if intake.is_symlink() or (intake.is_dir() and any(
+            item.name not in {"README.md", ".DS_Store"} for item in intake.iterdir()
+        )):
+            problems.append("template raw intake must contain only its README; keep examples in the library")
         for name, state in states.items():
             if state.present or state.registered:
                 problems.append(f"template mode: plug-in {name} is mounted at {state.mount}; the blank template mounts none")

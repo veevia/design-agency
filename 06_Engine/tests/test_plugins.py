@@ -34,8 +34,8 @@ def profile(data: dict, name: str = "sample"):
 class ProfileParsingTests(unittest.TestCase):
     def test_shipped_profiles_are_valid(self):
         profiles = load_profiles(REPO)
-        self.assertEqual(set(profiles), {"fde-design-toolkit", "prototype-design", "video-production", "ui-ux-pro-max",
-                                         "anthropic-skills", "impeccable", "video-shotcraft"})
+        pins = json.loads((REPO / "06_Engine/workbench/public-pins.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(profiles), set(pins), "every public workbench dependency needs a profile and a pin")
         self.assertEqual(profiles["fde-design-toolkit"].default_edition, "public")
         self.assertEqual(list(profiles["fde-design-toolkit"].editions), ["full", "public"])
         self.assertEqual(str(profiles["prototype-design"].mount), "02_Workflows/prototype-design")
@@ -150,7 +150,7 @@ class StateAndContributionTests(unittest.TestCase):
         write(self.mount / "commands/go.md", "# go\n")
         found, errors, issues = contributions(plugin_state(self.root, self.profile))
         names = {(c.surface, c.name, c.targets) for c in found}
-        self.assertIn(("skills", "good-skill", ("copilot", "claude")), names)
+        self.assertIn(("skills", "good-skill", ("copilot", "claude", "codex")), names)
         self.assertIn(("agents", "rev", ("copilot",)), names)
         self.assertIn(("prompts", "fx-go", ("claude",)), names)
         self.assertFalse(any(c.name == "Bad_Skill" for c in found))
@@ -212,6 +212,20 @@ class StateAndContributionTests(unittest.TestCase):
         names = {(c.surface, c.name) for c in found}
         self.assertTrue({("skills", "first-skill"), ("skills", "solo"), ("claude_agents", "critic"),
                          ("prompts", "kit-ship")} <= names)
+
+    def test_claude_plugin_edition_exclude_skips_graduated_native_skills(self):
+        data = yaml.safe_load((self.root / "06_Engine/plugins/fixture.plugin.yaml").read_text())
+        data["editions"]["main"]["provides"] = {}
+        data["editions"]["main"]["provides_from"] = "claude-plugin"
+        data["editions"]["main"]["exclude"] = ["demo-skill"]
+        write(self.root / "06_Engine/plugins/fixture.plugin.yaml", yaml.safe_dump(data))
+        write(self.mount / "fixture.json", "{}\n")
+        write(self.mount / ".claude-plugin/plugin.json", json.dumps({"name": "kit", "skills": ["./skills"]}))
+        write(self.mount / "skills/demo-skill/SKILL.md", "---\nname: demo-skill\n---\n")
+        write(self.mount / "skills/fresh-skill/SKILL.md", "---\nname: fresh-skill\n---\n")
+        found, errors, _ = contributions(plugin_state(self.root, load_profiles(self.root)["fixture"]))
+        self.assertEqual(errors, [])
+        self.assertEqual([c.name for c in found if c.surface == "skills"], ["fresh-skill"])
 
     def test_claude_plugin_that_is_one_skill_at_its_root(self):
         data = yaml.safe_load((self.root / "06_Engine/plugins/fixture.plugin.yaml").read_text())

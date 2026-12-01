@@ -7,6 +7,7 @@
 | [`agency/`](agency/) | Python package: configuration (`agency.yaml`), plug-in profiles and lifecycle, capability catalog, discovery links, portfolio report | `scripts/agency.py` |
 | [`plugins/`](plugins/) | Plug-in profiles (`<name>.plugin.yaml`); schema in [PLUGINS](../00_README/PLUGINS.md#profile-schema-agency-pluginv1) | `agency.py plugin list` |
 | [`scripts/`](scripts/) | CLI and git hooks | `agency.py`, `install-hooks.sh` |
+| [`workbench/`](workbench/) | Public install pins, optional Python dependencies and the loopback browser receipt | [Installation and verification](../SETUP.md#install-the-public-fde-workbench) |
 | [`harness/`](harness/README.md) | Gates: skill spec, contracts and lints, SOP lint, catalog, links, hygiene, privacy, capability map | `../00_Agentic-OS/agentic-os-review.py` |
 | [`retrieval/`](retrieval/README.md) | Wiki indexes, digests and neighbour lookup for `/context-pull` | `retrieval/build-wiki-index.py` |
 | [`evals/`](evals/README.md) | Golden tasks proving lint rules still catch their target violations | `evals/run-evals.py` |

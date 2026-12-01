@@ -1,0 +1,22 @@
+[
+  { "query": "Design our agent's tools as MCP contracts with typed inputs and example calls", "should_trigger": true },
+  { "query": "The agent keeps misusing its tools \u2014 tighten the tool descriptions and add named edge cases", "should_trigger": true },
+  { "query": "Expose these functions as well-formed Model Context Protocol tools with explicit sibling boundaries", "should_trigger": true },
+  { "query": "Spec the get_material and get_spec tools: typed args, return shape, and what to do on empty results", "should_trigger": true },
+  { "query": "Mistake-proof the agent's tool inputs with enums and absolute paths", "should_trigger": true },
+  { "query": "Write the MCP tool contracts so the agent can't call the wrong one \u2014 draw the boundaries between siblings", "should_trigger": true },
+  { "query": "Our tools are ambiguous and the agent misfires \u2014 design the agent-computer interface properly", "should_trigger": true },
+  { "query": "Add an example call and edge cases (rate limits, errors) to each of the agent's tools", "should_trigger": true },
+  { "query": "Gate the irreversible write tool behind a propose and expose typed contracts for the read tools", "should_trigger": true },
+  { "query": "Design the tool layer for the spec-impact agent as MCP contracts", "should_trigger": true },
+  { "query": "Connect the agent to the real data sources and the spec database", "should_trigger": false, "rationale": "Near-miss: shares 'data' but wiring the agent to data sources is data-integration-designer; this skill designs the tool contracts, not the connections." },
+  { "query": "Write the agent's instruction prompt, not its tool contracts", "should_trigger": false, "rationale": "Near-miss: shares 'tool'/'contracts' but authoring the prompt is prompt-designer; this skill owns the tool layer." },
+  { "query": "Build the harness to actually run and score the agent's tools", "should_trigger": false, "rationale": "Near-miss: shares 'tools' but running them is harness-builder; this skill only designs the contracts." },
+  { "query": "Author the skill file for the whole agent toolkit", "should_trigger": false, "rationale": "Near-miss: shares 'tool(kit)' but the parent skill authoring is agent-skills-creator; this is the single-job tool-contract split-out." },
+  { "query": "Plan the deployment and hosting for our MCP integration server", "should_trigger": false, "rationale": "Near-miss: shares 'integration' but hosting/deployment is deployment-readiness-assist, not contract design." },
+  { "query": "Model the domain entities and relationships the agent traverses", "should_trigger": false, "rationale": "ontology-graph-designer \u2014 the reasoning model, not the tool surface." },
+  { "query": "Calibrate the confidence score on the agent's output", "should_trigger": false, "rationale": "confidence-calibrator \u2014 scoring confidence, not tool design." },
+  { "query": "Review this tool's code change before we merge it", "should_trigger": false, "rationale": "diff-reviewer \u2014 reviewing a change, not designing the tool contract." },
+  { "query": "Set the human-in-the-loop approval boundary for the agent's actions", "should_trigger": false, "rationale": "hitl-boundary-designer \u2014 the human/agent boundary, not the MCP tool spec." },
+  { "query": "What job is the user hiring this agent to do?", "should_trigger": false, "rationale": "jtbd-creator \u2014 a job-to-be-done, unrelated to tool contracts." }
+]

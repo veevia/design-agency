@@ -1,0 +1,22 @@
+[
+  { "query": "we've got a strategy but nothing to show a user — make it one concrete thing they can react to", "should_trigger": true },
+  { "query": "turn our 'agentic alerts' bet into a single named concept with a clear before/after", "should_trigger": true },
+  { "query": "I need something tangible to test, not a feature list — sketch the core interaction", "should_trigger": true },
+  { "query": "what's the riskiest assumption in this concept, and how do we make it testable?", "should_trigger": true },
+  { "query": "my lead wants a concept brief from this flywheel before we prototype", "should_trigger": true },
+  { "query": "give me one experience we could put in front of an operator next week", "should_trigger": true },
+  { "query": "we have a direction but it's all abstract — name a concept and write its before/after", "should_trigger": true },
+  { "query": "distill this strategy into a testable concept and tag the belief that would sink it", "should_trigger": true },
+  { "query": "draft a solution sketch for the spec-change-alert idea, just enough to react to", "should_trigger": true },
+  { "query": "make this bet concrete: one user, one moment, the riskiest thing we're assuming", "should_trigger": true },
+  { "query": "the strategy isn't framed yet — map the flywheel first", "should_trigger": false, "rationale": "near-miss: shares 'strategy'/'flywheel' but mapping the compounding loop is flywheel-mapper, upstream of a concept" },
+  { "query": "we're ready to build — start the actual prototype", "should_trigger": false, "rationale": "building the prototype is prototyping-assist (Execute)" },
+  { "query": "write the full PRD spec for the concept", "should_trigger": false, "rationale": "near-miss: shares 'concept' but the full spec is prd-author; this skill keeps it a testable concept" },
+  { "query": "map what we know and don't know about this bet", "should_trigger": false, "rationale": "near-miss: shares 'bet' but uncertainty mapping is known-unknown-mapper" },
+  { "query": "turn this opportunity into a falsifiable hypothesis with a kill condition", "should_trigger": false, "rationale": "hypothesis-creator" },
+  { "query": "reframe these pains as How-Might-We opportunities", "should_trigger": false, "rationale": "hmw-opportunity-generator" },
+  { "query": "prioritize which bet we should actually pursue", "should_trigger": false, "rationale": "near-miss: shares 'bet' but ranking bets is pathfinder-prioritizer" },
+  { "query": "fix the concept-art rendering pipeline in our game build", "should_trigger": false, "rationale": "near-miss: 'concept' but this is unrelated rendering code" },
+  { "query": "schedule a concept review with the stakeholders", "should_trigger": false, "rationale": "near-miss: 'concept' but this is scheduling/ops" },
+  { "query": "define the overall strategy and the bets in the first place", "should_trigger": false, "rationale": "near-miss: shares 'strategy'/'bet' but framing the strategy is strategy-assist, upstream" }
+]

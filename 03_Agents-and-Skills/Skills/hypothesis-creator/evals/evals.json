@@ -1,0 +1,22 @@
+{
+  "skill": "hypothesis-creator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Turn HMW-1, 'How might we make every exception review action-ready for case reviewers?', into a falsifiable hypothesis. Baseline unaided completion is 35% from F3.",
+      "expected_output": "A good output states the predicted effect, population, baseline, primary metric, numeric success threshold, and kill condition in one hypothesis block. It tags confidence as [assumed] until tested, includes a guardrail if useful, and hands metric + threshold to the eval owner before build."
+    },
+    {
+      "id": 2,
+      "prompt": "We believe a next-best-action card will reduce review rework for support analysts, but 'users will like it' is too vague. Make the bet testable with a metric and disproof condition.",
+      "expected_output": "The artifact should convert the belief into an if/then statement for one user population, name one primary measure plus baseline and threshold, and state a result that kills the bet. It should mark the claim [assumed], cite any [reported] evidence, and seed an eval spec or validation-planner handoff.",
+      "files": ["evals/files/action-card-baseline.json"]
+    },
+    {
+      "id": 3,
+      "prompt": "Generate HMW statements from these three pains before we decide which opportunity to test.",
+      "expected_output": "The skill should not invent a hypothesis before opportunities exist. It should route to hmw-opportunity-generator to produce traceable, solution-agnostic HMWs first, then return to hypothesis-creator for the selected opportunity.",
+      "near_miss": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "skill": "focus-group-planner",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Plan a moderated usability session for a workflow prototype so we can decide whether the concept proceeds to iteration.",
+      "expected_output": "A good artifact is a Session Plan that states the decision informed, recruits the role that actually performs the task, and targets at least five qualified participants. It writes non-leading task prompts, defines note capture per participant and task moment, sets moderation guardrails, and hands the resulting notes to feedback-collector."
+    },
+    {
+      "id": 2,
+      "prompt": "We need a one-hour focus group script for a dashboard prototype, but I want to avoid asking whether people like the design.",
+      "expected_output": "A good artifact replaces preference questions with task-based prompts that ask participants to act on the prototype while the moderator observes behavior. It includes recruiting criteria, schedule assumptions, debrief structure, traceable note columns, and the research lead as owner."
+    },
+    {
+      "id": 3,
+      "prompt": "The sessions are complete and we have a pile of quotes and observed behaviors. Cluster them by theme and severity.",
+      "expected_output": "The skill should not plan another session when reactions already exist. It should route to feedback-collector for observed/reported tagging, theming, severity, and change-candidate handoff.",
+      "near_miss": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+skill: wiki-maintenance
+description: Verifies wiki knowledge pages carry a **TL;DR:** block and index.md avoids hand-maintained Last updated markers.
+updated: '2026-11-30'
+signals:
+- id: catches-wiki-page-missing-tldr
+  rule: wiki-page-missing-tldr
+  min_count: 1
+  max_count: 1
+- id: catches-wiki-index-stale-marker
+  rule: wiki-index-stale-marker
+  min_count: 1
+  max_count: 1

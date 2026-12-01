@@ -1,0 +1,16 @@
+skill: goal-harness
+description: Verifies .goal.md specs reject vague adjective outcomes and require verification and error_handling blocks.
+updated: '2026-11-30'
+signals:
+- id: catches-goal-outcome-is-adjective
+  rule: goal-outcome-is-adjective
+  min_count: 1
+  max_count: 1
+- id: catches-goal-missing-verification
+  rule: goal-missing-verification
+  min_count: 1
+  max_count: 1
+- id: catches-goal-missing-error-handling
+  rule: goal-missing-error-handling
+  min_count: 1
+  max_count: 1

@@ -1,0 +1,22 @@
+[
+  { "query": "Review this prototype diff for correctness, scope creep, and regressions before we merge.", "should_trigger": true },
+  { "query": "Check the change against the PRD — does it implement the concept and nothing more?", "should_trigger": true },
+  { "query": "Our prototype change is ready for merge-to-main; review it but don't merge it yourself.", "should_trigger": true },
+  { "query": "Flag any scope creep in this diff and name what to re-test for regressions.", "should_trigger": true },
+  { "query": "Recommend merge or request changes on this code diff, with specific reasons.", "should_trigger": true },
+  { "query": "Before the irreversible merge, give me a review of this prototype change.", "should_trigger": true },
+  { "query": "Does this diff break any existing flow? Review it before it lands on main.", "should_trigger": true },
+  { "query": "Review the design/code change and classify the merge as a human gate.", "should_trigger": true },
+  { "query": "I need a second set of eyes on this prototype PR before merge — check correctness and scope.", "should_trigger": true },
+  { "query": "Verify the QA defects are actually fixed in this diff before I approve it.", "should_trigger": true },
+  { "query": "QA the prototype against the concept's success path first.", "should_trigger": false, "rationale": "Near-miss: prototype-qa runs before diff review (shares 'prototype')." },
+  { "query": "Generate the prototype UI from the concept.", "should_trigger": false, "rationale": "ui-creative-technologist — generation, not review." },
+  { "query": "Harden this prototype for production deployment.", "should_trigger": false, "rationale": "Near-miss: deployment-readiness-assist — production hardening, not a pre-merge diff review (shares 'prototype')." },
+  { "query": "Run a design critique of the team's sketches.", "should_trigger": false, "rationale": "design-review — a different kind of 'review', not a code/design diff." },
+  { "query": "Diff these two JSON config files and show me what changed.", "should_trigger": false, "rationale": "Literal 'diff' but a generic file compare, not a gated prototype review." },
+  { "query": "Merge the PR to main for me now.", "should_trigger": false, "rationale": "Near-miss: this skill refuses to merge — merge-to-main stays a human gate (shares 'merge')." },
+  { "query": "Sync design tokens from Figma into the prototype.", "should_trigger": false, "rationale": "figma-mcp-harness — token fidelity, not change review." },
+  { "query": "Write the agent's system prompt.", "should_trigger": false, "rationale": "prompt-designer — an agent-build layer." },
+  { "query": "Calibrate the agent's confidence threshold.", "should_trigger": false, "rationale": "confidence-calibrator — trust, not change control." },
+  { "query": "Audit the whole repository's architecture for tech debt.", "should_trigger": false, "rationale": "Broad architecture audit; this skill is scoped to one prototype change before merge." }
+]

@@ -1,0 +1,20 @@
+skill: problem-framing
+description: Verifies Problem Frames declare Decisions to enable, a Feasibility gap, and a readiness Traffic Light.
+updated: '2026-11-30'
+signals:
+- id: detects-problem-statement-heading
+  rule: problem-statement-names-a-solution
+  min_count: 1
+  max_count: 1
+- id: catches-missing-decisions-to-enable
+  rule: frame-missing-decisions-to-enable
+  min_count: 1
+  max_count: 1
+- id: catches-missing-feasibility-gap
+  rule: frame-missing-feasibility-gap
+  min_count: 1
+  max_count: 1
+- id: catches-missing-readiness-light
+  rule: frame-missing-readiness-light
+  min_count: 1
+  max_count: 1

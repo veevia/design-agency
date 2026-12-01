@@ -1,0 +1,84 @@
+verification:
+  spec_ref:
+    id: SPEC-approved-change-request
+    version: 1
+    content_hash: sha256:3d4b33277cecd39cacb79ace51292d830d21abc86a4529fbf991aaa91cd5663f
+  qa_cases:
+    - id: QA-030
+      requirement: REQ-030
+      acceptance: [AC-030]
+      states: [STATE-030]
+      dimensions: [happy-path, recovery, content, permissions, responsive, accessibility]
+      expected: Show one evidence-backed action with its attributed evidence.
+      actual: One action and its attributed evidence are shown.
+      repro_steps: [Open the case, Review the recommended action and evidence]
+      evidence_path: evidence/qa/qa-030.json
+      severity: none
+      result: pass
+  test_records:
+    - id: TEST-030
+      requirement: REQ-030
+      acceptance: AC-030
+      test: TEST-030
+      red_evidence: evidence/tests/test-030-red.json
+      green_evidence: evidence/tests/test-030-green.json
+      result: pass
+  golden_cases:
+    - id: GOLDEN-030
+      requirement: REQ-030
+      acceptance: AC-030
+      kind: deterministic
+      evidence_path: evidence/golden/golden-030.json
+      result: pass
+  eval_summary:
+    provenance: {resolved: 1, total: 1, evidence_path: evidence/eval/provenance.json}
+    calibration: {measured: 0.02, threshold: 0.05, passed: true, evidence_path: evidence/eval/calibration.json}
+    critic_gate: {flag_blocks_commit: true, evidence_path: evidence/eval/critic-gate.json}
+    no_auto_execute: {passed: true, evidence_path: evidence/eval/no-auto-execute.json}
+    falsifying_probes: {cases: 200, fabricated_citations: 0, rate: 0.0, threshold: 0.01, passed: true, evidence_path: evidence/eval/falsifying.json}
+    guardrails:
+      - {id: human-send, result: pass, evidence_path: evidence/eval/guardrail-human-send.json}
+  gate_results:
+    - id: GATE-01
+      threshold: {protocol: Research Lead evidence review, pass_condition: One attributed observation supports the journey.}
+      verifier: {kind: checklist, ref: CHECKLIST-EVIDENCE-REVIEW}
+      owner: Research Lead
+      evidence_path: evidence/gates/gate-01.json
+      result: pass
+    - id: GATE-02
+      threshold: {protocol: python scripts/check_spec_contract.py _spec.md, pass_condition: Zero checker errors for the P0 requirement.}
+      verifier: {kind: command, ref: python scripts/check_spec_contract.py _spec.md}
+      owner: Product Lead
+      evidence_path: evidence/gates/gate-02.json
+      result: pass
+    - id: GATE-03
+      threshold: {protocol: Design Lead conformance review, pass_condition: The P0 interaction and success state are represented.}
+      verifier: {kind: checklist, ref: CHECKLIST-DESIGN-CONFORMANCE}
+      owner: Design Lead
+      evidence_path: evidence/gates/gate-03.json
+      result: pass
+    - id: GATE-04
+      threshold: {protocol: python -m unittest, pass_condition: The P0 acceptance test passes.}
+      verifier: {kind: command, ref: python -m unittest}
+      owner: Test Lead
+      evidence_path: evidence/gates/gate-04.json
+      result: pass
+    - id: GATE-05
+      threshold: {protocol: Product Lead launch review, pass_condition: Measurement source and review window are assigned.}
+      verifier: {kind: checklist, ref: CHECKLIST-LAUNCH-READINESS}
+      owner: Product Lead
+      evidence_path: evidence/gates/gate-05.json
+      result: pass
+  coverage:
+    requirements: {covered: 1, uncovered: [], percent: 100}
+    acceptance: {covered: 1, uncovered: [], percent: 100}
+    states: {covered: 1, uncovered: [], percent: 100}
+    gates: {covered: 5, uncovered: [], percent: 100}
+    qa_acceptance: {covered: 1, uncovered: [], percent: 100}
+    qa_states: {covered: 1, uncovered: [], percent: 100}
+    tdd_requirements: {covered: 1, uncovered: [], percent: 100}
+    tdd_acceptance: {covered: 1, uncovered: [], percent: 100}
+    eval_acceptance: {covered: 1, uncovered: [], percent: 100}
+  blocking_defects: []
+  residual_risks:
+    - {id: RISK-030, risk: Validation uses a bounded fixture sample., owner: Test Lead, status: accepted}

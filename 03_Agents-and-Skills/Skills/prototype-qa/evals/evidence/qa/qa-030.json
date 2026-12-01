@@ -1,0 +1,19 @@
+{
+  "schema": "fde.verification-evidence/v1",
+  "modality": "qa",
+  "record_id": "QA-030",
+  "spec_id": "SPEC-approved-change-request",
+  "spec_hash": "sha256:3d4b33277cecd39cacb79ace51292d830d21abc86a4529fbf991aaa91cd5663f",
+  "requirement": "REQ-030",
+  "acceptance": ["AC-030"],
+  "state": ["STATE-030"],
+  "result": "pass",
+  "command": "playwright test tests/qa-030.spec.py --project=chromium --viewport=1440x900",
+  "observed": "The evidence-backed action was visible beside its attributed evidence; keyboard focus, accessible label, and target contrast checks passed.",
+  "viewport": "desktop 1440x900",
+  "dimensions": ["happy-path", "recovery", "content", "permissions", "responsive", "accessibility"],
+  "expected": "Show one evidence-backed action with its attributed evidence.",
+  "actual": "One action and its attributed evidence are shown.",
+  "repro_steps": ["Open the case", "Review the recommended action and evidence"],
+  "accessibility": {"tool": "axe-core 4.10.3", "violations": 0}
+}

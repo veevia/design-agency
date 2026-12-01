@@ -1,0 +1,1 @@
+../../03_Agents-and-Skills/Agents/motion-3d-artist.agent.md

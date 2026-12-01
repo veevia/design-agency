@@ -1,0 +1,9 @@
+# Local document conversion and development tools. Engine requirements come from their pinned releases.
+-r ../requirements.txt
+markitdown[docx,pdf,pptx,xls,xlsx]
+markitdown-mcp
+ipykernel
+ipywidgets
+pytest
+ruff
+tqdm

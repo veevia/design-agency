@@ -1,0 +1,21 @@
+{
+  "skill": "browser-testing-with-devtools",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The local review app is running at http://localhost:3000; walk the approve flow in a browser, capture console/network/screenshots, and verify a critic FLAG disables Approve.",
+      "expected_output": "Produces a Runtime report with URL, viewport, success-path status, console error count, network statuses, disabled-Approve screenshot evidence, no-auto-execute check, and verdict. It fails if Approve remains enabled on a FLAG, if unexpected 5xx requests appear, or if unhandled console errors occur, then hands the clean flow to accessibility-verification."
+    },
+    {
+      "id": 2,
+      "prompt": "QA says the submit action silently fails in the dashboard even though the source looks right; verify the live behavior with DevTools evidence.",
+      "expected_output": "Drives the running UI rather than judging source intent, with DevTools open from the first interaction. The artifact includes reproducible steps, console lines, failed or missing network requests, live DOM/screenshot evidence, and an owner-ready defect summary."
+    },
+    {
+      "id": 3,
+      "prompt": "Review the React source for OWASP issues in our server-side fetch handler before merge.",
+      "expected_output": "Recognizes this is a security/code review request, not live browser runtime verification, even though fetch could appear in DevTools. It routes to security-and-hardening or code-review-and-quality unless a running UI behavior must be proven.",
+      "near_miss": true
+    }
+  ]
+}

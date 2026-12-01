@@ -1,0 +1,22 @@
+[
+  { "query": "we have ranked pains — reframe the top ones as How-Might-We opportunities", "should_trigger": true },
+  { "query": "the team's jumping straight to features; reopen this as an open question", "should_trigger": true },
+  { "query": "turn 'operators can't tell what action an alert needs' into an HMW", "should_trigger": true },
+  { "query": "give me opportunity statements that are broad enough to invite ideas but still actionable", "should_trigger": true },
+  { "query": "convert our pain map into clustered HMWs for the workshop", "should_trigger": true },
+  { "query": "my facilitator wants How-Might-We prompts from these findings, traced back to the pains", "should_trigger": true },
+  { "query": "we keep locking the first solution — frame the problem as opportunities instead", "should_trigger": true },
+  { "query": "reframe these complaints into 'how might we' without baking in the fix", "should_trigger": true },
+  { "query": "calibrate these HMWs — some are too broad, some are basically solutions already", "should_trigger": true },
+  { "query": "open up the solution space from the top three pains, de-duped and grouped", "should_trigger": true },
+  { "query": "the pains aren't mapped yet — rank them first", "should_trigger": false, "rationale": "near-miss: shares 'pain' but mapping/ranking pains is pain-point-mapper, upstream of HMWs" },
+  { "query": "turn this opportunity into a testable hypothesis with a kill condition", "should_trigger": false, "rationale": "near-miss: shares 'opportunity' but making it a falsifiable bet is hypothesis-creator" },
+  { "query": "rank this opportunity for the build backlog", "should_trigger": false, "rationale": "near-miss: shares 'opportunity' but ranking for build is pathfinder-prioritizer" },
+  { "query": "write the concrete concept from this direction", "should_trigger": false, "rationale": "concept-creator" },
+  { "query": "draft the problem statement for our POV doc", "should_trigger": false, "rationale": "near-miss: shares 'problem' but a one-line problem statement is problem-statement-builder" },
+  { "query": "map what we know and don't know about this bet", "should_trigger": false, "rationale": "known-unknown-mapper" },
+  { "query": "spin up a synthetic data generator for our staging environment", "should_trigger": false, "rationale": "near-miss: 'generator' but this is test-data tooling, not opportunity framing" },
+  { "query": "schedule the opportunity-framing workshop", "should_trigger": false, "rationale": "near-miss: 'opportunity' but this is scheduling/ops" },
+  { "query": "prioritize and align stakeholders on the roadmap", "should_trigger": false, "rationale": "prioritization-alignment-assist" },
+  { "query": "what's the job-to-be-done for this persona?", "should_trigger": false, "rationale": "jtbd-creator" }
+]

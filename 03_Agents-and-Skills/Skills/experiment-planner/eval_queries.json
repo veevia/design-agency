@@ -1,0 +1,22 @@
+[
+  { "query": "We have a risky bet to test — should it be an MVP/MVE or a PoC?", "should_trigger": true },
+  { "query": "Route this experiment: is the risk technical feasibility or human desirability?", "should_trigger": true },
+  { "query": "Scope the smallest experiment that tests our riskiest assumption — which module do I load?", "should_trigger": true },
+  { "query": "Pick the right experiment type for proving the agent concept.", "should_trigger": true },
+  { "query": "Dispatch a subagent to exactly one experiment-planning capability.", "should_trigger": true },
+  { "query": "Will reviewers trust the agent's Action Card without re-checking? What kind of experiment do I run?", "should_trigger": true },
+  { "query": "Choose between a minimal viable experiment and a proof-of-concept for this bet.", "should_trigger": true },
+  { "query": "Give me the routing decision for the experiment track on this feature.", "should_trigger": true },
+  { "query": "Our team wants to validate a feature — is this a desirability test or a feasibility PoC?", "should_trigger": true },
+  { "query": "Turn this assumption into a scoped experiment — which planner owns it?", "should_trigger": true },
+  { "query": "Scope the MVE directly — I already know it's a desirability risk.", "should_trigger": false, "rationale": "Near-miss: module is known — mve-mvp-planner directly, no routing needed (shares 'experiment')." },
+  { "query": "Plan a PoC to prove we can call the vendor API.", "should_trigger": false, "rationale": "Near-miss: module is known — poc-planner directly, not the router (shares 'planner')." },
+  { "query": "Build the full validation plan for the Learn phase.", "should_trigger": false, "rationale": "Near-miss: validation-planner (Learn) owns the validation plan, not an Execute experiment route (shares 'plan')." },
+  { "query": "Set up an A/B test and compute statistical significance on the results.", "should_trigger": false, "rationale": "Experiment analysis/stats, not routing which experiment module to scope." },
+  { "query": "Build the agent's eval harness against golden cases.", "should_trigger": false, "rationale": "agent-harness-eval-assist — the eval, not the experiment scope." },
+  { "query": "Write the agent's system prompt.", "should_trigger": false, "rationale": "prompt-designer — an agent-build layer." },
+  { "query": "Plan our team's offsite agenda for next month.", "should_trigger": false, "rationale": "Literal 'plan' but event logistics, off-domain." },
+  { "query": "Help my kid design a science experiment for the school fair.", "should_trigger": false, "rationale": "Literal 'experiment' but off-domain education." },
+  { "query": "Calibrate the agent's confidence threshold.", "should_trigger": false, "rationale": "confidence-calibrator — a trust module, not experiment routing." },
+  { "query": "Map the user journey from trigger to goal.", "should_trigger": false, "rationale": "journey-mapping-creator (Understand), not an experiment route." }
+]

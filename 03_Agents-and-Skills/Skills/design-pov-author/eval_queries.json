@@ -1,0 +1,20 @@
+[
+  { "query": "what's our point of view on this problem?", "should_trigger": true },
+  { "query": "write a design POV with a clear stance", "should_trigger": true },
+  { "query": "take a provocative position on how we should solve this", "should_trigger": true },
+  { "query": "articulate what we're FOR and what we're AGAINST here", "should_trigger": true },
+  { "query": "what do we believe about these users that competitors don't?", "should_trigger": true },
+  { "query": "frame our opinionated bet and the win-when condition", "should_trigger": true },
+  { "query": "draft a design thesis we can rally the team around", "should_trigger": true },
+  { "query": "give me a sharp POV from this research, not a neutral summary", "should_trigger": true },
+  { "query": "state our position and the condition under which we'd know we were right", "should_trigger": true },
+  { "query": "set up a git diff point-of-view between two branches", "should_trigger": false, "rationale": "literal 'point of view'; code" },
+  { "query": "summarize all the stakeholder opinions neutrally", "should_trigger": false, "rationale": "opposite of a provocative POV" },
+  { "query": "write the problem statement", "should_trigger": false, "rationale": "problem-statement-builder; near-miss" },
+  { "query": "what's the job-to-be-done?", "should_trigger": false, "rationale": "jtbd-creator" },
+  { "query": "create a persona", "should_trigger": false, "rationale": "persona-archetype-creator" },
+  { "query": "build a decision matrix to compare three vendors", "should_trigger": false, "rationale": "prioritization/decision, not POV" },
+  { "query": "write the PRD with requirements and guardrails", "should_trigger": false, "rationale": "prd-author" },
+  { "query": "draft our company mission statement", "should_trigger": false },
+  { "query": "list the pros and cons of each option", "should_trigger": false }
+]

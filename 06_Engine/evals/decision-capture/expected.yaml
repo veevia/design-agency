@@ -1,0 +1,8 @@
+skill: decision-capture
+description: Verifies decision-record/v2 files declare a valid record_type (adr, pdr, ops-note, or release).
+updated: '2026-11-30'
+signals:
+- id: catches-v2-record-missing-type
+  rule: v2-record-missing-type
+  min_count: 1
+  max_count: 1

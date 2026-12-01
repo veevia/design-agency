@@ -1,0 +1,22 @@
+[
+  { "query": "gate the supplier-risk agent's recommendations against our golden cases before they reach a user", "should_trigger": true },
+  { "query": "is the agent's confidence calibrated? check that 90%-confidence outputs are right about 90% of the time", "should_trigger": true },
+  { "query": "measure the fabricated-citation rate on adversarial inputs and hold it under 1%", "should_trigger": true },
+  { "query": "every recommendation needs a resolvable citation — verify provenance completeness across the output stream", "should_trigger": true },
+  { "query": "prove a critic-FLAG output can't be Approved before we ship this agent", "should_trigger": true },
+  { "query": "run the golden-task harness over the scoring agent and give me a ship/hold verdict", "should_trigger": true },
+  { "query": "confirm no irreversible action auto-executes without a human commit anywhere in the agent flow", "should_trigger": true },
+  { "query": "the agent emits scores humans act on — stand up an eval harness with hard guardrails", "should_trigger": true },
+  { "query": "build a 120-case golden set for the recommendation engine and report the pass rate at tolerance", "should_trigger": true },
+  { "query": "before this agent's output goes anywhere near a commit, gate it against the guardrails", "should_trigger": true },
+  { "query": "an agent output is wrong intermittently — triage it to a root cause and guard the fix", "should_trigger": false, "rationale": "debugging-and-error-recovery; shares 'agent'/'output' but is single-failure triage, not stream gating" },
+  { "query": "the model output gets concatenated into a SQL string — harden it", "should_trigger": false, "rationale": "security-and-hardening; shares 'output' but is an injection/trust-boundary fix" },
+  { "query": "review this diff across five quality axes before we commit it to main", "should_trigger": false, "rationale": "code-review-and-quality; shares 'commit' but reviews code, not an output stream" },
+  { "query": "write a failing test first to drive this new pure function", "should_trigger": false, "rationale": "test-driven-development; a unit spec for one function, not a golden-case gate" },
+  { "query": "verify the running UI's console and network in a real browser", "should_trigger": false, "rationale": "browser-testing-with-devtools; runtime UI check, not output gating" },
+  { "query": "check the UI is keyboard operable and meets WCAG contrast", "should_trigger": false, "rationale": "accessibility-verification; a11y, not agent guardrails" },
+  { "query": "optimize LCP and shrink the bundle under 200KB", "should_trigger": false, "rationale": "performance-optimization; speed, not eval guardrails" },
+  { "query": "simplify this over-complex module without changing behavior", "should_trigger": false, "rationale": "code-simplification; refactor, not a harness" },
+  { "query": "write the onboarding copy for the agent's first-run screen", "should_trigger": false, "rationale": "content-writing; copy, not gating" },
+  { "query": "create a persona for the procurement buyer", "should_trigger": false, "rationale": "persona-archetype-creator; discovery, not output gating" }
+]

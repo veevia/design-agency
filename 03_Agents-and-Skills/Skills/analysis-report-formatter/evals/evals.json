@@ -1,0 +1,22 @@
+{
+  "skill": "analysis-report-formatter",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Format a stakeholder-ready analysis report from these de-identified findings for an operations sponsor: F1 8 of 12 reviewers cannot tell the next required action from a queue alert [reported | survey n=12], F2 reviewers switch across 3 internal systems before deciding [observed | shadowing n=4], and F3 ownership is inferred from team memory [assumed | synthesis].",
+      "expected_output": "A good output opens with a one-sentence TL;DR and states the core gap in exactly three numbers, then uses who/what/how sections to make the story skimmable in 10 seconds. It pairs every finding with a concrete How Might We opportunity, tags every claim as observed/reported/assumed with source, and includes a Persona x Pain matrix plus a ranked prioritization leaderboard. It names the synthesis owner as the human approver and hands the outline to html-report-generator for rendering."
+    },
+    {
+      "id": 2,
+      "prompt": "Leadership says our onboarding handoff readout is too long. Use 14 tagged findings from interviews and logs to create an exec one-pager spine showing which generic roles feel which pains, what the data says, and what to fix first before design work starts.",
+      "expected_output": "A strong artifact has a single-sentence TL;DR, a three-number core gap, and a stakeholder-ready spine that separates who feels it, what the evidence says, and how the team should act. It includes a persona/theme/exec cockpit, a roles-by-pains matrix, and a ranked fix-first leaderboard where every row has an evidence tag and source. The output is decisive about the top opportunities, identifies the synthesis owner, and hands the Markdown structure to html-report-generator.",
+      "files": ["evals/files/onboarding-findings.json"]
+    },
+    {
+      "id": 3,
+      "prompt": "Build the branded interactive HTML dashboard from our already-approved report outline and wire up filters, tabs, and responsive layout for the exec review.",
+      "expected_output": "The skill should recognize this is not report-formatting work because the outline already exists and the user is asking for HTML implementation. It should not invent a new finding-to-opportunity spine or over-apply its matrix rules. It should route the approved outline to html-report-generator, with the design/implementation owner responsible for the interactive dashboard.",
+      "near_miss": true
+    }
+  ]
+}

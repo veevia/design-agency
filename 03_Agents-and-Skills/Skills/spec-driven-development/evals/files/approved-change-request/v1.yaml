@@ -1,0 +1,70 @@
+spec:
+  metadata:
+    id: SPEC-approved-change-request
+    version: 1
+    status: approved
+    owner: Product Lead
+    approved_by: Product Lead
+    approved_at: "2026-07-14"
+    supersedes: null
+    content_hash: sha256:3d4b33277cecd39cacb79ace51292d830d21abc86a4529fbf991aaa91cd5663f
+  authority: {product_behavior: _spec.md, downstream_changes: change-proposal, technical_plans: implementation-only}
+  objective: {outcome: A reviewer can choose one evidence-backed action., evidence: [EVID-030], metrics: [METRIC-030]}
+  evidence:
+    - {id: EVID-030, class: observed, source: research/reviewer-observation.md#finding-1}
+  jobs:
+    - {id: JTBD-030, statement: When a case needs review choose a justified action., evidence: [EVID-030]}
+  journeys:
+    - {id: JNY-030, job: JTBD-030, archetype: A1, steps: [Review, Decide], evidence: [EVID-030]}
+  serves:
+    archetypes: [{id: A1, archetype: Case reviewer, primary: true}]
+    problem_classes: [{id: PC1, problem: Action choice lacks evidence, felt_by: [A1]}]
+    jobs: [JTBD-030]
+    journeys: [JNY-030]
+  boundaries:
+    always: [Show attributed evidence.]
+    ask_first: [Ask before sending the selected action.]
+    never: [Never send without human confirmation.]
+  inputs:
+    - {name: case, shape: case_id and evidence, trust: authenticated, evidence: [EVID-030]}
+  design_decisions:
+    - {id: DD-030, decision: Present one action with evidence., alternatives: [Present an unranked list.], rationale: Reduce ambiguity., traces: [EVID-030, JNY-030], approver: Product Lead}
+  requirements:
+    - {id: REQ-030, status: active, behavior: Show one evidence-backed action., priority: P0, owner: Product Lead, traces: [DD-030], acceptance: [AC-030], metrics: [METRIC-030]}
+  experience:
+    interactions:
+      - {id: UX-030, requirement: REQ-030, journey: JNY-030, journey_step: Decide, rule: Keep the action next to its evidence.}
+    states:
+      - {id: STATE-030, requirement: REQ-030, kind: success, trigger: The recommendation is ready., response: Show one action and evidence., recovery: [], terminal: true}
+    state_disposition:
+      - {kind: initial, disposition: not-applicable, rationale: The host case view is the entry point.}
+      - {kind: loading, disposition: not-applicable, rationale: The bounded recommendation is synchronous.}
+      - {kind: empty, disposition: not-applicable, rationale: Review starts from a populated case.}
+      - {kind: partial, disposition: not-applicable, rationale: Incomplete cases are rejected upstream.}
+      - {kind: success, disposition: specified, rationale: STATE-030}
+      - {kind: validation-error, disposition: not-applicable, rationale: The recommendation is read-only.}
+      - {kind: system-error, disposition: not-applicable, rationale: The host owns system recovery.}
+      - {kind: offline, disposition: not-applicable, rationale: The host owns connectivity.}
+      - {kind: unauthorized, disposition: not-applicable, rationale: The host owns authorization.}
+      - {kind: destructive-confirmation, disposition: not-applicable, rationale: No destructive action is available.}
+      - {kind: destructive-undo, disposition: not-applicable, rationale: No destructive action is available.}
+      - {kind: stale-conflict, disposition: not-applicable, rationale: The case is frozen during review.}
+  acceptance_scenarios:
+    - {id: AC-030, requirement: REQ-030, given: A case with attributed evidence., when: The reviewer opens the case., then: [One action and its evidence are shown.], state_refs: [STATE-030], interaction_refs: [UX-030], verifier: {disposition: test, test: TEST-030}}
+  tests:
+    - {id: TEST-030, acceptance: [AC-030], kind: e2e, evidence_path: tests/test_case_action.py, result: passed}
+  metrics:
+    - {id: METRIC-030, requirements: [REQ-030], measure: Correct action selection rate, baseline: 0.60, target: 0.80, window: 30 cases, source: eval/action-cases.jsonl}
+  agents: []
+  guardrails:
+    - {name: human-send, target: Zero sends without human confirmation., traces: [REQ-030]}
+  traceability:
+    - {from: EVID-030, through: [DD-030, REQ-030, AC-030], to: [TEST-030, METRIC-030]}
+  stages:
+    - {id: 01-understand, outputs: [EVID-030, JTBD-030, JNY-030], gate: {id: GATE-01, requires: [EVID-030, JTBD-030, JNY-030], owner: Research Lead, threshold: {protocol: Research Lead evidence review, pass_condition: One attributed observation supports the journey.}, verifier: {kind: checklist, ref: CHECKLIST-EVIDENCE-REVIEW}}}
+    - {id: 02-identify, outputs: [DD-030, REQ-030, AC-030], gate: {id: GATE-02, requires: [DD-030, REQ-030, AC-030], owner: Product Lead, threshold: {protocol: python scripts/check_spec_contract.py _spec.md, pass_condition: Zero checker errors for the P0 requirement.}, verifier: {kind: command, ref: python scripts/check_spec_contract.py _spec.md}}}
+    - {id: 03-execute, outputs: [UX-030, STATE-030], gate: {id: GATE-03, requires: [UX-030, STATE-030], owner: Design Lead, threshold: {protocol: Design Lead conformance review, pass_condition: The P0 interaction and success state are represented.}, verifier: {kind: checklist, ref: CHECKLIST-DESIGN-CONFORMANCE}}}
+    - {id: 04-validate, outputs: [TEST-030], gate: {id: GATE-04, requires: [TEST-030], owner: Test Lead, threshold: {protocol: python -m unittest, pass_condition: The P0 acceptance test passes.}, verifier: {kind: command, ref: python -m unittest}}}
+    - {id: 05-ship, outputs: [METRIC-030], gate: {id: GATE-05, requires: [METRIC-030], owner: Product Lead, threshold: {protocol: Product Lead launch review, pass_condition: Measurement source and review window are assigned.}, verifier: {kind: checklist, ref: CHECKLIST-LAUNCH-READINESS}}}
+  change_log:
+    - {version: 1, date: "2026-07-14", changed_ids: [SPEC-approved-change-request, REQ-030, UX-030, AC-030, TEST-030, METRIC-030], reason: Initial approved contract., evidence: [EVID-030], approved_by: Product Lead}

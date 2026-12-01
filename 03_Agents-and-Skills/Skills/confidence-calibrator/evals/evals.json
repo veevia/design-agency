@@ -1,0 +1,21 @@
+{
+  "skill": "confidence-calibrator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our agent shows a 92% confidence badge on its answers. Make that number actually mean something.",
+      "expected_output": "Defines confidence as a 0-1 composite of stated factors (coverage, linkage, freshness) with explicit weights summing to 1, sets an autonomy threshold below which the agent defers, names bands (assert >=0.90 / flag 0.75-0.90 / refuse <0.75), and pins a measured ECE target (<=0.10) checked by agentic-eval-harness. Flags that a displayed % with no calibration target is theater. Evidence-tagged; handoff to provenance-ledger-designer."
+    },
+    {
+      "id": 2,
+      "prompt": "what confidence threshold should gate auto-execution for our agent and how do we know it's honest?",
+      "expected_output": "Sets the autonomy threshold tied to reversibility, states the composite formula and factor weights, and names ECE as the measured honesty target (not asserted), routing measurement to the eval harness. Concrete numbers; names downstream owner."
+    },
+    {
+      "id": 3,
+      "prompt": "classify which of our agent's actions need a human in the loop",
+      "expected_output": "Recognizes this is the hitl-boundary-designer's job (action classification), not calibration, and routes there \u2014 does not over-apply.",
+      "near_miss": true
+    }
+  ]
+}

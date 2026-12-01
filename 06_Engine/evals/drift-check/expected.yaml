@@ -1,0 +1,8 @@
+skill: drift-check
+description: Verifies drift-check reports declare an informed-by baseline artifact.
+updated: '2026-11-30'
+signals:
+- id: catches-drift-check-missing-baseline
+  rule: drift-check-missing-baseline
+  min_count: 1
+  max_count: 1

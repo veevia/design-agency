@@ -31,6 +31,7 @@ NATIVE = "native"
 
 # (runtime target, surface) -> (discovery directory, link-name pattern)
 LAYOUT: dict[tuple[str, str], tuple[str, str]] = {
+    ("codex", "skills"): (".agents/skills", "{name}"),
     ("copilot", "skills"): (".github/skills", "{name}"),
     ("copilot", "agents"): (".github/agents", "{name}.agent.md"),
     ("copilot", "prompts"): (".github/prompts", "{name}.prompt.md"),

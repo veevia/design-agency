@@ -1,0 +1,8 @@
+skill: canonical-artifacts
+description: Verifies phase deliverables declare at least one canonical relationship key while compliant deliverables pass.
+updated: '2026-11-30'
+signals:
+- id: catches-artifact-missing-relationship
+  rule: artifact-missing-relationship
+  min_count: 1
+  max_count: 1

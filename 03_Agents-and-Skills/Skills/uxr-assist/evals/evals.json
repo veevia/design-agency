@@ -1,0 +1,21 @@
+{
+  "skill": "uxr-assist",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We need UX research but are not sure which module to use: we want to know across support roles whether escalation alerts explain who owns the next action, and no responses exist yet.",
+      "expected_output": "A good route first states the one-sentence research question and classifies the need as breadth with no existing responses. It selects exactly one module, survey-creator, and passes the full input contract: question, participant profile, target n, and decision-critical concern. The routing decision carries one traffic light and names the research lead as owner, without loading survey-analytics or design-sprint-planner."
+    },
+    {
+      "id": 2,
+      "prompt": "A response export from 14 operations users just came back, and the design review is tomorrow. Choose the lightest UX research module to turn it into claims we can defend.",
+      "expected_output": "A strong output frames the question, recognizes that responses already exist, and routes to exactly one module: survey-analytics. It passes raw quantitative and open-text responses, n=14, source fields, and any decision-critical finding candidates as the input contract. It records the route with a traffic light and does not also load survey-creator or plan a sprint."
+    },
+    {
+      "id": 3,
+      "prompt": "Use the already tagged findings to build the primary reviewer persona and then derive the job-to-be-done for the design brief.",
+      "expected_output": "The router should recognize this is outside its three owned routes because the need is downstream modeling, not survey creation, survey analysis, or sprint planning. It should not force the work into a survey or sprint module. It should route to persona-archetype-creator first, then jtbd-creator, with the research lead owning evidence fidelity.",
+      "near_miss": true
+    }
+  ]
+}

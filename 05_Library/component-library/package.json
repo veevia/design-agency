@@ -1,0 +1,98 @@
+{
+  "name": "@design-agency/component-library",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "White-label Storybook and React component library for Fluent Foundation, Shared Core, and FDE product design systems.",
+  "scripts": {
+    "storybook": "STORYBOOK_DISABLE_TELEMETRY=1 storybook dev -p 6006 --no-open",
+    "build": "vite build --config vite.library.config.ts && tsc -p tsconfig.build.json",
+    "build-storybook": "STORYBOOK_DISABLE_TELEMETRY=1 storybook build",
+    "find": "node scripts/find-component.mjs",
+    "agent:context": "node scripts/agent-context.mjs",
+    "new:system": "node scripts/new-system.mjs",
+    "scan:ui": "node scripts/scan-ui-surfaces.mjs",
+    "sync:color-modes": "node scripts/sync-color-modes.mjs",
+    "sync:tokens": "node ../tools/verify-design-tokens.mjs --write",
+    "verify:tokens": "node ../tools/verify-design-tokens.mjs --check",
+    "test-storybook": "STORYBOOK_DISABLE_TELEMETRY=1 vitest --project=storybook --project=storybook-dark --run",
+    "test-storybook:update-visual": "STORYBOOK_DISABLE_TELEMETRY=1 vitest --project=storybook --run --update=all",
+    "typecheck": "tsc --noEmit",
+    "verify:catalog": "node scripts/sync-color-modes.mjs --check && node ../tools/verify-design-tokens.mjs --check && node scripts/scan-ui-surfaces.mjs --check --advisory && node scripts/verify-catalog.mjs",
+    "verify:boundaries": "node scripts/verify-boundaries.mjs",
+    "verify:inventory": "node scripts/scan-ui-surfaces.mjs --check",
+    "verify:styles": "node scripts/verify-styles.mjs",
+    "verify:wording": "node scripts/verify-wording.mjs",
+    "test:scripts": "node --test scripts/*.test.mjs",
+    "verify": "npm run verify:catalog && npm run verify:boundaries && npm run verify:styles && npm run verify:wording && npm run test:scripts && npm run typecheck && npm run build && npm run build-storybook",
+    "audit:ui": "node ../tools/audit-ui-libraries.mjs --project .",
+    "check": "npm run verify && npm run test-storybook && npm run audit:ui"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./field-ops": {
+      "types": "./dist/types/systems/field-ops/index.d.ts",
+      "import": "./dist/field-ops.js"
+    },
+    "./styles.css": "./dist/index.css",
+    "./tokens/*": "./tokens/*",
+    "./registry.json": "./component-registry.json"
+  },
+  "peerDependencies": {
+    "@antv/g6": "^5.0.0",
+    "@fluentui/react-charts": "^9.0.0",
+    "@fluentui/react-components": "^9.54.0",
+    "@fluentui/react-icons": "^2.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "files": [
+    "dist",
+    "tokens",
+    "component-registry.json",
+    "wording-vocabulary.json",
+    "AGENTS.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "engines": {
+    "node": ">=22.13",
+    "npm": ">=10"
+  },
+  "dependencies": {
+    "@antv/g6": "^5.1.1",
+    "@fluentui/react-charts": "^9.3.29",
+    "@fluentui/react-components": "^9.75.2",
+    "@fluentui/react-icons": "^2.0.346",
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "10.6.7",
+    "@storybook/addon-docs": "10.6.7",
+    "@storybook/addon-vitest": "10.6.7",
+    "@storybook/react-vite": "10.6.7",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^26",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.1.1",
+    "@vitest/browser": "^4.1.12",
+    "@vitest/browser-playwright": "^4.1.12",
+    "playwright": "^1.56.0",
+    "storybook": "10.6.7",
+    "tailwindcss": "^4",
+    "typescript": "^5.9.3",
+    "vite": "8.3.8",
+    "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "postcss": "^8.5.23"
+  }
+}

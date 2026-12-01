@@ -1,0 +1,21 @@
+{
+  "skill": "information-architecture-designer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The vocabulary is settled; organize a case-review hub so reviewers can reach approve exception quickly.",
+      "expected_output": "Output should be an Information Architecture artifact with Task flow, Structure, Labels, Primary action reachability, and Orphans sections. It must use only canonical terms, keep approve exception reachable within two steps from any entry, leave zero orphan/dead-end nodes, tune depth to the task, and hand off to ui-creative-technologist."
+    },
+    {
+      "id": 2,
+      "prompt": "Users enter from alerts, search, or email links; restructure navigation around the action they need to take.",
+      "expected_output": "A good IA starts from trigger-to-goal task flow rather than data tables and maps required information to each step. It should cap unnecessary depth, show all entries leading to the same primary action, verify labels against the controlled vocabulary, and name the design lead as approver before UI build."
+    },
+    {
+      "id": 3,
+      "prompt": "Settle whether case, ticket, and request are one canonical term or three distinct concepts.",
+      "expected_output": "The skill should not structure navigation before the vocabulary is settled. It should route to terminology-taxonomy-designer for canonical terms, synonym mapping, and ambiguous-term retirement.",
+      "near_miss": true
+    }
+  ]
+}

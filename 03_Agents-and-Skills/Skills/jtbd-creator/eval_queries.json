@@ -1,0 +1,20 @@
+[
+  { "query": "what job is the user actually hiring this product to do?", "should_trigger": true },
+  { "query": "create a jobs-to-be-done statement from these interview notes", "should_trigger": true },
+  { "query": "I have a persona — make the underlying job explicit and testable", "should_trigger": true },
+  { "query": "frame this as a when/want/so-that job for our expense-report users", "should_trigger": true },
+  { "query": "what are the four forces pushing and pulling users to switch off spreadsheets?", "should_trigger": true },
+  { "query": "turn these research findings into the core job the customer is trying to get done", "should_trigger": true },
+  { "query": "what outcome is the customer really chasing when they reach for our tool?", "should_trigger": true },
+  { "query": "map the switch triggers and anxieties for people leaving the legacy system", "should_trigger": true },
+  { "query": "derive the JTBD that should anchor our POV", "should_trigger": true },
+  { "query": "write the job description for a senior product manager role we're hiring", "should_trigger": false, "rationale": "literal 'job' in the hiring sense" },
+  { "query": "create a persona from this research", "should_trigger": false, "rationale": "persona-archetype-creator" },
+  { "query": "what's our point of view on this problem?", "should_trigger": false, "rationale": "design-pov-author" },
+  { "query": "list user stories for the sprint backlog", "should_trigger": false, "rationale": "shares 'user'; not JTBD" },
+  { "query": "prioritize these jobs by ROI and effort", "should_trigger": false, "rationale": "prioritization-alignment-assist" },
+  { "query": "build a journey map for this user", "should_trigger": false, "rationale": "journey-mapping-creator" },
+  { "query": "I need a falsifiable hypothesis to test next sprint", "should_trigger": false, "rationale": "hypothesis-creator" },
+  { "query": "summarize the survey results into a chart", "should_trigger": false },
+  { "query": "schedule the next round of user interviews", "should_trigger": false }
+]

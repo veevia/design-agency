@@ -1,0 +1,21 @@
+{
+  "skill": "known-unknown-mapper",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "For the proactive renewal assistant bet, separate what is proven, what is assumed, and what could surprise us. Name the riskiest unknown and the cheapest test.",
+      "expected_output": "A good map fills known-known, known-unknown, unknown-known, and unknown-unknown quadrants with [observed]/[reported]/[assumed] tags or evidence ids. It names exactly one riskiest unknown, attaches the cheapest test that retires it, records a learn-next traffic-light and owner, and hands off to validation-planner."
+    },
+    {
+      "id": 2,
+      "prompt": "The team is confident that schedulers will trust auto-drafted follow-ups, but evidence is thin. Build a known/unknown map around that bet and find the blind spot to test first.",
+      "expected_output": "The artifact should demote unsupported 'knowns' into assumed/known-unknown entries, force a 'what would surprise us?' pass, and avoid naming multiple riskiest gaps. It should include a concrete low-cost test, decision light, and accountable product or research owner."
+    },
+    {
+      "id": 3,
+      "prompt": "We already know the strategy and now need one named experience a scheduler can react to in a prototype review.",
+      "expected_output": "The skill should not produce another uncertainty map because the ask is to make the bet tangible. It should route to concept-creator for a named before/after concept with a single riskiest [assumed] test.",
+      "near_miss": true
+    }
+  ]
+}

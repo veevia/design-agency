@@ -1,0 +1,21 @@
+{
+  "skill": "figma-mcp-harness",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Sync the approval card prototype to the source design node; exported CSS flattened the gradient border and spacing looks guessed.",
+      "expected_output": "Output should be a design-source sync report with tokens read per node for spacing, color, type, and radius. It must inspect the paint array for the gradient trap, report each divergence with exact node ID and correct value, avoid eyeballed spacing, and hand off the synced prototype to prototype-qa."
+    },
+    {
+      "id": 2,
+      "prompt": "Generated UI substituted a lookalike alert icon; pull the exact tokens and components from the source design file and report differences.",
+      "expected_output": "A good artifact maps components from their source descriptions, verifies icons by path or asset identity rather than appearance, and lists all token/component divergences by node. It should include a human accept/waive point for intentional divergence and a QA handoff."
+    },
+    {
+      "id": 3,
+      "prompt": "There is no source design file; invent a neutral token system for this prototype.",
+      "expected_output": "The skill should not run a source-design MCP sync when no source exists. It should route to design-system-author or local token authoring, while stating that this harness requires an existing design node/source.",
+      "near_miss": true
+    }
+  ]
+}

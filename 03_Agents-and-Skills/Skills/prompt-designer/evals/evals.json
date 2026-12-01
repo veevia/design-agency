@@ -1,0 +1,21 @@
+{
+  "skill": "prompt-designer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write the prompt spec for a routing agent that classifies incoming policy exceptions into approve, review, or reject.",
+      "expected_output": "Output should be a Prompt Spec with role/task, named pattern, explicit always/never constraints, typed output contract, and Poka-yoke fields. It must use enums for approve/review/reject, require evidence_ref and confidence, include happy, tricky, and refusal examples with needs_review fallback, match the eval shape, and hand off to harness-builder."
+    },
+    {
+      "id": 2,
+      "prompt": "The agent invents missing evidence; tighten the prompt so it returns needs_review and structured output instead.",
+      "expected_output": "A good artifact adds constraints that forbid invented evidence and define if-unsure then needs_review behavior. It should provide a structured schema with required evidence fields, at least one refusal example, a tricky missing-source case, enum-based outputs, and the downstream harness/eval contract."
+    },
+    {
+      "id": 3,
+      "prompt": "Decide what context to retain, retrieve, and forget for this agent over a long run.",
+      "expected_output": "The skill should not solve context/state discipline as prompt writing. It should route to context-engineer, which owns retain/retrieve/forget, durable state, retrieval keys, token budget, and eviction policy.",
+      "near_miss": true
+    }
+  ]
+}

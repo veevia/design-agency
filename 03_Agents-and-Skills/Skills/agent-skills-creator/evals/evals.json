@@ -1,0 +1,21 @@
+{
+  "skill": "agent-skills-creator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We need an agent to triage incoming support requests; prompt and data sources exist only partly. Decide which Execute stack layer to build first and why.",
+      "expected_output": "Output should be an Agent-Build Route with a named pattern, such as routing plus chaining, and a simplest-pattern justification. It must select exactly one layer/module, state the confirmed-data gate and input contract, include one Traffic-Light decision, and hand off to that module owner."
+    },
+    {
+      "id": 2,
+      "prompt": "A compliance assistant keeps giving inconsistent answers because no retrieval or state rules exist; choose the next agent-build module for the context problem.",
+      "expected_output": "Good output identifies the need as context/state work, not rebuilding the full agent stack. It routes only to context-engineer, passes prompt spec plus data-source inputs and the token-budget question, records one \ud83d\udfe2/\ud83d\udfe1/\ud83d\udd34 route, and notes harness-builder as the downstream handoff after the layer is designed."
+    },
+    {
+      "id": 3,
+      "prompt": "Design the approve/override UI for humans supervising a risky record update in the agent.",
+      "expected_output": "The router should not load agent-stack modules just because the prompt says agent. It should mark this as a human control-surface need, route to hitl-interaction-designer, and avoid selecting prompt, context, harness, data, MCP, or ontology modules.",
+      "near_miss": true
+    }
+  ]
+}

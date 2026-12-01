@@ -1,0 +1,22 @@
+[
+  { "query": "Design the domain ontology \u2014 entities and relationships \u2014 the agent traverses to reason", "should_trigger": true },
+  { "query": "Model our supplier\u2192material\u2192regulation knowledge graph so the agent can compute blast radius", "should_trigger": true },
+  { "query": "Build the formal entity/relationship model, grounded in real data sources, with no assumed nodes", "should_trigger": true },
+  { "query": "We need a knowledge graph the agent reasons over, not just text matching", "should_trigger": true },
+  { "query": "Name the typed entities and edges, each mapped to a real source", "should_trigger": true },
+  { "query": "Design the ontology so every reasoning path the agent needs has no dead ends", "should_trigger": true },
+  { "query": "Map the domain's nouns and the relationships between them into a graph spec", "should_trigger": true },
+  { "query": "Our agent needs to traverse lineage and impact \u2014 model the knowledge graph for that", "should_trigger": true },
+  { "query": "Define the entities, relationship types, and the traversal for blast-radius queries", "should_trigger": true },
+  { "query": "Align the domain ontology to the controlled vocabulary and flag where it diverges", "should_trigger": true },
+  { "query": "Settle the controlled vocabulary \u2014 one canonical term per concept, no graph yet", "should_trigger": false, "rationale": "Near-miss: shares 'vocabulary'/'controlled'/'graph' but a flat vocabulary is terminology-taxonomy-designer; the ontology needs that vocabulary settled first." },
+  { "query": "Wire the agent to the actual databases and APIs \u2014 the data plumbing", "should_trigger": false, "rationale": "Near-miss: shares 'data' but connecting to real sources is data-integration-designer; the ontology only maps entities to where the data lives." },
+  { "query": "Design what the agent retains in its context window between steps", "should_trigger": false, "rationale": "Near-miss: shares 'context' but the retained context is context-engineer; the ontology defines the graph neighborhood, not the window." },
+  { "query": "Write the prompt for the domain reasoning agent", "should_trigger": false, "rationale": "Near-miss: shares 'domain' but prompt authoring is prompt-designer, not modeling the graph." },
+  { "query": "Render a hand-drawn node graph diagram for the architecture slide", "should_trigger": false, "rationale": "Near-miss: shares 'graph' but a hand-drawn diagram is an illustration; this skill produces a formal, source-mapped ontology spec." },
+  { "query": "Structure the app's navigation and screen hierarchy", "should_trigger": false, "rationale": "information-architecture-designer \u2014 user-facing structure, not a reasoning graph." },
+  { "query": "Calibrate the confidence grade for the agent's claims", "should_trigger": false, "rationale": "confidence-calibrator \u2014 scoring confidence, not modeling entities." },
+  { "query": "Design the provenance ledger tying each claim to its source", "should_trigger": false, "rationale": "provenance-ledger-designer \u2014 the evidence ledger, not the domain graph." },
+  { "query": "Build the MCP tool contracts for the graph queries", "should_trigger": false, "rationale": "mcp-integration-designer \u2014 the tool surface, not the ontology itself." },
+  { "query": "Plan a PoC to prove the graph resolves in under two seconds", "should_trigger": false, "rationale": "poc-planner \u2014 a feasibility spike on the graph, not designing it." }
+]

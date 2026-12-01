@@ -1,0 +1,21 @@
+{
+  "skill": "prioritization-alignment-assist",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We have three HMW clusters and the team asks 'how do we align on what to build first?' Pick the right Identify module and pass the required inputs.",
+      "expected_output": "A good router output selects exactly one module, likely pathfinder-prioritizer for this ranking moment, and states the input contract: HMW ids, evidence, and candidate scope. It should not run ranking, POV, decision, and PRD together; it records one traffic-light route with an owner and downstream handoff."
+    },
+    {
+      "id": 2,
+      "prompt": "The POV is approved and the ranked scope is stable; engineering asks for the artifact that becomes the plan of record. Which alignment module should handle it?",
+      "expected_output": "The output should classify the moment as PRD/spec handoff and route to prd-author only, with committed POV, ranked scope, and eval spec as inputs. It should include a concise Alignment Route section, one \ud83d\udfe2/\ud83d\udfe1/\ud83d\udd34 routing decision, and a named product owner."
+    },
+    {
+      "id": 3,
+      "prompt": "Use the committed POV and ranked scope to write the PRD with requirements, non-goals, and rollback triggers now.",
+      "expected_output": "The router should not over-apply because the target artifact is already known. It should defer directly to prd-author rather than producing another routing artifact, while preserving the PRD input contract.",
+      "near_miss": true
+    }
+  ]
+}

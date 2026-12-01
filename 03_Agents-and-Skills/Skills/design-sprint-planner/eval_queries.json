@@ -1,0 +1,22 @@
+[
+  { "query": "we keep going in circles — set up a 4-day sprint that ends with one decision, not another follow-up", "should_trigger": true },
+  { "query": "plan a time-boxed week that forces us to pick one alert design by Friday", "should_trigger": true },
+  { "query": "my director wants a decision on the onboarding direction in 5 days, with a clear owner who calls it", "should_trigger": true },
+  { "query": "facilitate a structured week: map Monday, sketch Tuesday, decide Wednesday, prototype, then test", "should_trigger": true },
+  { "query": "we have three competing directions and no way to choose — design a sprint to force the call", "should_trigger": true },
+  { "query": "lay out a day-by-day plan, who's in each day, and what each day produces, ending in a go/no-go", "should_trigger": true },
+  { "query": "block a week where the last day produces a binding pick on the dashboard concept", "should_trigger": true },
+  { "query": "I need a named decider and a backwards-planned agenda so the team stops debating and actually decides", "should_trigger": true },
+  { "query": "stand up a Google-style design sprint for the spec-change-alert problem", "should_trigger": true },
+  { "query": "turn this 'lets align on direction' mush into a time-boxed decision-forcing workshop", "should_trigger": true },
+  { "query": "we need breadth — build a survey to learn what 200 operators do today", "should_trigger": false, "rationale": "near-miss: shares 'breadth' but a breadth instrument is survey-creator, not a decision sprint" },
+  { "query": "analyze the responses we already collected into findings", "should_trigger": false, "rationale": "near-miss: shares 'analysis' but synthesizing responses is survey-analytics" },
+  { "query": "the decision's already made — start building the prototype", "should_trigger": false, "rationale": "near-miss: shares 'decision'/'prototype' but with the call made it's Execute (prototyping-assist)" },
+  { "query": "record this one design choice as a traffic-light decision record", "should_trigger": false, "rationale": "near-miss: shares 'decision' but documenting one choice is design-decision-articulator" },
+  { "query": "plan the sprint retro and capture lessons learned", "should_trigger": false, "rationale": "near-miss: shares 'sprint'/'plan' but a retro is a Learn-phase activity, not a decision-forcing sprint" },
+  { "query": "just book the conference room and send calendar invites for next week", "should_trigger": false, "rationale": "logistics/ops, not sprint planning" },
+  { "query": "map the user journey for the current experience", "should_trigger": false, "rationale": "journey-mapping-creator" },
+  { "query": "we just need a one-hour brainstorm, no decision required", "should_trigger": false, "rationale": "no decision to force — a sprint would waste the time-box" },
+  { "query": "write the PRD now that we've decided", "should_trigger": false, "rationale": "downstream spec authoring is prd-author" },
+  { "query": "what's the job-to-be-done for this user?", "should_trigger": false, "rationale": "jtbd-creator" }
+]

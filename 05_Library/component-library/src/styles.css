@@ -1,0 +1,51 @@
+@import "../../_starters/next-tailwind/src/app/globals.css";
+
+:root {
+  --font-geist-sans: "Geist Variable", "Segoe UI", sans-serif;
+  /* Master Present's mono role: Geist Mono, then the platform monospace. */
+  --font-geist-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Fallbacks for markup rendered outside WorkspaceProvider. Inside it, each
+   profile's Fluent theme sets every --color-* value for its root and portals. */
+:root {
+  --color-on-accent: var(--color-on-primary);
+  --color-success-ink: var(--color-success);
+  --color-warning-ink: var(--color-warning);
+  --color-error-ink: var(--color-error);
+  --color-line-soft: var(--color-line);
+  --color-line-strong: var(--color-line-control);
+  --font-size-body-sm: 0.875rem;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+/* Native controls and scrollbars follow the provider's mode, including inside
+   Fluent portals, which carry the theme class but not the story root. */
+.workspace-story,
+[data-portal-node] {
+  color-scheme: var(--workspace-color-scheme, normal);
+}
+
+/* Raw code, kbd and samp elements take the profile's monospace from the Fluent
+   theme (Geist Mono or Cascadia Code) instead of the browser's default. */
+:where(.fui-FluentProvider) :where(code, kbd, samp, pre) {
+  font-family: var(--fontFamilyMonospace);
+}
+
+.workspace-story {
+  min-height: 100dvh;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+* {
+  box-sizing: border-box;
+}

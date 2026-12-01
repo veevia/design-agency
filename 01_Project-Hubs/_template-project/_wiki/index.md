@@ -2,7 +2,7 @@
 
 Auto-derived from `index.jsonl` by `06_Engine/retrieval/build-wiki-index.py`. Edit the source pages, not this file.
 
-**Pages:** 0  |  **Last built:** 2026-10-29
+**Pages:** 0  |  **Last built:** 2026-11-30
 
 ## Current loop phase
 

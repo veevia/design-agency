@@ -23,6 +23,7 @@ from pathlib import Path, PurePosixPath
 
 from .config import (
     PROFILES_DIR,
+    TARGETS,
     AgencyConfig,
     ConfigError,
     PluginOverride,
@@ -37,7 +38,7 @@ NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 KINDS = ("skills", "engine", "mixed")
 SURFACES = ("skills", "agents", "claude_agents", "prompts")
 DEFAULT_TARGETS = {
-    "skills": ("copilot", "claude"),
+    "skills": TARGETS,
     "agents": ("copilot",),
     "claude_agents": ("claude",),
     "prompts": ("copilot", "claude"),
@@ -55,7 +56,7 @@ _BINDING_KEYS = {"file", "collection", "field"}
 _BINDING_OPTIONAL_KEYS = {"companions", "tenant_skills"}
 _COMPANION_KEYS = {"plugin", "edition"}
 _EDITION_KEYS = {"source", "branch", "marker", "provides", "provides_from", "command_prefix", "checks", "smoke", "summary",
-                 "shallow"}
+                 "shallow", "exclude"}
 _RULE_KEYS = {"glob", "prefix", "exclude", "targets"}
 _CHECK_KEYS = {"name", "run", "side_effects", "timeout", "requires", "cwd", "summary", "env", "optional"}
 _REQUIRES_KEYS = {"python", "python_modules", "commands", "optional_commands"}
@@ -100,6 +101,7 @@ class Edition:
     smoke: tuple[Check, ...]
     summary: str = ""
     shallow: bool = False   # mount with history depth 1 and record `shallow = true` in .gitmodules
+    exclude: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -225,8 +227,9 @@ def _rule(value: object, surface: str, where: str) -> Rule:
     targets = None
     if "targets" in value:
         targets = _str_list(value["targets"], f"{where}.targets")
-        if not targets or any(t not in DEFAULT_TARGETS[surface] + ("copilot", "claude") for t in targets):
-            raise ConfigError(f"{where}.targets must list copilot and/or claude")
+        allowed = TARGETS if surface == "skills" else ("copilot", "claude")
+        if not targets or any(t not in allowed for t in targets):
+            raise ConfigError(f"{where}.targets must be a non-empty subset of {allowed}")
     prefix = value.get("prefix", "")
     if not isinstance(prefix, str) or (prefix and not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*-?", prefix)):
         raise ConfigError(f"{where}.prefix must be lowercase kebab-case")
@@ -362,10 +365,12 @@ def parse_profile(data: object, path: Path) -> Profile:
         shallow = raw.get("shallow", False)
         if not isinstance(shallow, bool):
             raise ConfigError(f"{at}.shallow must be true or false")
+        exclude = _str_list(raw.get("exclude"), f"{at}.exclude")
         editions[edition_name] = Edition(
             name=edition_name, source=_str(raw, "source", at), branch=branch, marker=marker,
             provides=provides, provides_from=provides_from, command_prefix=prefix,
             checks=checks, smoke=smoke, summary=_str(raw, "summary", at, required=False), shallow=shallow,
+            exclude=exclude,
         )
     default_edition = _str(data, "default_edition", where, required=False, default=next(iter(editions)))
     if default_edition not in editions:
@@ -600,13 +605,13 @@ def _claude_plugin_rules(path: Path, edition: Edition) -> dict[str, tuple[Rule, 
         # Claude manifests list either a folder of skills or one skill folder ("./" = the plug-in is one skill).
         base = "" if directory in ("", ".") else f"{directory}/"
         glob = f"{base}SKILL.md" if (path / directory / "SKILL.md").is_file() else f"{base}*/SKILL.md"
-        rules["skills"].append(Rule(glob=glob))
+        rules["skills"].append(Rule(glob=glob, exclude=edition.exclude))
     for item in entries("agents", "agents"):
         glob = item if item.endswith(".md") else f"{item}/*.md"
-        rules["claude_agents"].append(Rule(glob=glob))
+        rules["claude_agents"].append(Rule(glob=glob, exclude=edition.exclude))
     for item in entries("commands", "commands"):
         glob = item if item.endswith(".md") else f"{item}/*.md"
-        rules["prompts"].append(Rule(glob=glob, prefix=edition.command_prefix, targets=("claude",)))
+        rules["prompts"].append(Rule(glob=glob, prefix=edition.command_prefix, exclude=edition.exclude, targets=("claude",)))
     return {surface: tuple(values) for surface, values in rules.items() if values}
 
 
@@ -649,7 +654,7 @@ def contributions(state: PluginState) -> tuple[list[Contribution], list[str], li
                     issues.append(f"{match} resolves outside the mount; skipped")
                     continue
                 name = _capability_name(surface, match, rule)
-                if name in rule.exclude or match.parent.name in rule.exclude:
+                if name in rule.exclude or match.parent.name in rule.exclude or name in edition.exclude:
                     continue
                 if not NAME.fullmatch(name) or len(name) > 64:
                     issues.append(f"{surface} name {name!r} from {match.relative_to(state.path)} is not lowercase kebab-case; skipped")
