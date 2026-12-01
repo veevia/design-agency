@@ -2,7 +2,7 @@
 
 **TL;DR:** Start a white-label FDE design and development workspace with shared agent rules, public tools and a synthetic example you can run before adding client work.
 
-Start here when your design or forward-deployed engineering (FDE) team works with AI agents. The agency brings one rule set, 178 native skills (+ 50 mounted public plug-in skills = 228 discoverable skills), 19 specialist and Squad agents, 34 prompts, a white-label component library and map/web starters, and an end-to-end synthetic reference hub ([`synthetic-field-ops`](01_Project-Hubs/synthetic-field-ops/README.md)) so your team can rebrand and start client work immediately.
+The public workbench includes 179 native skill entries (one is a compatibility name), 50 plug-in skills, 19 native agents, four additional Copilot helpers, and 34 prompts. Your design or forward-deployed engineering (FDE) team can try the shared component library and map/web starters in the [synthetic reference hub](01_Project-Hubs/synthetic-field-ops/README.md) before adding client work.
 
 [Install or refresh the public FDE workbench](SETUP.md#install-or-refresh-the-full-public-fde-workbench), inspect the [end-to-end synthetic hub](01_Project-Hubs/synthetic-field-ops/README.md), or follow the [sample tray brief](05_Library/_examples/sample-tray/brief.md) through engineering handoff and a measured browser result. The [adoption map](00_README/FDE-WORKBENCH.md) distinguishes reusable white-label tools from private integrations.
 
@@ -128,7 +128,7 @@ AGENTS.md, AUTHORITIES.md   Rules every agent follows; who owns each concept
 00_README/                  Architecture, plug-in guide, conventions, 7 frameworks, 16 templates
 01_Project-Hubs/            _template-project/ + synthetic-field-ops/ (AI-output reference hub)
 02_Workflows/               Workflows W1 to W6, / commands, SOPs, and mounted PDG + VPG engines
-03_Agents-and-Skills/       178 native skills, 19 agents, catalog, and 11 mounted skill plug-ins
+03_Agents-and-Skills/       Native skills and agents, catalog, and 11 mounted capability plug-ins
 04_MCP/                     Optional tool integrations (Playwright, MarkItDown, What Ships)
 05_Library/                 White-label component-library, design-system, starters, and tools
 06_Engine/                  agency CLI, plug-in profiles, gates, retrieval, evals, tests and hooks

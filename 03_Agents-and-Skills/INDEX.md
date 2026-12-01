@@ -4,7 +4,7 @@
 
 **TL;DR:** Search this list, then load only the capability the task needs; the catalog is a discovery index, not default context.
 
-Native: **178** skills · **19** agents · **34** prompts · **7** SOPs. Plug-in profiles: **13** (13 in this repository).
+Native: **179** skills · **19** agents · **34** prompts · **7** SOPs. Plug-in profiles: **13** (13 in this repository).
 
 Find a capability with `rg -n -i "<keyword>" 03_Agents-and-Skills/INDEX.md`. Runtimes discover the same capabilities through generated links in `.github/` and `.claude/` (`python3 06_Engine/scripts/agency.py sync`).
 
@@ -54,7 +54,8 @@ Find a capability with `rg -n -i "<keyword>" 03_Agents-and-Skills/INDEX.md`. Run
 | [design-principles](Skills/design-principles/SKILL.md) | stable | exempt | Agree on 3–5 guiding values the team commits to in every design decision — the sprint's design constitution. Use after POV Statement and Sprint Questions, before Phase 3 Sketch. Use when the team has… |
 | [design-review](Skills/design-review/SKILL.md) | stable | - | Critique the visual design of rendered screens, mockups, landing pages, components, or prototypes before launch or customer testing. Use when someone asks whether a UI looks production-grade, templat… |
 | [design-sprint-planner](Skills/design-sprint-planner/SKILL.md) | stable | - | Plan a time-boxed design sprint whose last day produces one named decision, mapping each day to a goal and the participants/artifacts it needs, with a named decider who makes the binding call. The si… |
-| [design-sprint-tookit](Skills/design-sprint-tookit/SKILL.md) | stable | exempt | Plan, facilitate, and close design-sprint workshops with a library of 62 method skills across six phases (Understand, Define, Sketch, Decide, Prototype, Validate), from a half-day alignment session t… |
+| [design-sprint-tookit](Skills/design-sprint-tookit/SKILL.md) | stable | exempt | Compatibility entry for the design sprint toolkit. Use when an existing workflow explicitly invokes design-sprint-tookit rather than design-sprint-toolkit. |
+| [design-sprint-toolkit](Skills/design-sprint-toolkit/SKILL.md) | stable | exempt | Plan, facilitate, and close design-sprint workshops with a library of 62 method skills across six phases (Understand, Define, Sketch, Decide, Prototype, Validate), from a half-day alignment session t… |
 | [design-system-as-infrastructure](Skills/design-system-as-infrastructure/SKILL.md) | beta | executable | Treat the design system as the encoded taste that AI tools generate UI from: reach for existing tokens and components first, treat off-system output (hard-coded colours, rebuilt components, magic-num… |
 | [design-system-author](Skills/design-system-author/SKILL.md) | stable | - | Author a design.md design-system file — a token spine (colors, typography, spacing, components) where every value carries provenance and every drift is closed with a Traffic-Light decision. The de-id… |
 | [design-thinking-loop](Skills/design-thinking-loop/SKILL.md) | stable | executable | Verify a project is in the phase it claims — Frame, Understand, Design, Build, Learn — and has not skipped a gate, by checking the named evidence each gate requires; match prototype fidelity to the p… |
@@ -349,7 +350,7 @@ Edition **upstream** · 1 skills
 ### impeccable
 
 <!-- plugin:impeccable pin:e133001fee028d577d3640aecc107f4d6805cf34 -->
-Edition **upstream** · 1 skills
+Edition **upstream** · 1 skills · 4 agents
 
 | Skill | Use it to |
 |---|---|
@@ -452,7 +453,7 @@ Add one with `python3 06_Engine/scripts/agency.py plugin add <name>`; see [PLUGI
 | **fde-design-toolkit** | skills | pinned (public) | full, public | Forward-deployed design skills for engagement work, from discovery to ship. The public edition carries 12 skills; the full edition adds 68 skills, five reviewer agents, Claude commands and gates. |
 | **hallmark** | skills | pinned (upstream) | upstream | Optional visual design guidance for reviewing a web interface, not a default brand. |
 | **img2threejs** | skills | pinned (upstream) | upstream | A skill for building reusable Three.js geometry from a visual reference. |
-| **impeccable** | skills | pinned (upstream) | upstream | Third-party design fluency for frontend work: one skill with polish, audit and critique commands and curated anti-pattern detection. Wired from the publisher's own Claude plug-in manifest. |
+| **impeccable** | mixed | pinned (upstream) | upstream | Third-party design fluency for frontend work: one skill with polish, audit and critique commands and curated anti-pattern detection, plus four publisher-supplied Copilot helper agents. |
 | **mapcn** | skills | pinned (upstream) | upstream | Guidance for reusable React map controls and accessible geographic interfaces. |
 | **maplibre-skills** | skills | pinned (upstream) | upstream | Mapping skills for cartography, geographic sources, tiles and map rendering. |
 | **prototype-design** | engine | pinned (standalone) | standalone | Local, domain-agnostic graph engine that turns an authorized brief into a verified prototype: 19 nodes, eight phases, task packets, browser checks, bounded rework and named human gates. |

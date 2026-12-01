@@ -4,8 +4,8 @@ name: impeccable
 title: Impeccable
 summary: >-
   Third-party design fluency for frontend work: one skill with polish, audit and critique commands
-  and curated anti-pattern detection. Wired from the publisher's own Claude plug-in manifest.
-kind: skills
+  and curated anti-pattern detection, plus four publisher-supplied Copilot helper agents.
+kind: mixed
 homepage: https://github.com/pbakaus/impeccable
 license: Apache-2.0
 mount: 03_Agents-and-Skills/Skills/impeccable
@@ -17,3 +17,9 @@ editions:
     shallow: true          # ~0.9 GB of history vs ~80 MB of files; mount the tip only
     marker: .claude-plugin/plugin.json
     provides_from: claude-plugin
+    provides:
+      agents:
+        - .github/agents/impeccable-asset-producer.agent.md
+        - .github/agents/impeccable-documenter.agent.md
+        - .github/agents/impeccable-finish-reviewer.agent.md
+        - .github/agents/impeccable-manual-edit-applier.agent.md

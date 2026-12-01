@@ -5,13 +5,13 @@ description: What a forward-deployed design and engineering team can install, ve
 
 # White-label FDE workbench
 
-**TL;DR:** Run this repository directly as a pre-wired white-label FDE design and development agency — with 228 skills, 19 agents, 13 pinned public plug-ins, shared UI/map libraries, and synthetic AI-output references — and zero real customer data.
+**TL;DR:** The public workbench offers 229 discoverable skill names, 19 native agents, four additional Copilot helpers, and 13 pinned plug-ins using synthetic examples.
 
 ## Operating modes
 
 | Active FDE workspace (`mode: workspace`) | Blank template export (`mode: template`) | Private client engagement |
 |---|---|---|
-| Live right here: 178 native skills + 50 plug-in skills, 19 agents, 34 prompts, `@design-agency/component-library`, `fde-map-vite`, `next-tailwind`, local `.venv` + Chromium, and [`synthetic-field-ops`](../01_Project-Hubs/synthetic-field-ops/README.md) | Empty hub skeleton (`_template-project` only) with no mounted plug-ins, used only when publishing a bare OS skeleton | A separate private clone with customer `*_TENANT.md` files, client `DESIGN.md` tokens, and human release sign-offs |
+| 179 native skill names (including the old sprint spelling), 50 plug-in skills, 23 Copilot agents, 19 Claude agents, 34 prompts, shared components, web/map starters, and [`synthetic-field-ops`](../01_Project-Hubs/synthetic-field-ops/README.md) | Empty hub skeleton (`_template-project` only) with no mounted plug-ins, used only when publishing a bare OS skeleton | A separate private clone with customer `*_TENANT.md` files, client `DESIGN.md` tokens, and human release sign-offs |
 | Verify with `python3 00_Agentic-OS/agentic-os-review.py` and `agency.py publish-check --allow-workspace` | Verify with `agency.py publish-check` | Never export real customer hubs, recordings, or "anonymized" cases back into the shared white-label agency |
 
 ## Reusable patterns and their boundaries

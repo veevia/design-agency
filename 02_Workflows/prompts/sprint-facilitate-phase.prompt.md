@@ -26,7 +26,7 @@ Optional:
 
 1. **Load context.**
    - Read the sprint plan (or build a minimal one inline if missing — 1 row per method).
-   - Read [`Skills/design-sprint-tookit/SKILL.md`](../../03_Agents-and-Skills/Skills/design-sprint-tookit/SKILL.md) for the method index; its phase section lists the method skills for the phase (e.g. `phase=1` → Phase 1 — Understand).
+   - Read [`Skills/design-sprint-toolkit/SKILL.md`](../../03_Agents-and-Skills/Skills/design-sprint-toolkit/SKILL.md) for the method index; its phase section lists the method skills for the phase (e.g. `phase=1` → Phase 1 — Understand).
    - Read prior outputs in `01_Project-Hubs/<slug>/<phase-folder>/` so you don't repeat work.
 
 2. **Confirm the phase entry gate.** Per [`design-thinking-loop.md`](../../00_README/_frameworks/design-thinking-loop.md) and the `design-thinking-loop` skill. For phase N, the exit gate of phase N−1 must be 🟢.

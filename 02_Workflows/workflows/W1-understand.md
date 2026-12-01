@@ -15,7 +15,7 @@ outputs:
   - persona.md (1-3)
   - jtbd.md
   - user-journey-map.md
-source: design-thinking-loop.md + problem-framing skill + 1-1-Understand_research-report.template.md + persona method skill (routed by design-sprint-tookit) + 1-3-Understand_jtbd.template.md + 1-4-Understand_journey-map.template.md
+source: design-thinking-loop.md + problem-framing skill + 1-1-Understand_research-report.template.md + persona method skill (routed by design-sprint-toolkit) + 1-3-Understand_jtbd.template.md + 1-4-Understand_journey-map.template.md
 tags: [type/workflow, loop/understand, purpose/discover, status/canonical]
 ---
 

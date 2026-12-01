@@ -158,6 +158,6 @@ The small judgment calls that serve the sprint-plan schema:
 - prototyping-assist — builds the winning concept after the sprint
 - traffic-light-decider — the decision discipline the sprint's calls use
 - uxr-assist — the router that selected this module
-- Library: `optional companion skill: design-sprint-tookit` — the full 6-phase sprint method this plans
+- Library: `optional companion skill: design-sprint-toolkit` — the full 6-phase sprint method this plans
 - Template: `../../references/templates/3-1-Build_test-plan.template.md` — frames the last-day validation
 - Framework: design-thinking-loop — the phase spine this sprint compresses

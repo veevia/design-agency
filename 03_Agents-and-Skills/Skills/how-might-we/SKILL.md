@@ -88,5 +88,5 @@ When reviewing existing HMWs: flag solution language (too narrow), flag missing 
 
 - `problem-framing` — HMWs operationalise the problem frame's people-problem.
 - `evidence-tagging` — each HMW carries its source evidence tag.
-- `design-sprint-tookit` (Define phase) — `how-might-we-voting` and `sprint-map` consume the HMWs downstream in a full sprint.
+- `design-sprint-toolkit` (Define phase) — `how-might-we-voting` and `sprint-map` consume the HMWs downstream in a full sprint.
 - Loop: `design-thinking-loop` — HMW is an Understand-phase move.

@@ -1,0 +1,109 @@
+{
+  "schema": "agency-host-qualification/v1",
+  "total": 20,
+  "passed": 13,
+  "failed": 0,
+  "unrun": 7,
+  "cases": [
+    {
+      "case": "copilot-vscode.skill.design-sprint-toolkit",
+      "status": "unrun",
+      "version": null
+    },
+    {
+      "case": "copilot-vscode.skill.design-sprint-tookit",
+      "status": "unrun",
+      "version": null
+    },
+    {
+      "case": "copilot-vscode.agent.impeccable-asset-producer",
+      "status": "unrun",
+      "version": null
+    },
+    {
+      "case": "copilot-vscode.agent.impeccable-documenter",
+      "status": "unrun",
+      "version": null
+    },
+    {
+      "case": "copilot-vscode.agent.impeccable-finish-reviewer",
+      "status": "unrun",
+      "version": null
+    },
+    {
+      "case": "copilot-vscode.agent.impeccable-manual-edit-applier",
+      "status": "unrun",
+      "version": null
+    },
+    {
+      "case": "copilot-vscode.prompt.sprint-help",
+      "status": "unrun",
+      "version": null
+    },
+    {
+      "case": "copilot-cli.skill.design-sprint-toolkit",
+      "status": "passed",
+      "version": "GitHub Copilot CLI 1.0.118. (loopback fixture provider)"
+    },
+    {
+      "case": "copilot-cli.skill.design-sprint-tookit",
+      "status": "passed",
+      "version": "GitHub Copilot CLI 1.0.118. (loopback fixture provider)"
+    },
+    {
+      "case": "copilot-cli.agent.impeccable-asset-producer",
+      "status": "passed",
+      "version": "GitHub Copilot CLI 1.0.118. (loopback fixture provider)"
+    },
+    {
+      "case": "copilot-cli.agent.impeccable-documenter",
+      "status": "passed",
+      "version": "GitHub Copilot CLI 1.0.118. (loopback fixture provider)"
+    },
+    {
+      "case": "copilot-cli.agent.impeccable-finish-reviewer",
+      "status": "passed",
+      "version": "GitHub Copilot CLI 1.0.118. (loopback fixture provider)"
+    },
+    {
+      "case": "copilot-cli.agent.impeccable-manual-edit-applier",
+      "status": "passed",
+      "version": "GitHub Copilot CLI 1.0.118. (loopback fixture provider)"
+    },
+    {
+      "case": "copilot-cli.prompt.sprint-help",
+      "status": "passed",
+      "version": "GitHub Copilot CLI 1.0.118. (loopback fixture provider)"
+    },
+    {
+      "case": "claude-code.skill.design-sprint-toolkit",
+      "status": "passed",
+      "version": "2.1.322 (Claude Code) (loopback fixture provider)"
+    },
+    {
+      "case": "claude-code.skill.design-sprint-tookit",
+      "status": "passed",
+      "version": "2.1.322 (Claude Code) (loopback fixture provider)"
+    },
+    {
+      "case": "claude-code.agent.critic",
+      "status": "passed",
+      "version": "2.1.322 (Claude Code) (loopback fixture provider)"
+    },
+    {
+      "case": "claude-code.prompt.sprint-help",
+      "status": "passed",
+      "version": "2.1.322 (Claude Code) (loopback fixture provider)"
+    },
+    {
+      "case": "codex.skill.design-sprint-toolkit",
+      "status": "passed",
+      "version": "codex-cli 0.171.0-alpha.13.2 (loopback fixture provider)"
+    },
+    {
+      "case": "codex.skill.design-sprint-tookit",
+      "status": "passed",
+      "version": "codex-cli 0.171.0-alpha.13.2 (loopback fixture provider)"
+    }
+  ]
+}

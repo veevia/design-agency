@@ -15,10 +15,10 @@ npm run dev
 ## Verification gates
 
 ```bash
-npm run typecheck
-npm test
-npm run build
+npm run check
 node ../../tools/audit-ui-libraries.mjs --project .
 ```
+
+For a type-only check of both the application and the Vite config, run `npm run typecheck`.
 
 See [`DEPLOYMENT.md`](DEPLOYMENT.md) for zero-code cutover from OpenFreeMap to S3, Azure Blob Storage, Cloudflare R2, or air-gapped `.pmtiles` archives, and [`AGENTS.md`](AGENTS.md) for workspace design-system and MapLibre skill rules.

@@ -61,3 +61,6 @@ README *.md
 
 # Local, never committed: privacy denylists and other machine-local agency state
 .agency/
+
+# Optional checkout-local Copilot CLI hook, installed only by its operator.
+/.github/hooks/agency-session-guard.local.json

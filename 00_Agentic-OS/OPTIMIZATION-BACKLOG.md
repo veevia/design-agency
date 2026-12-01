@@ -9,7 +9,7 @@ Source presence is not runtime health: close an item only with evidence.
 |---|---|---|---|
 | OS-01 | Publish the template without customer or personal data | Done in 2.0.0: privacy gate (`check-privacy.py`, review row), release gate (`agency.py publish-check`: tree, full history, commit identities, remote refs), [RELEASING](../00_README/RELEASING.md), and publication as fresh history. | Done |
 | OS-02 | FDE toolkit baseline and first upstream improvement | Run the [plug-in loop](initiatives/plugin-optimization/plugin-optimize.goal.md) on the full edition: report baseline, one agreed hypothesis, upstream change, re-pin, re-measure. | Ready |
-| OS-03 | Runtime proof of discovery | Show Copilot (VS Code and CLI) and Claude Code load a native skill, agent and prompt through the generated links; record versions. Static checks only today. | Proposed |
+| OS-03 | Runtime proof of discovery | [Host qualification](../SETUP.md#qualify-host-invocations): 13/20 synthetic invocations observed (Copilot CLI 7/7, Claude Code 4/4, Codex 2/2). VS Code Insiders stopped at Workspace Trust in the isolated profile. Finish its seven cases in an operator-trusted synthetic folder; do not infer them from CLI results. | Partial |
 | OS-04 | Windows discovery without symlink privilege | Add a copy mode to `agency.py sync` with drift detection, or document Developer Mode as the requirement after testing. | Proposed |
 | OS-05 | More golden evals | Done: 20/20 lint-bearing native skills carry golden-task evals in `06_Engine/evals/` (`39` signals with recall + `max_count` precision guards). | Done |
 | OS-06 | Optional background runtime contract | Define how a scheduler (for example a long-running agent host) consumes this OS without owning its sources. | Proposed |

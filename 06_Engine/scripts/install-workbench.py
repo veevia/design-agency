@@ -35,12 +35,14 @@ def install_pin(root: Path, mount: Path, url: str, commit: str, includes: list[s
         raise ValueError(f"{mount}: expected a public HTTPS source and a full commit ID")
     patterns = [f"/{item}\n" for item in ["LICENSE*", "NOTICE*", "THIRD_PARTY_NOTICES*", *includes]]
     registered = read_gitmodules(root).get(mount.as_posix())
-    if registered or path.exists():
-        if (not registered or registered.get("url") != url or not (path / ".git").exists()
+    if registered and (registered.get("url") != url
+                       or git(root, "ls-files", "-s", "--", str(mount)).split()[:2] != ["160000", commit]):
+        raise ValueError(f"{mount}: registered submodule differs from the public pin; left untouched")
+    if (path / ".git").exists():
+        if (not registered
                 or Path(git(path, "rev-parse", "--show-toplevel")).resolve() != path
                 or git(path, "rev-parse", "HEAD") != commit
                 or git(path, "config", "--get", "remote.origin.url") != url
-                or git(root, "ls-files", "-s", "--", str(mount)).split()[:2] != ["160000", commit]
                 or git(path, "status", "--porcelain")):
             raise ValueError(f"{mount}: existing checkout differs from the public pin; left untouched")
         existing = set(git(path, "sparse-checkout", "list").splitlines())
@@ -50,6 +52,12 @@ def install_pin(root: Path, mount: Path, url: str, commit: str, includes: list[s
         if wanted - existing:
             git(path, "sparse-checkout", "add", "--stdin", stdin="\n".join(sorted(wanted - existing)) + "\n")
         return
+    if path.exists() and (not registered or not path.is_dir() or any(path.iterdir())):
+        raise ValueError(f"{mount}: existing path is not an empty registered mount; left untouched")
+    if registered:
+        cache = root / git(root, "rev-parse", "--git-path", f"modules/{registered['name']}")
+        if cache.exists():
+            raise ValueError(f"{mount}: cached submodule exists; use a fresh clone; left untouched")
     with tempfile.TemporaryDirectory(dir=root / ".agency") as scratch:
         checkout = Path(scratch) / "checkout"
         checkout.mkdir()
@@ -61,8 +69,13 @@ def install_pin(root: Path, mount: Path, url: str, commit: str, includes: list[s
         git(checkout, "sparse-checkout", "set", "--no-cone", "--stdin", stdin="".join(patterns))
         git(checkout, "checkout", "--quiet", "--detach", commit)
         path.parent.mkdir(parents=True, exist_ok=True)
+        if registered and path.is_dir():
+            path.rmdir()  # Git leaves an empty mount directory in a nonrecursive clone.
         checkout.rename(path)
-    git(root, "submodule", "add", "--", url, str(mount))
+    if registered:
+        git(root, "submodule", "init", "--", str(mount))
+    else:
+        git(root, "submodule", "add", "--", url, str(mount))
     git(root, "submodule", "absorbgitdirs", "--", str(mount))
 
 

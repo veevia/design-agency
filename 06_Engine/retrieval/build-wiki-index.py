@@ -31,19 +31,11 @@ from wiki_support import (
     knowledge_pages, tracked_markdown, without_fenced_code,
 )
 
-try:
-    import yaml
-except ImportError:
-    print("ERROR: PyYAML not installed. Run: pip install pyyaml", file=sys.stderr)
-    sys.exit(1)
+from wiki_frontmatter import WikiIndexError, parse_front_matter
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 HUBS_ROOT = REPO_ROOT / "01_Project-Hubs"
 TYPED_FOLDERS = {"entities", "concepts", "sources", "syntheses", "decisions", "sessions"}
-
-class WikiIndexError(ValueError):
-    """Invalid source metadata must not produce a successful projection."""
-
 
 def discover_programs() -> list[Path]:
     return discover_tracked_programs(REPO_ROOT)
@@ -56,48 +48,6 @@ def _git_md_under(root: Path) -> list[Path]:
     index entries deleted-but-not-yet-staged in a dirty tree so read_text() can't crash. Falls back
     to rglob only when git is unavailable (outside a checkout), so the tool still runs standalone."""
     return tracked_markdown(root, REPO_ROOT)
-
-
-def _split_frontmatter(text: str) -> tuple[str | None, str]:
-    """Return (raw YAML front-matter block, body).
-
-    Splits only at the FIRST closing `---` fence on its own line. The naive
-    text.split("---", 2) breaks whenever the BODY contains a `---` (horizontal
-    rules, markdown table separators), wrongly truncating both the YAML and the
-    body. Adapted from 06_Engine/harness/lint-skill.py:_split_frontmatter to
-    also return the body (everything after the closing fence).
-    """
-    opening = re.match(r"^---[ \t]*\r?(?:\n|$)", text)
-    if not opening:
-        return None, text
-    remainder = text[opening.end():]
-    closing = re.search(r"^---[ \t]*\r?$", remainder, re.MULTILINE)
-    if not closing:
-        raise WikiIndexError("unterminated YAML frontmatter")
-    fm = remainder[:closing.start()]
-    body = remainder[closing.end():].lstrip("\r\n")
-    return fm, body
-
-
-def parse_front_matter(text: str, path: Path | None = None) -> tuple[dict, str]:
-    source = str(path) if path is not None else "<text>"
-    try:
-        fm, body = _split_frontmatter(text)
-        if fm is None:
-            return {}, text
-        data = yaml.safe_load(fm)
-    except yaml.YAMLError as exc:
-        mark = getattr(exc, "problem_mark", None)
-        location = f":{mark.line + 2}" if mark is not None else ""
-        problem = getattr(exc, "problem", str(exc))
-        raise WikiIndexError(f"{source}{location}: invalid YAML frontmatter: {problem}") from exc
-    except WikiIndexError as exc:
-        raise WikiIndexError(f"{source}: {exc}") from exc
-    if data is None:
-        data = {}
-    if not isinstance(data, dict):
-        raise WikiIndexError(f"{source}: YAML frontmatter must be a mapping")
-    return data, body
 
 
 def extract_title(body: str) -> str:

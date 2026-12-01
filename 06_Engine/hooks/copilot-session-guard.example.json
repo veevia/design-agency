@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [{"type": "command", "exec": "python3", "args": ["-B", "06_Engine/hooks/session_guard.py", "sessionStart"]}],
+    "preToolUse": [{"type": "command", "exec": "python3", "args": ["-B", "06_Engine/hooks/session_guard.py", "preToolUse"]}],
+    "sessionEnd": [{"type": "command", "exec": "python3", "args": ["-B", "06_Engine/hooks/session_guard.py", "sessionEnd"]}]
+  }
+}

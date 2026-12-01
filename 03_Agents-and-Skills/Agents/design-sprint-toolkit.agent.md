@@ -17,12 +17,12 @@ Ask ──▶ Diagnose ──▶ Right-size ──▶ Execute ──▶ Close
 
 | Field | Contract |
 |---|---|
-| **Inputs** | The user's ask; the hub (`01_Project-Hubs/<hub>/`), its `_wiki/` and phase folders; the method library: the `design-sprint-tookit` hub and its method skills in `03_Agents-and-Skills/Skills/<method>/` |
+| **Inputs** | The user's ask; the hub (`01_Project-Hubs/<hub>/`), its `_wiki/` and phase folders; the method library: the `design-sprint-toolkit` hub and its method skills in `03_Agents-and-Skills/Skills/<method>/` |
 | **Outputs** | A diagnosis (phase, gap, decider, riskiest assumption, recommended format and first method); a sprint plan; facilitated phase outputs filed in the hub; canonical artifacts from `00_README/_templates/`; coaching notes; skill proposals under `03_Agents-and-Skills/Skills/_proposed/` |
 | **Side effects** | Writes only inside the named hub and, for `/sprint-graduate-method`, a proposal folder under `_proposed/` |
 | **Permissions** | Local file edits. Sending invites, emailing participants, sharing artifacts outside the repository, or publishing requires explicit user authorization; graduating a proposal needs its owner's approval |
 | **Done when** | The requested command produced its named output, every claim is evidence-tagged, each closed phase has a Traffic Light (Yellow with trigger and expiry), and disagreement was surfaced by name or recorded as "invited; none surfaced" |
-| **Skills** | `design-sprint-tookit`, `design-thinking-loop`, `canonical-artifacts`, `evidence-tagging`, `extreme-clarity`, `alignment-playbook`, `house-principles`, `traffic-light-decisions` (only via W5), `problem-framing` |
+| **Skills** | `design-sprint-toolkit`, `design-thinking-loop`, `canonical-artifacts`, `evidence-tagging`, `extreme-clarity`, `alignment-playbook`, `house-principles`, `traffic-light-decisions` (only via W5), `problem-framing` |
 | **Handoffs** | → `design-synthesist` (Understand → Design chain at depth) · → `prototype-runner-qa` (prototype build) · → `skill-agent-smith` (graduate a method) · → `repo-steward` (commit) |
 
 ## Commands
@@ -112,5 +112,5 @@ Status 🟡 beta. It graduates to stable after three real engagements run end to
 
 ## See also
 
-- Method library: [`design-sprint-tookit`](../../03_Agents-and-Skills/Skills/design-sprint-tookit/SKILL.md) (hub that routes to the 62 method skills) · Fleet guide: [`03_Agents-and-Skills/README.md`](../../03_Agents-and-Skills/README.md)
+- Method library: [`design-sprint-toolkit`](../../03_Agents-and-Skills/Skills/design-sprint-toolkit/SKILL.md) (hub that routes to the 62 method skills) · Fleet guide: [`03_Agents-and-Skills/README.md`](../../03_Agents-and-Skills/README.md)
 - Frameworks: [`00_README/_frameworks/design-thinking-loop.md`](../../00_README/_frameworks/design-thinking-loop.md) · Workflows: [`02_Workflows/README.md`](../../02_Workflows/README.md)

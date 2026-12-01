@@ -100,4 +100,4 @@ To resolve a 🟡 Yellow decision: the **trigger** = resolution of the top criti
 - `traffic-light-decisions` — a 🟡 Yellow is a named assumption with a trigger + expiry; this method produces them.
 - `problem-framing` — the riskiest assumption often is the problem frame's central bet.
 - `evidence-tagging` — each assumption's certainty maps to observed / reported / assumed.
-- `design-sprint-tookit` (Decide phase) — `assumptions-board` revisits these after sketching in a full sprint.
+- `design-sprint-toolkit` (Decide phase) — `assumptions-board` revisits these after sketching in a full sprint.

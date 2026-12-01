@@ -14,7 +14,11 @@
   },
   "impeccable": {
     "commit": "e133001fee028d577d3640aecc107f4d6805cf34",
-    "include": [".claude-plugin", ".claude/skills", "skill", "scripts", "package.json"]
+    "include": [
+      ".claude-plugin", ".claude/skills", "skill", "scripts", "package.json",
+      ".github/agents/impeccable-asset-producer.agent.md", ".github/agents/impeccable-documenter.agent.md",
+      ".github/agents/impeccable-finish-reviewer.agent.md", ".github/agents/impeccable-manual-edit-applier.agent.md"
+    ]
   },
   "hallmark": {
     "commit": "52328cb3129135499e4e178d4864ee90029dea2b",

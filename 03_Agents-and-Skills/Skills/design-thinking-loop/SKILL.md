@@ -80,7 +80,7 @@ Individual scoped tasks do not automatically need a PRD, every phase, or a decis
 
 6. **Check filing**: Understand → `01_understand/`; Design → `02_design/`; Build → `03_build/`; Learn → `04_learn/`; knowledge → `_wiki/`.
 
-Need a facilitation method for the moment? Load the matching method skill (the `design-sprint-tookit` hub indexes all 62) — for example [`how-might-we`](../how-might-we/SKILL.md) (reframe a problem), [`assumption-mapping`](../assumption-mapping/SKILL.md) (rank bets), [`decision-matrix`](../decision-matrix/SKILL.md) (choose between options), or [`five-act-interview`](../five-act-interview/SKILL.md) (test with users).
+Need a facilitation method for the moment? Load the matching method skill (the `design-sprint-toolkit` hub indexes all 62) — for example [`how-might-we`](../how-might-we/SKILL.md) (reframe a problem), [`assumption-mapping`](../assumption-mapping/SKILL.md) (rank bets), [`decision-matrix`](../decision-matrix/SKILL.md) (choose between options), or [`five-act-interview`](../five-act-interview/SKILL.md) (test with users).
 
 ## Output format
 
@@ -106,6 +106,6 @@ Need a facilitation method for the moment? Load the matching method skill (the `
 
 ## See also
 
-- `canonical-artifacts` (what each phase produces) · `problem-framing` (the front gate) · `design-sprint-tookit` (methods)
+- `canonical-artifacts` (what each phase produces) · `problem-framing` (the front gate) · `design-sprint-toolkit` (methods)
 - Workflows: [W1](../../../02_Workflows/workflows/W1-understand.md) · [W2](../../../02_Workflows/workflows/W2-design.md) · [W3](../../../02_Workflows/workflows/W3-build.md) · [W4](../../../02_Workflows/workflows/W4-learn.md) · [W5](../../../02_Workflows/workflows/W5-decide.md)
 - Framework: [`00_README/_frameworks/design-thinking-loop.md`](../../../00_README/_frameworks/design-thinking-loop.md)

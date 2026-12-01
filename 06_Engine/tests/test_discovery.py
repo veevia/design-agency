@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from helpers import make_host, skill, write
+from helpers import REPO, make_host, skill, write
 
 from agency import discovery
 from agency.catalog import CatalogError, binding_coverage, build_catalog, companion_hint
@@ -41,6 +41,37 @@ class DiscoveryTests(unittest.TestCase):
             self.assertEqual(os.readlink(path), target)
             self.assertTrue(path.exists(), f"{link} resolves")
         self.assertFalse((self.root / ".github/prompts/gated-adapter.prompt.md").exists(), "adapter hidden until plug-in")
+
+    def test_sprint_names_resolve_to_one_method_library_on_each_skill_host(self):
+        desired = discovery.plan(REPO).desired
+        canonical, legacy = "design-sprint-toolkit", "design-sprint-tookit"
+        for directory in (".github/skills", ".claude/skills", ".agents/skills"):
+            for name in (canonical, legacy):
+                link = REPO / directory / name
+                self.assertIn(link, desired)
+                source = link.parent / desired[link].target / "SKILL.md"
+                text = source.read_text(encoding="utf-8")
+                self.assertIn(f"\nname: {name}\n", text)
+                if name == legacy:
+                    self.assertIn(f"../{canonical}/SKILL.md", text)
+                else:
+                    self.assertIn("## Method index", text)
+
+    def test_impeccable_exposes_four_published_copilot_adapters_only(self):
+        profile_path = "06_Engine/plugins/impeccable.plugin.yaml"
+        write(self.root / profile_path, (REPO / profile_path).read_text(encoding="utf-8"))
+        mount = self.root / "03_Agents-and-Skills/Skills/impeccable"
+        write(mount / ".claude-plugin/plugin.json", '{"skills": "./skill"}')
+        write(mount / "skill/SKILL.md", "---\nname: impeccable\n---\n")
+        helpers = {"asset-producer", "documenter", "finish-reviewer", "manual-edit-applier"}
+        for role in helpers | {"motion-reviewer"}:
+            write(mount / f".github/agents/impeccable-{role}.agent.md", f"---\nname: impeccable-{role}\n---\n")
+        self.assertFalse(self.sync().failed)
+        agents = sorted((self.root / ".github/agents").glob("impeccable-*"))
+        self.assertEqual({p.name for p in agents}, {f"impeccable-{role}.agent.md" for role in helpers})
+        for agent in agents:
+            self.assertTrue(agent.samefile(mount / ".github/agents" / agent.name))
+        self.assertFalse(list((self.root / ".claude/agents").glob("impeccable-*")))
 
     def test_plugin_mount_unlocks_adapter_and_contributions(self):
         mount = self.root / "03_Agents-and-Skills/Skills/fixture-kit"

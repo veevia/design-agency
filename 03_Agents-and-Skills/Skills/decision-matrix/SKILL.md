@@ -72,4 +72,4 @@ When generating a Decision Matrix:
 - `rubric-authoring` — the weighted criteria ARE a rubric; author them there for repeatable scoring.
 - `traffic-light-decisions` — the matrix surfaces the trade-off; the decision still closes with one light.
 - `evidence-tagging` — each score carries its provenance (observed vs assumed).
-- `design-sprint-tookit` (Decide phase) — `speed-critique`, `straw-poll`, and `supervote` surround the matrix in a full sprint.
+- `design-sprint-toolkit` (Decide phase) — `speed-critique`, `straw-poll`, and `supervote` surround the matrix in a full sprint.

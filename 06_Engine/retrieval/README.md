@@ -42,6 +42,18 @@ Outputs:
 - On demand when several wiki pages have been edited outside the ingest flow
 - Before invoking `/context-pull` if you suspect the index is stale
 
+## Find uncited sources
+
+Run `python3 -B 06_Engine/retrieval/wiki-coverage-gap.py <hub-slug>` to print JSON with `eligible`,
+`cited`, and `uncited`. A gap is an observation, not an instruction to ingest or an error.
+Only that hub's intake, phase, stakeholder, and weekly-status folders are candidates. The report
+includes tracked and nonignored untracked Markdown, text, PDF, Office, and CSV files, but skips
+tenant files, symlinks, templates, and index or housekeeping pages. It reads paths, not source bodies.
+
+An authored wiki page cites a file through `raw-path`, a `sources` entry, or an inline Markdown link.
+Paths can be page-relative or start with a hub source folder. Code examples do not count.
+The command does not create pages, edit indexes, or access external services.
+
 ## See also
 
 - [`../../02_Workflows/prompts/context-pull.prompt.md`](../../02_Workflows/prompts/context-pull.prompt.md) — the agent-facing retrieval prompt

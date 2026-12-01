@@ -1,0 +1,1 @@
+../../03_Agents-and-Skills/Skills/impeccable/.github/agents/impeccable-documenter.agent.md

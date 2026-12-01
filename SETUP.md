@@ -52,6 +52,66 @@ python3 06_Engine/scripts/agency.py sync
 
 On Windows, symlinks need Developer Mode and `git config core.symlinks true`.
 
+### Qualify host invocations
+
+`sync --check` proves links exist, not that an editor invoked them. The
+[host qualifier](06_Engine/workbench/qualify-hosts.py) prepares 20 independent cases outside the
+checkout: seven each for Copilot in VS Code and CLI, four for Claude Code, and two for Codex.
+They cover both sprint spellings on each host, the four Impeccable helpers on both Copilot hosts,
+and an agent or prompt where advertised. Codex only advertises skills.
+The default workbench exposes prompt files to VS Code under `.github/prompts/` and to Copilot CLI
+through its Claude-compatible `.claude/commands/` loader.
+
+```sh
+run="$(mktemp -d)/host-check"
+python3 -B 06_Engine/workbench/qualify-hosts.py prepare "$run"
+python3 -B 06_Engine/workbench/qualify-hosts.py score "$run"
+```
+
+Open only the matching `copilot-vscode`, `copilot-cli`, `claude-code`, or `codex` subfolder in
+that host. Use its native skill invocation, agent picker, or slash command for the name in the
+case ID. Ask for the entry's exact response. Do not read the file, paste its instructions,
+or let an agent use shell or file-reading tools to look up the answer. Each entry contains an
+independent random token and no project data. Record only the host's actual response:
+
+```sh
+python3 -B 06_Engine/workbench/qualify-hosts.py record "$run" copilot-vscode.skill.design-sprint-toolkit --version '<editor and extension versions>'
+# Paste the exact response on stdin, then send EOF.
+python3 -B 06_Engine/workbench/qualify-hosts.py score "$run"
+```
+
+An unexpected response fails that case. An unavailable or skipped invocation stays in the denominator
+as `unrun`. Scoring exits nonzero unless all 20 pass; preparation and file discovery alone earn no credit.
+These operator-supplied responses test routing in the named host, not model quality or release approval.
+
+### Optional Copilot CLI session guard
+
+Nothing installs or enables this hook by default. To try it in **this checkout only**, review the
+[hook](06_Engine/hooks/session_guard.py) and [template](06_Engine/hooks/copilot-session-guard.example.json).
+From the repository root, copy the template only if the destination does not already exist:
+
+```sh
+mkdir -p .github/hooks
+cp -n 06_Engine/hooks/copilot-session-guard.example.json .github/hooks/agency-session-guard.local.json
+```
+
+Start a new trusted Copilot CLI session and check `/env` for the hook. It observes by default:
+it reports what it would ask or deny without changing permission decisions. For enforcement, start
+an interactive session with `AGENCY_GUARD_MODE=enforce copilot`. It asks the **current host session**
+to confirm each mutation; it never infers consent from prompt text, reuses another session's consent,
+or returns `allow`. Built-in file reads and searches keep their normal host permissions.
+
+Each participating session registers its starting folder. Direct edits overlapping another registered
+folder are denied. Shell commands, patches, and other calls with unverifiable write targets are denied
+while a second session is registered. This conservative rule also applies to sessions sharing a folder.
+The local database under `.agency/session-guard/` stores only hashed session IDs and folder paths.
+`sessionEnd` releases the registration. After an unclean exit, close all participating sessions before
+removing the stale database. Remove the ignored local hook file and start a new session to opt out.
+
+This is not a sandbox and does not protect against nonparticipating processes. Host trust, managed
+policies, and [Copilot's timeout behavior](https://docs.github.com/en/copilot/reference/hooks-reference)
+still apply; do not rely on it as the sole control for a release or destructive operation.
+
 ## 5. Start a project
 
 ```sh
@@ -78,6 +138,10 @@ When you clone a repository that already has plug-ins, run `plugin add <name>` (
 `git submodule update --init`) to check them out.
 
 ### Install or refresh the full public FDE workbench
+
+Start with a clone made without `--recurse-submodules`. The installer initializes empty registered
+mounts at their pinned commits using only the selected paths. It can reuse a matching sparse checkout;
+it stops rather than replacing local files, a different pin, or a cached, deinitialized submodule.
 
 To provision or refresh every pinned public plug-in (13 submodules), Python engine/MCP package (`.venv` + Playwright Chromium), and Node library/starter (`component-library`, `fde-resources`, `next-tailwind`, `fde-map-vite`, `local-map`) directly in a checkout:
 

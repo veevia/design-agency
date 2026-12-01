@@ -31,7 +31,7 @@ Discovery links are relative symlinks written by `python3 06_Engine/scripts/agen
 | [`qa-engineer`](Agents/qa-engineer.agent.md) | Playwright browser, WCAG 2.2 AA, responsive reflow, WebGL fallback, and `outcome_receipt.py` | `ui-design-laws`, `measurement-checklist`, `finding-proof` | `critic`, `repo-steward` |
 | [`critic`](Agents/critic.agent.md) | Read-only independent UX, design, evidence, and code critic under lockout | `finding-proof`, `office-hours`, `persona-critic`, `drift-check` | Authoring seats or lead |
 | [`knowledge-steward`](Agents/knowledge-steward.agent.md) | Hub `_wiki/` compounding, index rebuilds, `work-journal` checkpoints, W5 decisions | `wiki-maintenance`, `decision-capture`, `choice-rationale`, `work-journal` | `design-synthesist`, `repo-steward` |
-| [`design-sprint-toolkit`](Agents/design-sprint-toolkit.agent.md) | Diagnose, right-size, and facilitate sprints; produce and coach artifacts | `design-sprint-tookit`, `design-thinking-loop`, `alignment-playbook` | `design-synthesist`, `skill-agent-smith` |
+| [`design-sprint-toolkit`](Agents/design-sprint-toolkit.agent.md) | Diagnose, right-size, and facilitate sprints; produce and coach artifacts | `design-sprint-toolkit`, `design-thinking-loop`, `alignment-playbook` | `design-synthesist`, `skill-agent-smith` |
 | [`prototype-runner-qa`](Agents/prototype-runner-qa.agent.md) | Drive the PDG plug-in to a verified prototype; safe dev servers; browser QA | `design-system-as-infrastructure`, `goal-harness` | `demo-deck-producer`, `repo-steward` |
 | [`demo-deck-producer`](Agents/demo-deck-producer.agent.md) | Grounded scripts and verified decks; drive the VPG plug-in for demo films | `extreme-clarity`, `whiteboard-storyboard`, `rubric-authoring` | `repo-steward` |
 | [`goal-runner`](Agents/goal-runner.agent.md) | Run a goal + rubric loop to PASS or a reported block | `goal-harness`, `rubric-authoring`, `evidence-tagging` | `skill-agent-smith`, `repo-steward` |
@@ -47,8 +47,8 @@ Every agent declares inputs, outputs, side effects with required permissions, do
 | Evidence, clarity, and pre-build rigor | `evidence-tagging` · `extreme-clarity` · `alignment-playbook` · `house-principles` · `persona-critic` · `office-hours` |
 | Engineering and review proof | `change-proof` · `choice-rationale` · `finding-proof` · `measurement-checklist` · `safety-fact` · `security-scan` · `skill-portability-lint` |
 | Squad and long-horizon state | `team` · `work-journal` · `goal-harness` · `rubric-authoring` · `briefing-dashboard` |
-| Design loop and artifacts | `problem-framing` · `design-thinking-loop` · `canonical-artifacts` · `drift-check` · `design-sprint-tookit` · `whiteboard-storyboard` |
-| Design sprint methods | 62 method skills across six phases (e.g. `how-might-we` · `assumption-mapping` · `decision-matrix` · `five-act-interview`), indexed by the `design-sprint-tookit` hub |
+| Design loop and artifacts | `problem-framing` · `design-thinking-loop` · `canonical-artifacts` · `drift-check` · `design-sprint-toolkit` · `whiteboard-storyboard` |
+| Design sprint methods | 62 method skills across six phases (e.g. `how-might-we` · `assumption-mapping` · `decision-matrix` · `five-act-interview`), indexed by the `design-sprint-toolkit` hub |
 | Decisions | `decision-capture` (whether to write) · `traffic-light-decisions` (how to write and validate) |
 | Knowledge | `wiki-maintenance` · `wiki-ingest` · `wiki-query` · `wiki-lint` · `context-pull` · `context-intake` |
 | Design system and UI laws | `design-system-as-infrastructure` (`resolve_design_authority.py`) · `ui-design-laws` · `figma-icon-sync` |
