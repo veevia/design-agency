@@ -284,6 +284,14 @@ class TreeAndHistoryTests(unittest.TestCase):
         findings = PRIVACY.scan_tree(self.root, self.denylist)
         self.assertEqual([(f.kind, f.where) for f in findings], [("denylist", "link.md (link target)")])
 
+    def test_submodule_gitlink_scratch_symlink_skips_host_checkout_path(self):
+        mount_src = Path(self.tmp.name) / "Clientco-host" / "mount"
+        mount_src.mkdir(parents=True)
+        (self.root / "plugins").mkdir()
+        os.symlink(mount_src, self.root / "plugins" / "demo")
+        git(self.root, "update-index", "--add", "--cacheinfo", f"160000,{'a' * 40},plugins/demo")
+        self.assertEqual(PRIVACY.scan_tree(self.root, self.denylist), [])
+
     def test_history_covers_every_path_tags_ref_names_and_identity_names(self):
         listed = terms("Clientco", "Partnerco")
         write(self.root / "a" / "readme.md", "same\n")

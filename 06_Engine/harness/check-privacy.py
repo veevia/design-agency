@@ -456,9 +456,18 @@ def scan_tree(root: Path, denylist, extra_domains: tuple[str, ...] = ()) -> list
     findings: list[Finding] = []
     try:
         names = git(root, "ls-files", "--cached", "--others", "--exclude-standard", "-z")
+        staged = git(root, "ls-files", "--stage", "-z")
     except RuntimeError as error:
         return [Finding("unscanned", ".", f"cannot enumerate the Git working tree: {error}")]
+    gitlinks = {
+        entry.split("\t", 1)[1]
+        for entry in filter(None, staged.split("\0"))
+        if entry.startswith("160000 ") and "\t" in entry
+    }
     for name in filter(None, names.split("\0")):
+        if name in gitlinks:
+            findings += [Finding("denylist", name, f"denylisted term {term!r} in the file path") for term in denylist_hits(name, denylist)]
+            continue
         path = root / name
         if path.is_symlink():
             target = os.readlink(path)
